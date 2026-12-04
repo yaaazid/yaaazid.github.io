@@ -655,3 +655,16 @@ ol[data-astro-cid-grsovck6] {
     grid-column: 1/-1;
   }
 }
+/* ruler canvas down to the bottom of the page */
+.canvas[data-astro-cid-ge2uvauf]{--ruler:22px;position:relative;isolation:isolate;display:flow-root}
+.canvas[data-astro-cid-ge2uvauf] .ruler-x[data-astro-cid-ge2uvauf],.canvas[data-astro-cid-ge2uvauf] .ruler-corner[data-astro-cid-ge2uvauf]{top:0}
+.canvas[data-astro-cid-ge2uvauf] .ruler-y[data-astro-cid-ge2uvauf]{top:var(--ruler)}
+.canvas[data-astro-cid-ge2uvauf] .guides[data-astro-cid-ge2uvauf]{clip-path:none}
+.canvas[data-astro-cid-ge2uvauf] .guides[data-astro-cid-ge2uvauf] .guide.v .guide-tag{top:calc(var(--ruler) + 10px)}
+.canvas[data-astro-cid-ge2uvauf]:hover .ruler-cursor[data-astro-cid-ge2uvauf]{opacity:1}
+.canvas[data-astro-cid-ge2uvauf] .hero[data-astro-cid-ge2uvauf]{overflow:visible;overflow-x:clip}
+.canvas[data-astro-cid-ge2uvauf] .hero[data-astro-cid-ge2uvauf]:before{content:none}
+.canvas[data-astro-cid-ge2uvauf]:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--ink) 16%, transparent) 1px, transparent 1.4px) 0 0/24px 24px}
+.canvas[data-astro-cid-ge2uvauf] main>section:not(.hero),.canvas[data-astro-cid-ge2uvauf]>footer{background-image:radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--ink) 16%, transparent) 1px, transparent 1.4px);background-size:24px 24px}
+.canvas[data-astro-cid-ge2uvauf] main>section:not(.hero) .wrap,.canvas[data-astro-cid-ge2uvauf]>footer .wrap{padding-left:calc(var(--gutter) + var(--ruler))}
+@media (width<=640px){.canvas[data-astro-cid-ge2uvauf]{--ruler:0px}}
