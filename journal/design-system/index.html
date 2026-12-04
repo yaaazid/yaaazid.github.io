@@ -1,0 +1,609 @@
+<!doctype html>
+
+<html lang="en" class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Building a design system from scratch | Yazid Denny Troya</title>
+    <meta
+      name="description"
+      content="Lessons from merging four component libraries into one, and why the hardest part had nothing to do with components." />
+    <link rel="canonical" href="https://snapline-website.netlify.app/journal/design-system/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#efebe2" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Building a design system from scratch | Yazid Denny Troya" />
+    <meta
+      property="og:description"
+      content="Lessons from merging four component libraries into one, and why the hardest part had nothing to do with components." />
+    <meta property="og:url" content="https://snapline-website.netlify.app/journal/design-system/" />
+    <meta name="twitter:card" content="summary" />
+    <script>
+      document.documentElement.classList.replace("no-js", "js");
+    </script>
+    <link rel="stylesheet" href="/_astro/Base.RYhzEPlz.css" />
+    <style>
+      .articles[data-astro-cid-euwjqsyb] {
+        border-top: 1px solid var(--ink);
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      li[data-astro-cid-euwjqsyb] {
+        border-bottom: 1px solid var(--line);
+      }
+      .row[data-astro-cid-euwjqsyb] {
+        grid-template-columns: 9rem 1fr 7rem 6.5rem 2rem;
+        align-items: baseline;
+        gap: 1.5rem;
+        padding: 1.9rem 0;
+        display: grid;
+      }
+      .row[data-astro-cid-euwjqsyb] time[data-astro-cid-euwjqsyb],
+      .row[data-astro-cid-euwjqsyb] .mono[data-astro-cid-euwjqsyb] {
+        font-size: 0.68rem;
+      }
+      .title[data-astro-cid-euwjqsyb] {
+        max-width: 26ch;
+        font-size: clamp(1.6rem, 2.6vw, 2.3rem);
+        line-height: 1.08;
+        transition: color 0.3s;
+      }
+      .excerpt[data-astro-cid-euwjqsyb] {
+        opacity: 0;
+        max-width: 56ch;
+        max-height: 0;
+        transition: max-height 0.5s var(--ease), opacity 0.4s var(--ease);
+        margin-top: 0.5rem;
+        overflow: hidden;
+      }
+      .row[data-astro-cid-euwjqsyb]:hover .excerpt[data-astro-cid-euwjqsyb],
+      .row[data-astro-cid-euwjqsyb]:focus-visible .excerpt[data-astro-cid-euwjqsyb] {
+        opacity: 1;
+        max-height: 6rem;
+      }
+      .row[data-astro-cid-euwjqsyb]:hover .title[data-astro-cid-euwjqsyb] {
+        color: var(--accent);
+      }
+      .tag[data-astro-cid-euwjqsyb] {
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        justify-self: start;
+        padding: 0.25rem 0.55rem;
+      }
+      .go[data-astro-cid-euwjqsyb] {
+        text-align: right;
+        transition: transform 0.4s var(--ease);
+        font-size: 1.3rem;
+      }
+      .row[data-astro-cid-euwjqsyb]:hover .go[data-astro-cid-euwjqsyb] {
+        color: var(--accent);
+        transform: translate(5px);
+      }
+      .empty[data-astro-cid-euwjqsyb] {
+        border: 1px dashed var(--line);
+        text-align: center;
+        justify-items: center;
+        gap: 0.75rem;
+        padding: 4rem 2rem;
+        display: grid;
+      }
+      @media (width <= 860px) {
+        .row[data-astro-cid-euwjqsyb] {
+          grid-template-columns: 1fr auto;
+          gap: 0.5rem 1rem;
+        }
+        .main[data-astro-cid-euwjqsyb] {
+          grid-area: 2/1/auto/-1;
+        }
+        .excerpt[data-astro-cid-euwjqsyb] {
+          opacity: 1;
+          max-height: none;
+        }
+        .tag[data-astro-cid-euwjqsyb],
+        .go[data-astro-cid-euwjqsyb] {
+          display: none;
+        }
+      }
+      .progress[data-astro-cid-4vwujxvv] {
+        z-index: 70;
+        background: var(--accent);
+        transform-origin: 0;
+        height: 2px;
+        transform: scaleX(var(--p,0));
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+      }
+      .post[data-astro-cid-4vwujxvv] {
+        padding-block: clamp(3rem, 7vw, 6rem);
+      }
+      .post-head[data-astro-cid-4vwujxvv],
+      .post-body[data-astro-cid-4vwujxvv],
+      .byline[data-astro-cid-4vwujxvv] {
+        max-width: 760px;
+        margin-inline: auto;
+      }
+      .post-head[data-astro-cid-4vwujxvv] {
+        border-bottom: 1px solid var(--line);
+        justify-items: start;
+        gap: 1.5rem;
+        margin-bottom: 3rem;
+        padding-bottom: 3rem;
+        display: grid;
+      }
+      .back[data-astro-cid-4vwujxvv] {
+        color: var(--muted);
+        font-size: 0.7rem;
+      }
+      .back[data-astro-cid-4vwujxvv]:hover {
+        color: var(--accent);
+      }
+      .meta[data-astro-cid-4vwujxvv] {
+        color: var(--muted);
+        flex-wrap: wrap;
+        gap: 0.6rem;
+        font-size: 0.68rem;
+        display: flex;
+      }
+      .post-title[data-astro-cid-4vwujxvv] {
+        letter-spacing: -0.015em;
+        font-size: clamp(2.75rem, 6.5vw, 5.5rem);
+        line-height: 0.98;
+      }
+      .lede[data-astro-cid-4vwujxvv] {
+        max-width: 52ch;
+      }
+      .post-body[data-astro-cid-4vwujxvv] > p:first-child:first-letter {
+        float: left;
+        font-family: var(--serif);
+        color: var(--accent);
+        padding: 0.08em 0.1em 0 0;
+        font-size: 4.6em;
+        line-height: 0.8;
+      }
+      .byline[data-astro-cid-4vwujxvv] {
+        border-top: 1px solid var(--line);
+        gap: 0.3rem;
+        margin-top: 4rem;
+        padding-top: 1.5rem;
+        display: grid;
+      }
+      .byline[data-astro-cid-4vwujxvv] .mono[data-astro-cid-4vwujxvv] {
+        font-size: 0.66rem;
+      }
+    </style>
+  </head>
+  <body id="top">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="header" data-header data-astro-cid-nen7h5rs>
+      <div class="wrap header-inner" data-astro-cid-nen7h5rs>
+        <a href="/" class="logo" aria-label="Yazid Denny Troya, home" data-astro-cid-f7espo7c>
+          <svg
+            class="logo-mark"
+            viewBox="0 0 24 24"
+            width="22"
+            height="22"
+            aria-hidden="true"
+            data-astro-cid-f7espo7c>
+            <path
+              d="M12 0v24M0 12h24"
+              stroke="currentColor"
+              stroke-width="1"
+              stroke-dasharray="2 2"
+              data-astro-cid-f7espo7c>
+            </path>
+            <rect
+              x="6.5"
+              y="6.5"
+              width="11"
+              height="11"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              data-astro-cid-f7espo7c>
+            </rect>
+            <circle cx="17.5" cy="6.5" r="2.2" fill="var(--accent)" data-astro-cid-f7espo7c>
+            </circle>
+          </svg><span data-astro-cid-f7espo7c>Yazid Denny Troya</span>
+        </a>
+        <p class="status mono" data-astro-cid-nen7h5rs>
+          <span class="dot" aria-hidden="true" data-astro-cid-nen7h5rs></span>Booking projects from
+          February 2027
+        </p>
+        <a href="/contact" class="btn btn--sm" data-astro-cid-nen7h5rs>Get in touch<span
+          class="arrow"
+          aria-hidden="true"
+          data-astro-cid-nen7h5rs>→</span></a>
+      </div>
+    </header>
+    <main id="main">
+      <div class="progress" data-read-progress aria-hidden="true" data-astro-cid-4vwujxvv></div>
+      <article class="wrap post" data-astro-cid-4vwujxvv>
+        <header class="post-head" data-astro-cid-4vwujxvv>
+          <a href="/journal" class="mono back" data-astro-cid-4vwujxvv>← Journal</a>
+          <p class="mono meta" data-astro-cid-4vwujxvv>
+            <span class="accent" data-astro-cid-4vwujxvv>Process</span
+            ><span data-astro-cid-4vwujxvv>·</span><time
+              datetime="2026-10-07T00:00:00.000Z"
+              data-astro-cid-4vwujxvv>7 October 2026</time><span data-astro-cid-4vwujxvv>·</span
+            ><span data-astro-cid-4vwujxvv>8 min read</span>
+          </p>
+          <h1 class="post-title serif" data-astro-cid-4vwujxvv>
+            Building a design system from scratch
+          </h1>
+          <p class="lede" data-astro-cid-4vwujxvv>
+            Lessons from merging four component libraries into one, and why the hardest part had
+            nothing to do with components.
+          </p>
+        </header>
+        <div class="prose post-body" data-astro-cid-4vwujxvv>
+          <p>
+            When I started on Lattice, Otterpay’s design system, the brief was simple: merge four
+            libraries into one. Six months later I can say the components were the easy part.
+          </p>
+          <h2 id="start-with-an-audit-not-a-library">Start with an audit, not a library</h2>
+          <p>
+            We screenshotted every button, input and modal across both products and pinned them to
+            one enormous board. Seeing 37 button variants side by side ended every debate about
+            whether a system was needed.
+          </p>
+          <h2 id="tokens-before-components">Tokens before components</h2>
+          <p>
+            We defined colour, type, spacing, radius and elevation as tokens before designing a
+            single component. Our three-tier structure:
+          </p>
+          <ul>
+            <li>
+              <strong>Primitive tokens</strong> are raw values, such as <code>blue-600</code>.
+            </li>
+            <li>
+              <strong>Semantic tokens</strong> describe intent, such as <code>action-primary</code>.
+            </li>
+            <li>
+              <strong>Component tokens</strong> are specific overrides, such as <code
+              >button-primary-bg</code>.
+            </li>
+          </ul>
+          <p>That structure turned a rebrand into a three-day job.</p>
+          <h2 id="governance-is-the-product">Governance is the product</h2>
+          <p>
+            A design system without a contribution model becomes a museum. We set up a lightweight
+            fortnightly review where any team could propose additions, and we published a changelog
+            that people actually read.
+          </p>
+          <h2 id="measure-adoption">Measure adoption</h2>
+          <p>
+            We tracked the share of production screens built only from Lattice components. Watching
+            it climb from 18% to 91% was the best motivation the team had.
+          </p>
+        </div>
+        <footer class="byline" data-astro-cid-4vwujxvv>
+          <span class="mono muted" data-astro-cid-4vwujxvv>Written by</span
+          ><span data-astro-cid-4vwujxvv>Ines Calloway, Independent Product Designer, Lisbon</span>
+        </footer>
+      </article>
+      <section class="section wrap" aria-labelledby="more-title" data-astro-cid-4vwujxvv>
+        <div class="section-head" data-astro-cid-4vwujxvv>
+          <p class="label" data-astro-cid-4vwujxvv>Keep reading</p>
+          <h2 id="more-title" class="h2" data-astro-cid-4vwujxvv>More from the journal</h2>
+        </div>
+        <ul class="articles" data-astro-cid-euwjqsyb>
+          <li class="reveal" style="--i:0" data-astro-cid-euwjqsyb>
+            <a href="/journal/constraints" class="row" data-astro-cid-euwjqsyb>
+              <time class="mono muted" datetime="2026-11-18T00:00:00.000Z" data-astro-cid-euwjqsyb
+              >18 Nov 2026</time>
+              <div class="main" data-astro-cid-euwjqsyb>
+                <h3 class="title serif" data-astro-cid-euwjqsyb>
+                  Why constraints are the foundation of great design
+                </h3>
+                <p class="excerpt muted" data-astro-cid-euwjqsyb>
+                  Blank canvases are overrated. The best briefs I have worked on came with tight,
+                  specific limits.
+                </p>
+              </div>
+              <span class="mono tag" data-astro-cid-euwjqsyb>Design</span><span
+                class="mono muted"
+                data-astro-cid-euwjqsyb>6 min read</span><span
+                class="go"
+                aria-hidden="true"
+                data-astro-cid-euwjqsyb>→</span>
+            </a>
+          </li>
+          <li class="reveal" style="--i:1" data-astro-cid-euwjqsyb>
+            <a href="/journal/white-space" class="row" data-astro-cid-euwjqsyb>
+              <time class="mono muted" datetime="2026-10-29T00:00:00.000Z" data-astro-cid-euwjqsyb
+              >29 Oct 2026</time>
+              <div class="main" data-astro-cid-euwjqsyb>
+                <h3 class="title serif" data-astro-cid-euwjqsyb>
+                  The art of white space in modern interfaces
+                </h3>
+                <p class="excerpt muted" data-astro-cid-euwjqsyb>
+                  White space is not empty space. It is the cheapest and most underused tool for
+                  making an interface feel calm.
+                </p>
+              </div>
+              <span class="mono tag" data-astro-cid-euwjqsyb>Design</span><span
+                class="mono muted"
+                data-astro-cid-euwjqsyb>5 min read</span><span
+                class="go"
+                aria-hidden="true"
+                data-astro-cid-euwjqsyb>→</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+    </main>
+    <footer class="footer" data-astro-cid-jo6i4kqk>
+      <div class="wrap" data-astro-cid-jo6i4kqk>
+        <div class="footer-top" data-astro-cid-jo6i4kqk>
+          <div class="footer-intro" data-astro-cid-jo6i4kqk>
+            <p class="h3" data-astro-cid-jo6i4kqk>
+              Have a product that should feel simpler? <span
+                class="italic accent"
+                data-astro-cid-jo6i4kqk>Let’s talk.</span>
+            </p>
+            <a class="link footer-mail" href="mailto:yazid234g@gmail.com" data-astro-cid-jo6i4kqk
+            >yazid234g@gmail.com</a>
+          </div>
+          <div class="cols" data-astro-cid-jo6i4kqk>
+            <div data-astro-cid-jo6i4kqk>
+              <p class="mono muted" data-astro-cid-jo6i4kqk>Pages</p>
+              <ul data-astro-cid-jo6i4kqk>
+                <li data-astro-cid-jo6i4kqk>
+                  <a class="link-plain" href="/" data-astro-cid-jo6i4kqk>Home</a>
+                </li>
+                <li data-astro-cid-jo6i4kqk>
+                  <a class="link-plain" href="/work" data-astro-cid-jo6i4kqk>Work</a>
+                </li>
+                <li data-astro-cid-jo6i4kqk>
+                  <a class="link-plain" href="/about" data-astro-cid-jo6i4kqk>About</a>
+                </li>
+                <li data-astro-cid-jo6i4kqk>
+                  <a class="link-plain" href="/journal" data-astro-cid-jo6i4kqk>Journal</a>
+                </li>
+              </ul>
+            </div>
+            <div data-astro-cid-jo6i4kqk>
+              <p class="mono muted" data-astro-cid-jo6i4kqk>Info</p>
+              <ul data-astro-cid-jo6i4kqk>
+                <li data-astro-cid-jo6i4kqk>
+                  <a class="link-plain" href="/contact" data-astro-cid-jo6i4kqk>Contact</a>
+                </li>
+                <li data-astro-cid-jo6i4kqk>
+                  <a class="link-plain" href="/privacy" data-astro-cid-jo6i4kqk>Privacy</a>
+                </li>
+                <li data-astro-cid-jo6i4kqk>
+                  <a class="link-plain" href="/terms" data-astro-cid-jo6i4kqk>Terms</a>
+                </li>
+              </ul>
+            </div>
+            <div data-astro-cid-jo6i4kqk>
+              <p class="mono muted" data-astro-cid-jo6i4kqk>Elsewhere</p>
+              <ul data-astro-cid-jo6i4kqk>
+                <li data-astro-cid-jo6i4kqk>
+                  <a
+                    class="link-plain"
+                    href="https://www.linkedin.com/in/yazid-denny-troya-399805394/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-astro-cid-jo6i4kqk>LinkedIn <span
+                    aria-hidden="true"
+                    data-astro-cid-jo6i4kqk>↗</span></a>
+                </li>
+                <li data-astro-cid-jo6i4kqk>
+                  <a
+                    class="link-plain"
+                    href="https://github.com/yaaazid"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-astro-cid-jo6i4kqk>GitHub <span aria-hidden="true" data-astro-cid-jo6i4kqk
+                  >↗</span></a>
+                </li>
+                <li data-astro-cid-jo6i4kqk>
+                  <a
+                    class="link-plain"
+                    href="https://www.instagram.com/yazedtroyaa?fqnt=MWxhbDVtaWt6ZHQ2eg=="
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-astro-cid-jo6i4kqk>Instagram <span
+                    aria-hidden="true"
+                    data-astro-cid-jo6i4kqk>↗</span></a>
+                </li>
+                <li data-astro-cid-jo6i4kqk>
+                  <a
+                    class="link-plain"
+                    href="https://wa.me/6285777610056"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-astro-cid-jo6i4kqk>WhatsApp <span
+                    aria-hidden="true"
+                    data-astro-cid-jo6i4kqk>↗</span></a>
+                </li>
+                <li data-astro-cid-jo6i4kqk>
+                  <a
+                    class="link-plain"
+                    href="https://www.instagram.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-astro-cid-jo6i4kqk>Instagram <span
+                    aria-hidden="true"
+                    data-astro-cid-jo6i4kqk>↗</span></a>
+                </li>
+                <li data-astro-cid-jo6i4kqk>
+                  <a
+                    class="link-plain"
+                    href="https://x.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-astro-cid-jo6i4kqk>X <span aria-hidden="true" data-astro-cid-jo6i4kqk>↗</span
+                  ></a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <p aria-hidden="true" class="wordmark serif" data-astro-cid-jo6i4kqk="">
+          <span data-astro-cid-jo6i4kqk="" style="--i: 0">Y</span><span
+            data-astro-cid-jo6i4kqk=""
+            style="--i: 1">A</span><span data-astro-cid-jo6i4kqk="" style="--i: 2">Z</span><span
+            data-astro-cid-jo6i4kqk=""
+            style="--i: 3">I</span><span data-astro-cid-jo6i4kqk="" style="--i: 4">D</span><span
+            data-astro-cid-jo6i4kqk=""
+            style="--i: 5">&nbsp;</span><span data-astro-cid-jo6i4kqk="" style="--i: 6">D</span><span
+            data-astro-cid-jo6i4kqk=""
+            style="--i: 7">E</span><span data-astro-cid-jo6i4kqk="" style="--i: 8">N</span><span
+            data-astro-cid-jo6i4kqk=""
+            style="--i: 9">N</span><span data-astro-cid-jo6i4kqk="" style="--i: 10">Y</span><span
+            data-astro-cid-jo6i4kqk=""
+            style="--i: 11">&nbsp;</span><span data-astro-cid-jo6i4kqk="" style="--i: 12">T</span><span
+            data-astro-cid-jo6i4kqk=""
+            style="--i: 13">R</span><span data-astro-cid-jo6i4kqk="" style="--i: 14">O</span><span
+            data-astro-cid-jo6i4kqk=""
+            style="--i: 15">Y</span><span data-astro-cid-jo6i4kqk="" style="--i: 16">A</span>
+        </p>
+        <div class="footer-bottom mono" data-astro-cid-jo6i4kqk>
+          <span data-astro-cid-jo6i4kqk>© 2026 Ines Calloway</span><span data-astro-cid-jo6i4kqk><time
+            data-clock
+            data-tz="Europe/Lisbon"
+            data-astro-cid-jo6i4kqk>--:--</time> in Lisbon</span><a
+            href="#top"
+            class="to-top"
+            data-to-top
+            data-astro-cid-jo6i4kqk>Back to top ↑</a>
+        </div>
+      </div>
+    </footer>
+    <nav class="dock" aria-label="Primary" data-astro-cid-4pg35wjo>
+      <ul data-astro-cid-4pg35wjo>
+        <li data-astro-cid-4pg35wjo>
+          <a href="/" data-key="H" aria-keyshortcuts="H" data-astro-cid-4pg35wjo><span
+            class="dock-label"
+            data-astro-cid-4pg35wjo>Home</span><kbd data-astro-cid-4pg35wjo>H</kbd></a>
+        </li>
+        <li data-astro-cid-4pg35wjo>
+          <a href="/work" data-key="W" aria-keyshortcuts="W" data-astro-cid-4pg35wjo><span
+            class="dock-label"
+            data-astro-cid-4pg35wjo>Work</span><kbd data-astro-cid-4pg35wjo>W</kbd></a>
+        </li>
+        <li data-astro-cid-4pg35wjo>
+          <a href="/about" data-key="A" aria-keyshortcuts="A" data-astro-cid-4pg35wjo><span
+            class="dock-label"
+            data-astro-cid-4pg35wjo>About</span><kbd data-astro-cid-4pg35wjo>A</kbd></a>
+        </li>
+        <li data-astro-cid-4pg35wjo>
+          <a
+            href="/journal"
+            data-key="J"
+            aria-current="page"
+            aria-keyshortcuts="J"
+            data-astro-cid-4pg35wjo><span class="dock-label" data-astro-cid-4pg35wjo>Journal</span
+          ><kbd data-astro-cid-4pg35wjo>J</kbd></a>
+        </li>
+        <li data-astro-cid-4pg35wjo>
+          <a href="/contact" data-key="C" aria-keyshortcuts="C" data-astro-cid-4pg35wjo><span
+            class="dock-label"
+            data-astro-cid-4pg35wjo>Contact</span><kbd data-astro-cid-4pg35wjo>C</kbd></a>
+        </li>
+      </ul>
+      <span class="dock-meter mono" aria-hidden="true" data-astro-cid-4pg35wjo><span
+        class="dock-meter-k"
+        data-astro-cid-4pg35wjo>y</span><span data-scroll-readout data-astro-cid-4pg35wjo>0</span>%</span>
+    </nav>
+    <script type="module">
+      var e = window.matchMedia(`(prefers-reduced-motion: reduce)`).matches,
+        t = document.querySelectorAll(`.reveal`);
+      if (`IntersectionObserver` in window && !e) {
+        let e = new IntersectionObserver(
+          (t) => {
+            for (let n of t)
+              n.isIntersecting && (n.target.classList.add(`in`), e.unobserve(n.target));
+          },
+          { rootMargin: `0px 0px -8% 0px`, threshold: 0.08 },
+        );
+        t.forEach((t) => e.observe(t));
+      } else t.forEach((e) => e.classList.add(`in`));
+      var n = document.querySelector(`[data-header]`),
+        r = document.querySelector(`[data-scroll-readout]`),
+        i = !1,
+        a = () => {
+          i ||
+            ((i = !0),
+            requestAnimationFrame(() => {
+              let e = window.scrollY;
+              if ((n?.classList.toggle(`scrolled`, e > 12), r)) {
+                let t = document.documentElement.scrollHeight - window.innerHeight;
+                r.textContent = String(t > 0 ? Math.round((e / t) * 100) : 0);
+              }
+              i = !1;
+            }));
+        };
+      window.addEventListener(`scroll`, a, { passive: !0 }), a();
+      var o = new Map();
+      document.querySelectorAll(`[data-key]`).forEach((e) => {
+        o.set(e.dataset.key.toLowerCase(), e);
+      }),
+        window.addEventListener(`keydown`, (t) => {
+          if (t.metaKey || t.ctrlKey || t.altKey || t.shiftKey || t.repeat) return;
+          let n = t.target;
+          if (n && (n.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(n.tagName))) return;
+          let r = o.get(t.key.toLowerCase());
+          r &&
+            (t.preventDefault(),
+            r.classList.add(`pressed`),
+            r.getAttribute(`aria-current`) === `page`
+              ? (window.scrollTo({ top: 0, behavior: e ? `auto` : `smooth` }),
+                setTimeout(() => r.classList.remove(`pressed`), 150))
+              : setTimeout(() => (window.location.href = r.href), 90));
+        }),
+        document.querySelectorAll(`[data-to-top]`).forEach((t) =>
+          t.addEventListener(`click`, (t) => {
+            t.preventDefault(), window.scrollTo({ top: 0, behavior: e ? `auto` : `smooth` });
+          }),
+        );
+      var s = document.querySelectorAll(`[data-clock]`);
+      if (s.length) {
+        let e = () => {
+          s.forEach((e) => {
+            e.textContent = new Intl.DateTimeFormat(`en-GB`, {
+              hour: `2-digit`,
+              minute: `2-digit`,
+              timeZone: e.dataset.tz,
+            }).format(new Date());
+          });
+        };
+        e(), setInterval(e, 15e3);
+      }
+      document.querySelectorAll(`[data-copy]`).forEach((e) => {
+        let t = e.querySelector(`[data-copy-label]`),
+          n = t?.textContent ?? ``;
+        e.addEventListener(`click`, async () => {
+          try {
+            await navigator.clipboard.writeText(e.dataset.copy),
+              t && (t.textContent = `Copied to clipboard`),
+              e.classList.add(`copied`);
+          } catch {
+            window.location.href = `mailto:${e.dataset.copy}`;
+            return;
+          }
+          setTimeout(() => {
+            t && (t.textContent = n), e.classList.remove(`copied`);
+          }, 2200);
+        });
+      });
+    </script>
+  </body>
+</html>
+<script type="module">
+  var e = document.querySelector(`[data-read-progress]`), t = document.querySelector(`.post`);
+  if (e && t) {
+    let n = () => {
+      let n2 = t.getBoundingClientRect(),
+        r = n2.height - window.innerHeight,
+        i = r > 0 ? Math.min(1, Math.max(0, -n2.top / r)) : 1;
+      e.style.setProperty(`--p`, i.toFixed(4));
+    };
+    window.addEventListener(`scroll`, n, { passive: true }), n();
+  }
+</script>

@@ -1,0 +1,605 @@
+<!doctype html>
+
+<html lang="en" class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Experiences | Yazid Denny Troya</title>
+    <meta name="description" content="Notes on product design, process and craft." />
+    <link rel="canonical" href="https://snapline-website.netlify.app/journal/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#efebe2" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Experiences | Yazid Denny Troya" />
+    <meta property="og:description" content="Notes on product design, process and craft." />
+    <meta property="og:url" content="https://snapline-website.netlify.app/journal/" />
+    <meta name="twitter:card" content="summary" />
+    <script>
+      document.documentElement.classList.replace("no-js", "js");
+    </script>
+    <link rel="stylesheet" href="/_astro/Base.RYhzEPlz.css" />
+    <style>
+      .page-head[data-astro-cid-73dgtvns] {
+        padding-block: clamp(4rem, 10vw, 8rem) clamp(3rem, 6vw, 5rem);
+        position: relative;
+      }
+      .page-head[data-astro-cid-73dgtvns]:before {
+        content: "";
+        z-index: -1;
+        background:
+          radial-gradient(
+            circle at 1px 1px,
+            color-mix(in srgb, var(--ink) 14%, transparent) 1px,
+            transparent 1.4px) 0 0 / 24px 24px;
+        position: absolute;
+        inset: -4.75rem 0 0;
+        mask-image: linear-gradient(#000 55%, #0000);
+      }
+      .wrap[data-astro-cid-73dgtvns] {
+        justify-items: start;
+        gap: 2rem;
+        display: grid;
+      }
+      .ph-title[data-astro-cid-73dgtvns] {
+        max-width: 14ch;
+      }
+      .lede[data-astro-cid-73dgtvns] {
+        max-width: 46ch;
+      }
+      .ph-in[data-astro-cid-73dgtvns] {
+        opacity: 0;
+        animation: ph 0.9s var(--ease) forwards;
+        animation-delay: calc(var(--d,0) * 0.11s + 80ms);
+        transform: translateY(22px);
+      }
+      @keyframes ph {
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .ph-in[data-astro-cid-73dgtvns] {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      .articles[data-astro-cid-euwjqsyb] {
+        border-top: 1px solid var(--ink);
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      li[data-astro-cid-euwjqsyb] {
+        border-bottom: 1px solid var(--line);
+      }
+      .row[data-astro-cid-euwjqsyb] {
+        grid-template-columns: 9rem 1fr 7rem 6.5rem 2rem;
+        align-items: baseline;
+        gap: 1.5rem;
+        padding: 1.9rem 0;
+        display: grid;
+      }
+      .row[data-astro-cid-euwjqsyb] time[data-astro-cid-euwjqsyb],
+      .row[data-astro-cid-euwjqsyb] .mono[data-astro-cid-euwjqsyb] {
+        font-size: 0.68rem;
+      }
+      .title[data-astro-cid-euwjqsyb] {
+        max-width: 26ch;
+        font-size: clamp(1.6rem, 2.6vw, 2.3rem);
+        line-height: 1.08;
+        transition: color 0.3s;
+      }
+      .excerpt[data-astro-cid-euwjqsyb] {
+        opacity: 0;
+        max-width: 56ch;
+        max-height: 0;
+        transition: max-height 0.5s var(--ease), opacity 0.4s var(--ease);
+        margin-top: 0.5rem;
+        overflow: hidden;
+      }
+      .row[data-astro-cid-euwjqsyb]:hover .excerpt[data-astro-cid-euwjqsyb],
+      .row[data-astro-cid-euwjqsyb]:focus-visible .excerpt[data-astro-cid-euwjqsyb] {
+        opacity: 1;
+        max-height: 6rem;
+      }
+      .row[data-astro-cid-euwjqsyb]:hover .title[data-astro-cid-euwjqsyb] {
+        color: var(--accent);
+      }
+      .tag[data-astro-cid-euwjqsyb] {
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        justify-self: start;
+        padding: 0.25rem 0.55rem;
+      }
+      .go[data-astro-cid-euwjqsyb] {
+        text-align: right;
+        transition: transform 0.4s var(--ease);
+        font-size: 1.3rem;
+      }
+      .row[data-astro-cid-euwjqsyb]:hover .go[data-astro-cid-euwjqsyb] {
+        color: var(--accent);
+        transform: translate(5px);
+      }
+      .empty[data-astro-cid-euwjqsyb] {
+        border: 1px dashed var(--line);
+        text-align: center;
+        justify-items: center;
+        gap: 0.75rem;
+        padding: 4rem 2rem;
+        display: grid;
+      }
+      @media (width <= 860px) {
+        .row[data-astro-cid-euwjqsyb] {
+          grid-template-columns: 1fr auto;
+          gap: 0.5rem 1rem;
+        }
+        .main[data-astro-cid-euwjqsyb] {
+          grid-area: 2/1/auto/-1;
+        }
+        .excerpt[data-astro-cid-euwjqsyb] {
+          opacity: 1;
+          max-height: none;
+        }
+        .tag[data-astro-cid-euwjqsyb],
+        .go[data-astro-cid-euwjqsyb] {
+          display: none;
+        }
+      }
+      .cta[data-astro-cid-df764wnf] {
+        border-top: 1px solid var(--line);
+        background:
+          linear-gradient(
+            to right,
+            var(--line-soft) 1px,
+            transparent 1px) 0 0 / calc(100% / 12) 100%;
+        padding-block: clamp(5rem, 12vw, 10rem);
+      }
+      .cta-inner[data-astro-cid-df764wnf] {
+        gap: 2.5rem;
+        display: grid;
+      }
+      .cta-title[data-astro-cid-df764wnf] {
+        font-family: var(--serif);
+        letter-spacing: -0.025em;
+        font-size: clamp(3.5rem, 11vw, 10.5rem);
+        line-height: 0.9;
+      }
+      .cta-foot[data-astro-cid-df764wnf] {
+        grid-template-columns: 1fr auto;
+        align-items: end;
+        gap: 2rem;
+        display: grid;
+      }
+      .cta-actions[data-astro-cid-df764wnf] {
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 2rem;
+        display: flex;
+      }
+      .copy[data-astro-cid-df764wnf] {
+        text-align: left;
+        background: 0 0;
+        border: 0;
+        gap: 0.3rem;
+        padding: 0;
+        display: grid;
+      }
+      .copy[data-astro-cid-df764wnf] .mono[data-astro-cid-df764wnf] {
+        font-size: 0.64rem;
+      }
+      .copy-mail[data-astro-cid-df764wnf] {
+        border-bottom: 1px solid;
+        font-size: 1.15rem;
+        transition: color 0.2s;
+      }
+      .copy[data-astro-cid-df764wnf]:hover .copy-mail[data-astro-cid-df764wnf],
+      .copy[data-astro-cid-df764wnf].copied .copy-mail[data-astro-cid-df764wnf] {
+        color: var(--accent);
+      }
+      @media (width <= 860px) {
+        .cta-foot[data-astro-cid-df764wnf] {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body id="top">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="header" data-header data-astro-cid-nen7h5rs>
+      <div class="wrap header-inner" data-astro-cid-nen7h5rs>
+        <a aria-label="Yazid Denny Troya, home" class="logo" data-astro-cid-f7espo7c="" href="/">
+          <svg
+            aria-hidden="true"
+            class="logo-mark"
+            data-astro-cid-f7espo7c=""
+            height="22"
+            viewbox="0 0 24 24"
+            width="22">
+            <path
+              d="M12 0v24M0 12h24"
+              data-astro-cid-f7espo7c=""
+              stroke="currentColor"
+              stroke-dasharray="2 2"
+              stroke-width="1">
+            </path>
+            <rect
+              data-astro-cid-f7espo7c=""
+              fill="none"
+              height="11"
+              stroke="currentColor"
+              stroke-width="1.5"
+              width="11"
+              x="6.5"
+              y="6.5">
+            </rect>
+            <circle cx="17.5" cy="6.5" data-astro-cid-f7espo7c="" fill="var(--accent)" r="2.2">
+            </circle>
+          </svg><span data-astro-cid-f7espo7c="">Yazid Denny Troya</span>
+        </a>
+        <p class="status mono" data-astro-cid-nen7h5rs>
+          <span class="dot" aria-hidden="true" data-astro-cid-nen7h5rs></span>Booking projects from
+          February 2027
+        </p>
+        <a href="/contact" class="btn btn--sm" data-astro-cid-nen7h5rs>Get in touch<span
+          class="arrow"
+          aria-hidden="true"
+          data-astro-cid-nen7h5rs>→</span></a>
+      </div>
+    </header>
+    <main id="main">
+      <header class="page-head" data-astro-cid-73dgtvns>
+        <div class="wrap" data-astro-cid-73dgtvns>
+          <p class="label ph-in" style="--d:0" data-astro-cid-73dgtvns>Experiences · 3 articles</p>
+          <h1 class="display ph-title ph-in" style="--d:1" data-astro-cid-73dgtvns>
+            Notes on design and<em class="italic accent" data-astro-cid-73dgtvns> craft</em>
+          </h1>
+          <p class="lede ph-in" style="--d:2" data-astro-cid-73dgtvns>
+            Short essays on the decisions behind calm, clear products. Written slowly and published
+            when there is something worth saying.
+          </p>
+        </div>
+      </header>
+      <section class="section" style="padding-top: 1rem">
+        <div class="wrap">
+          <ul class="articles" data-astro-cid-euwjqsyb>
+            <li class="reveal" style="--i:0" data-astro-cid-euwjqsyb>
+              <a href="/journal/constraints" class="row" data-astro-cid-euwjqsyb>
+                <time
+                  class="mono muted"
+                  datetime="2026-11-18T00:00:00.000Z"
+                  data-astro-cid-euwjqsyb>18 Nov 2026</time>
+                <div class="main" data-astro-cid-euwjqsyb>
+                  <h3 class="title serif" data-astro-cid-euwjqsyb>
+                    Why constraints are the foundation of great design
+                  </h3>
+                  <p class="excerpt muted" data-astro-cid-euwjqsyb>
+                    Blank canvases are overrated. The best briefs I have worked on came with tight,
+                    specific limits.
+                  </p>
+                </div>
+                <span class="mono tag" data-astro-cid-euwjqsyb>Design</span><span
+                  class="mono muted"
+                  data-astro-cid-euwjqsyb>6 min read</span><span
+                  class="go"
+                  aria-hidden="true"
+                  data-astro-cid-euwjqsyb>→</span>
+              </a>
+            </li>
+            <li class="reveal" style="--i:1" data-astro-cid-euwjqsyb>
+              <a href="/journal/white-space" class="row" data-astro-cid-euwjqsyb>
+                <time
+                  class="mono muted"
+                  datetime="2026-10-29T00:00:00.000Z"
+                  data-astro-cid-euwjqsyb>29 Oct 2026</time>
+                <div class="main" data-astro-cid-euwjqsyb>
+                  <h3 class="title serif" data-astro-cid-euwjqsyb>
+                    The art of white space in modern interfaces
+                  </h3>
+                  <p class="excerpt muted" data-astro-cid-euwjqsyb>
+                    White space is not empty space. It is the cheapest and most underused tool for
+                    making an interface feel calm.
+                  </p>
+                </div>
+                <span class="mono tag" data-astro-cid-euwjqsyb>Design</span><span
+                  class="mono muted"
+                  data-astro-cid-euwjqsyb>5 min read</span><span
+                  class="go"
+                  aria-hidden="true"
+                  data-astro-cid-euwjqsyb>→</span>
+              </a>
+            </li>
+            <li class="reveal" style="--i:2" data-astro-cid-euwjqsyb>
+              <a href="/journal/design-system" class="row" data-astro-cid-euwjqsyb>
+                <time
+                  class="mono muted"
+                  datetime="2026-10-07T00:00:00.000Z"
+                  data-astro-cid-euwjqsyb>7 Oct 2026</time>
+                <div class="main" data-astro-cid-euwjqsyb>
+                  <h3 class="title serif" data-astro-cid-euwjqsyb>
+                    Building a design system from scratch
+                  </h3>
+                  <p class="excerpt muted" data-astro-cid-euwjqsyb>
+                    Lessons from merging four component libraries into one, and why the hardest part
+                    had nothing to do with components.
+                  </p>
+                </div>
+                <span class="mono tag" data-astro-cid-euwjqsyb>Process</span><span
+                  class="mono muted"
+                  data-astro-cid-euwjqsyb>8 min read</span><span
+                  class="go"
+                  aria-hidden="true"
+                  data-astro-cid-euwjqsyb>→</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </section>
+      <section class="cta" aria-labelledby="cta-title" data-astro-cid-df764wnf>
+        <div class="wrap cta-inner" data-astro-cid-df764wnf>
+          <p class="label reveal" data-astro-cid-df764wnf>Next step</p>
+          <h2 id="cta-title" class="cta-title reveal" style="--i:1" data-astro-cid-df764wnf>
+            Let’s make it <em class="italic accent" data-astro-cid-df764wnf>obvious</em
+            ><br data-astro-cid-df764wnf />together.
+          </h2>
+          <div class="cta-foot reveal" style="--i:2" data-astro-cid-df764wnf>
+            <p class="lede" data-astro-cid-df764wnf>
+              Tell me about your product and where it feels stuck. I reply to every message within
+              two working days.
+            </p>
+            <div class="cta-actions" data-astro-cid-df764wnf>
+              <a href="/contact" class="btn" data-astro-cid-df764wnf>Start a project <span
+                class="arrow"
+                aria-hidden="true"
+                data-astro-cid-df764wnf>→</span></a><button
+                type="button"
+                class="copy"
+                data-copy="yazid234g@gmail.com"
+                data-astro-cid-df764wnf><span
+                class="mono muted"
+                data-copy-label
+                data-astro-cid-df764wnf>Click to copy email</span><span
+                class="copy-mail"
+                data-astro-cid-df764wnf>yazid234g@gmail.com</span></button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="footer" data-astro-cid-jo6i4kqk="">
+      <div class="wrap" data-astro-cid-jo6i4kqk="">
+        <div class="footer-top" data-astro-cid-jo6i4kqk="">
+          <div class="footer-intro" data-astro-cid-jo6i4kqk="">
+            <p class="h3" data-astro-cid-jo6i4kqk="">
+              Have an app you want built?<span class="italic accent" data-astro-cid-jo6i4kqk=""
+              >Let’s talk.</span>
+            </p>
+            <a
+              class="link footer-mail"
+              data-astro-cid-jo6i4kqk=""
+              href="mailto:yazid234g@gmail.com">yazid234g@gmail.com</a>
+          </div>
+          <div class="cols" data-astro-cid-jo6i4kqk="">
+            <div data-astro-cid-jo6i4kqk="">
+              <p class="mono muted" data-astro-cid-jo6i4kqk="">Pages</p>
+              <ul data-astro-cid-jo6i4kqk="">
+                <li data-astro-cid-jo6i4kqk="">
+                  <a class="link-plain" data-astro-cid-jo6i4kqk="" href="/">Home</a>
+                </li>
+                <li data-astro-cid-jo6i4kqk="">
+                  <a class="link-plain" data-astro-cid-jo6i4kqk="" href="/work">Work</a>
+                </li>
+                <li data-astro-cid-jo6i4kqk="">
+                  <a class="link-plain" data-astro-cid-jo6i4kqk="" href="/about">About</a>
+                </li>
+              </ul>
+            </div>
+            <div data-astro-cid-jo6i4kqk="">
+              <p class="mono muted" data-astro-cid-jo6i4kqk="">Info</p>
+              <ul data-astro-cid-jo6i4kqk="">
+                <li data-astro-cid-jo6i4kqk="">
+                  <a class="link-plain" data-astro-cid-jo6i4kqk="" href="/contact">Contact</a>
+                </li>
+                <li data-astro-cid-jo6i4kqk="">
+                  <a class="link-plain" data-astro-cid-jo6i4kqk="" href="/privacy">Privacy</a>
+                </li>
+                <li data-astro-cid-jo6i4kqk="">
+                  <a class="link-plain" data-astro-cid-jo6i4kqk="" href="/terms">Terms</a>
+                </li>
+              </ul>
+            </div>
+            <div data-astro-cid-jo6i4kqk="">
+              <p class="mono muted" data-astro-cid-jo6i4kqk="">Elsewhere</p>
+              <ul data-astro-cid-jo6i4kqk="">
+                <li data-astro-cid-jo6i4kqk="">
+                  <a
+                    class="link-plain"
+                    data-astro-cid-jo6i4kqk=""
+                    href="https://www.linkedin.com/in/yazid-denny-troya-399805394/"
+                    rel="noopener noreferrer"
+                    target="_blank">LinkedIn <span aria-hidden="true" data-astro-cid-jo6i4kqk="">↗</span
+                  ></a>
+                </li>
+                <li data-astro-cid-jo6i4kqk="">
+                  <a
+                    class="link-plain"
+                    data-astro-cid-jo6i4kqk=""
+                    href="https://github.com/yaaazid"
+                    rel="noopener noreferrer"
+                    target="_blank">GitHub <span aria-hidden="true" data-astro-cid-jo6i4kqk="">↗</span
+                  ></a>
+                </li>
+                <li data-astro-cid-jo6i4kqk="">
+                  <a
+                    class="link-plain"
+                    data-astro-cid-jo6i4kqk=""
+                    href="https://www.instagram.com/yazedtroyaa?fqnt=MWxhbDVtaWt6ZHQ2eg=="
+                    rel="noopener noreferrer"
+                    target="_blank">Instagram <span aria-hidden="true" data-astro-cid-jo6i4kqk="">↗</span
+                  ></a>
+                </li>
+                <li data-astro-cid-jo6i4kqk="">
+                  <a
+                    class="link-plain"
+                    data-astro-cid-jo6i4kqk=""
+                    href="https://wa.me/6285777610056"
+                    rel="noopener noreferrer"
+                    target="_blank">WhatsApp <span aria-hidden="true" data-astro-cid-jo6i4kqk="">↗</span
+                  ></a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <p aria-hidden="true" class="wordmark serif" data-astro-cid-jo6i4kqk="">
+          <span data-astro-cid-jo6i4kqk="" style="--i: 0">Y</span><span
+            data-astro-cid-jo6i4kqk=""
+            style="--i: 1">A</span><span data-astro-cid-jo6i4kqk="" style="--i: 2">Z</span><span
+            data-astro-cid-jo6i4kqk=""
+            style="--i: 3">I</span><span data-astro-cid-jo6i4kqk="" style="--i: 4">D</span><span
+            data-astro-cid-jo6i4kqk=""
+            style="--i: 5">&nbsp;</span><span data-astro-cid-jo6i4kqk="" style="--i: 6">D</span><span
+            data-astro-cid-jo6i4kqk=""
+            style="--i: 7">E</span><span data-astro-cid-jo6i4kqk="" style="--i: 8">N</span><span
+            data-astro-cid-jo6i4kqk=""
+            style="--i: 9">N</span><span data-astro-cid-jo6i4kqk="" style="--i: 10">Y</span><span
+            data-astro-cid-jo6i4kqk=""
+            style="--i: 11">&nbsp;</span><span data-astro-cid-jo6i4kqk="" style="--i: 12">T</span><span
+            data-astro-cid-jo6i4kqk=""
+            style="--i: 13">R</span><span data-astro-cid-jo6i4kqk="" style="--i: 14">O</span><span
+            data-astro-cid-jo6i4kqk=""
+            style="--i: 15">Y</span><span data-astro-cid-jo6i4kqk="" style="--i: 16">A</span>
+        </p>
+        <div class="footer-bottom mono" data-astro-cid-jo6i4kqk="">
+          <span data-astro-cid-jo6i4kqk="">© 2026 Yazid Denny Troya</span
+          ><span data-astro-cid-jo6i4kqk=""><time
+            data-astro-cid-jo6i4kqk=""
+            data-clock=""
+            data-tz="Asia/Jakarta">--:--</time>&nbsp;in Bekasi</span><a
+            class="to-top"
+            data-astro-cid-jo6i4kqk=""
+            data-to-top=""
+            href="#top">Back to top ↑</a>
+        </div>
+      </div>
+    </footer>
+    <nav class="dock" aria-label="Primary" data-astro-cid-4pg35wjo>
+      <ul data-astro-cid-4pg35wjo>
+        <li data-astro-cid-4pg35wjo>
+          <a href="/" data-key="H" aria-keyshortcuts="H" data-astro-cid-4pg35wjo><span
+            class="dock-label"
+            data-astro-cid-4pg35wjo>Home</span><kbd data-astro-cid-4pg35wjo>H</kbd></a>
+        </li>
+        <li data-astro-cid-4pg35wjo>
+          <a href="/work" data-key="W" aria-keyshortcuts="W" data-astro-cid-4pg35wjo><span
+            class="dock-label"
+            data-astro-cid-4pg35wjo>Work</span><kbd data-astro-cid-4pg35wjo>W</kbd></a>
+        </li>
+        <li data-astro-cid-4pg35wjo>
+          <a href="/about" data-key="A" aria-keyshortcuts="A" data-astro-cid-4pg35wjo><span
+            class="dock-label"
+            data-astro-cid-4pg35wjo>About</span><kbd data-astro-cid-4pg35wjo>A</kbd></a>
+        </li>
+        <li data-astro-cid-4pg35wjo>
+          <a
+            href="/journal"
+            data-key="E"
+            aria-current="page"
+            aria-keyshortcuts="E"
+            data-astro-cid-4pg35wjo><span class="dock-label" data-astro-cid-4pg35wjo>Experiences</span
+          ><kbd data-astro-cid-4pg35wjo>E</kbd></a>
+        </li>
+        <li data-astro-cid-4pg35wjo>
+          <a href="/contact" data-key="C" aria-keyshortcuts="C" data-astro-cid-4pg35wjo><span
+            class="dock-label"
+            data-astro-cid-4pg35wjo>Contact</span><kbd data-astro-cid-4pg35wjo>C</kbd></a>
+        </li>
+      </ul>
+      <span class="dock-meter mono" aria-hidden="true" data-astro-cid-4pg35wjo><span
+        class="dock-meter-k"
+        data-astro-cid-4pg35wjo>y</span><span data-scroll-readout data-astro-cid-4pg35wjo>0</span>%</span>
+    </nav>
+    <script type="module">
+      var e = window.matchMedia(`(prefers-reduced-motion: reduce)`).matches,
+        t = document.querySelectorAll(`.reveal`);
+      if (`IntersectionObserver` in window && !e) {
+        let e = new IntersectionObserver(
+          (t) => {
+            for (let n of t)
+              n.isIntersecting && (n.target.classList.add(`in`), e.unobserve(n.target));
+          },
+          { rootMargin: `0px 0px -8% 0px`, threshold: 0.08 },
+        );
+        t.forEach((t) => e.observe(t));
+      } else t.forEach((e) => e.classList.add(`in`));
+      var n = document.querySelector(`[data-header]`),
+        r = document.querySelector(`[data-scroll-readout]`),
+        i = !1,
+        a = () => {
+          i ||
+            ((i = !0),
+            requestAnimationFrame(() => {
+              let e = window.scrollY;
+              if ((n?.classList.toggle(`scrolled`, e > 12), r)) {
+                let t = document.documentElement.scrollHeight - window.innerHeight;
+                r.textContent = String(t > 0 ? Math.round((e / t) * 100) : 0);
+              }
+              i = !1;
+            }));
+        };
+      window.addEventListener(`scroll`, a, { passive: !0 }), a();
+      var o = new Map();
+      document.querySelectorAll(`[data-key]`).forEach((e) => {
+        o.set(e.dataset.key.toLowerCase(), e);
+      }),
+        window.addEventListener(`keydown`, (t) => {
+          if (t.metaKey || t.ctrlKey || t.altKey || t.shiftKey || t.repeat) return;
+          let n = t.target;
+          if (n && (n.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(n.tagName))) return;
+          let r = o.get(t.key.toLowerCase());
+          r &&
+            (t.preventDefault(),
+            r.classList.add(`pressed`),
+            r.getAttribute(`aria-current`) === `page`
+              ? (window.scrollTo({ top: 0, behavior: e ? `auto` : `smooth` }),
+                setTimeout(() => r.classList.remove(`pressed`), 150))
+              : setTimeout(() => (window.location.href = r.href), 90));
+        }),
+        document.querySelectorAll(`[data-to-top]`).forEach((t) =>
+          t.addEventListener(`click`, (t) => {
+            t.preventDefault(), window.scrollTo({ top: 0, behavior: e ? `auto` : `smooth` });
+          }),
+        );
+      var s = document.querySelectorAll(`[data-clock]`);
+      if (s.length) {
+        let e = () => {
+          s.forEach((e) => {
+            e.textContent = new Intl.DateTimeFormat(`en-GB`, {
+              hour: `2-digit`,
+              minute: `2-digit`,
+              timeZone: e.dataset.tz,
+            }).format(new Date());
+          });
+        };
+        e(), setInterval(e, 15e3);
+      }
+      document.querySelectorAll(`[data-copy]`).forEach((e) => {
+        let t = e.querySelector(`[data-copy-label]`),
+          n = t?.textContent ?? ``;
+        e.addEventListener(`click`, async () => {
+          try {
+            await navigator.clipboard.writeText(e.dataset.copy),
+              t && (t.textContent = `Copied to clipboard`),
+              e.classList.add(`copied`);
+          } catch {
+            window.location.href = `mailto:${e.dataset.copy}`;
+            return;
+          }
+          setTimeout(() => {
+            t && (t.textContent = n), e.classList.remove(`copied`);
+          }, 2200);
+        });
+      });
+    </script>
+  </body>
+</html>

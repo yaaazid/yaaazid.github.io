@@ -1,0 +1,994 @@
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lattice | Snapline</title>
+    <meta
+      name="description"
+      content="One design system shared by four product teams and two platforms."
+    />
+    <link rel="canonical" href="https://snapline-website.netlify.app/work/lattice/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#efebe2" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Lattice | Snapline" />
+    <meta
+      property="og:description"
+      content="One design system shared by four product teams and two platforms."
+    />
+    <meta property="og:url" content="https://snapline-website.netlify.app/work/lattice/" />
+    <meta name="twitter:card" content="summary" />
+    <script>
+      document.documentElement.classList.replace("no-js", "js");
+    </script>
+    <link rel="stylesheet" href="/_astro/Base.RYhzEPlz.css" />
+    <style>
+      .cover[data-astro-cid-2z4hosiv] {
+        aspect-ratio: 16/11;
+        border-radius: var(--radius);
+        background: var(--tint);
+        isolation: isolate;
+        position: relative;
+        overflow: hidden;
+      }
+      .cover[data-astro-cid-2z4hosiv].large {
+        aspect-ratio: 16/9;
+      }
+      .cover[data-astro-cid-2z4hosiv]:after {
+        content: "";
+        z-index: -1;
+        background:
+          linear-gradient(90deg, #1c1b1812 1px, #0000 1px) 0 0/32px 32px,
+          linear-gradient(#1c1b1812 1px, #0000 1px) 0 0/32px 32px;
+        position: absolute;
+        inset: 0;
+      }
+      svg[data-astro-cid-2z4hosiv] {
+        width: 100%;
+        height: 100%;
+        transition: transform 0.9s var(--ease);
+      }
+      a:hover .cover[data-astro-cid-2z4hosiv] svg[data-astro-cid-2z4hosiv],
+      a:focus-visible .cover[data-astro-cid-2z4hosiv] svg[data-astro-cid-2z4hosiv] {
+        transform: scale(1.04);
+      }
+      .draw[data-astro-cid-2z4hosiv] {
+        stroke-dasharray: 900;
+        stroke-dashoffset: 900px;
+        animation: draw 2.4s 0.3s var(--ease) forwards;
+      }
+      .draw[data-astro-cid-2z4hosiv].d2 {
+        stroke-dasharray: 5 5;
+        stroke-dashoffset: 0;
+        animation: none;
+      }
+      @keyframes draw {
+        to {
+          stroke-dashoffset: 0;
+        }
+      }
+      .float[data-astro-cid-2z4hosiv] {
+        animation: 6s ease-in-out infinite float;
+      }
+      .float[data-astro-cid-2z4hosiv].f2 {
+        animation-delay: -3s;
+      }
+      @keyframes float {
+        50% {
+          transform: translateY(-8px);
+        }
+      }
+      .pulse[data-astro-cid-2z4hosiv] circle[data-astro-cid-2z4hosiv]:first-child {
+        transform-origin: 420px 150px;
+        animation: 2s ease-out infinite pulse;
+      }
+      @keyframes pulse {
+        0% {
+          opacity: 0.6;
+          transform: scale(0.5);
+        }
+        to {
+          opacity: 0;
+          transform: scale(2);
+        }
+      }
+      .cs-head[data-astro-cid-pznzci7v] {
+        justify-items: start;
+        gap: 1.5rem;
+        padding-block: clamp(3rem, 7vw, 6rem) clamp(2.5rem, 5vw, 4rem);
+        display: grid;
+      }
+      .back[data-astro-cid-pznzci7v] {
+        color: var(--muted);
+        font-size: 0.7rem;
+        transition: color 0.2s;
+      }
+      .back[data-astro-cid-pznzci7v]:hover {
+        color: var(--accent);
+      }
+      .tagline[data-astro-cid-pznzci7v] {
+        max-width: 26ch;
+        color: var(--ink-2);
+        font-size: clamp(1.6rem, 3vw, 2.6rem);
+        line-height: 1.12;
+      }
+      .cs-body[data-astro-cid-pznzci7v] {
+        gap: 3rem var(--gutter);
+        grid-template-columns: repeat(12, 1fr);
+        padding-block: clamp(4rem, 8vw, 7rem);
+        display: grid;
+      }
+      .facts[data-astro-cid-pznzci7v] {
+        grid-column: 1 / span 3;
+      }
+      .facts[data-astro-cid-pznzci7v] dl[data-astro-cid-pznzci7v] {
+        gap: 1.1rem;
+        margin: 0;
+        display: grid;
+        position: sticky;
+        top: 7rem;
+      }
+      .facts[data-astro-cid-pznzci7v] dt[data-astro-cid-pznzci7v] {
+        font-size: 0.66rem;
+      }
+      .facts[data-astro-cid-pznzci7v] dd[data-astro-cid-pznzci7v] {
+        border-bottom: 1px solid var(--line);
+        margin: 0.2rem 0 0;
+        padding-bottom: 1rem;
+      }
+      .prose[data-astro-cid-pznzci7v] {
+        grid-column: 5 / span 8;
+      }
+      .prose[data-astro-cid-pznzci7v] > h2:first-child {
+        margin-top: 0;
+      }
+      .metrics[data-astro-cid-pznzci7v] {
+        gap: var(--gutter);
+        border-top: 1px solid var(--ink);
+        grid-template-columns: repeat(3, 1fr);
+        padding-block: 3rem;
+        display: grid;
+      }
+      .metric-v[data-astro-cid-pznzci7v] {
+        margin-bottom: 0.75rem;
+        font-size: clamp(3rem, 7vw, 6rem);
+        line-height: 1;
+      }
+      .metric[data-astro-cid-pznzci7v] .mono[data-astro-cid-pznzci7v] {
+        font-size: 0.68rem;
+      }
+      .next[data-astro-cid-pznzci7v] {
+        padding-block: clamp(3rem, 7vw, 6rem);
+      }
+      .next-link[data-astro-cid-pznzci7v] {
+        border-top: 1px solid var(--line);
+        gap: 0.75rem;
+        padding-top: 2rem;
+        display: grid;
+      }
+      .next-link[data-astro-cid-pznzci7v] .mono[data-astro-cid-pznzci7v] {
+        font-size: 0.7rem;
+      }
+      .next-title[data-astro-cid-pznzci7v] {
+        font-size: clamp(3rem, 9vw, 8rem);
+        line-height: 0.95;
+        transition: color 0.3s;
+      }
+      .next-title[data-astro-cid-pznzci7v] .arrow[data-astro-cid-pznzci7v] {
+        transition: transform 0.5s var(--ease);
+        display: inline-block;
+      }
+      .next-link[data-astro-cid-pznzci7v]:hover .next-title[data-astro-cid-pznzci7v] {
+        color: var(--accent);
+      }
+      .next-link[data-astro-cid-pznzci7v]:hover .arrow[data-astro-cid-pznzci7v] {
+        transform: translate(0.15em);
+      }
+      @media (width<=860px) {
+        .facts[data-astro-cid-pznzci7v],
+        .prose[data-astro-cid-pznzci7v] {
+          grid-column: 1/-1;
+        }
+        .facts[data-astro-cid-pznzci7v] dl[data-astro-cid-pznzci7v] {
+          grid-template-columns: 1fr 1fr;
+          position: static;
+        }
+        .metrics[data-astro-cid-pznzci7v] {
+          grid-template-columns: 1fr;
+        }
+      }
+      .cta[data-astro-cid-df764wnf] {
+        border-top: 1px solid var(--line);
+        background: linear-gradient(to right, var(--line-soft) 1px, transparent 1px) 0 0 /
+          calc(100% / 12) 100%;
+        padding-block: clamp(5rem, 12vw, 10rem);
+      }
+      .cta-inner[data-astro-cid-df764wnf] {
+        gap: 2.5rem;
+        display: grid;
+      }
+      .cta-title[data-astro-cid-df764wnf] {
+        font-family: var(--serif);
+        letter-spacing: -0.025em;
+        font-size: clamp(3.5rem, 11vw, 10.5rem);
+        line-height: 0.9;
+      }
+      .cta-foot[data-astro-cid-df764wnf] {
+        grid-template-columns: 1fr auto;
+        align-items: end;
+        gap: 2rem;
+        display: grid;
+      }
+      .cta-actions[data-astro-cid-df764wnf] {
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 2rem;
+        display: flex;
+      }
+      .copy[data-astro-cid-df764wnf] {
+        text-align: left;
+        background: 0 0;
+        border: 0;
+        gap: 0.3rem;
+        padding: 0;
+        display: grid;
+      }
+      .copy[data-astro-cid-df764wnf] .mono[data-astro-cid-df764wnf] {
+        font-size: 0.64rem;
+      }
+      .copy-mail[data-astro-cid-df764wnf] {
+        border-bottom: 1px solid;
+        font-size: 1.15rem;
+        transition: color 0.2s;
+      }
+      .copy[data-astro-cid-df764wnf]:hover .copy-mail[data-astro-cid-df764wnf],
+      .copy[data-astro-cid-df764wnf].copied .copy-mail[data-astro-cid-df764wnf] {
+        color: var(--accent);
+      }
+      @media (width<=860px) {
+        .cta-foot[data-astro-cid-df764wnf] {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body id="top">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="header" data-header data-astro-cid-nen7h5rs>
+      <div class="wrap header-inner" data-astro-cid-nen7h5rs>
+        <a href="/" class="logo" aria-label="Snapline, home" data-astro-cid-f7espo7c
+          ><svg
+            class="logo-mark"
+            viewBox="0 0 24 24"
+            width="22"
+            height="22"
+            aria-hidden="true"
+            data-astro-cid-f7espo7c
+          >
+            <path
+              d="M12 0v24M0 12h24"
+              stroke="currentColor"
+              stroke-width="1"
+              stroke-dasharray="2 2"
+              data-astro-cid-f7espo7c
+            ></path>
+            <rect
+              x="6.5"
+              y="6.5"
+              width="11"
+              height="11"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              data-astro-cid-f7espo7c
+            ></rect>
+            <circle
+              cx="17.5"
+              cy="6.5"
+              r="2.2"
+              fill="var(--accent)"
+              data-astro-cid-f7espo7c
+            ></circle></svg
+          ><span data-astro-cid-f7espo7c>Snapline</span></a
+        >
+        <p class="status mono" data-astro-cid-nen7h5rs>
+          <span class="dot" aria-hidden="true" data-astro-cid-nen7h5rs></span>Booking projects from
+          February 2027
+        </p>
+        <a href="/contact" class="btn btn--sm" data-astro-cid-nen7h5rs
+          >Get in touch<span class="arrow" aria-hidden="true" data-astro-cid-nen7h5rs>→</span></a
+        >
+      </div>
+    </header>
+    <main id="main">
+      <article data-astro-cid-pznzci7v>
+        <header class="cs-head wrap" data-astro-cid-pznzci7v>
+          <a href="/work" class="mono back" data-astro-cid-pznzci7v>← All work</a>
+          <p class="label" data-astro-cid-pznzci7v>Design system · 2025</p>
+          <h1 class="display" data-astro-cid-pznzci7v>Lattice</h1>
+          <p class="tagline serif" data-astro-cid-pznzci7v>
+            One design system shared by four product teams and two platforms.
+          </p>
+        </header>
+        <div class="wrap cs-cover reveal" data-astro-cid-pznzci7v>
+          <div
+            class="cover cover--tokens large"
+            style="--tint: #d6bfb4"
+            role="img"
+            aria-label="Illustration of the Lattice interface"
+            data-astro-cid-2z4hosiv
+          >
+            <svg viewBox="0 0 640 440" preserveAspectRatio="xMidYMid slice" data-astro-cid-2z4hosiv>
+              <g class="float" data-astro-cid-2z4hosiv>
+                <rect
+                  x="60"
+                  y="56"
+                  width="250"
+                  height="330"
+                  rx="10"
+                  fill="#f7f4ee"
+                  data-astro-cid-2z4hosiv
+                ></rect>
+                <text
+                  x="80"
+                  y="88"
+                  font-family="IBM Plex Mono"
+                  font-size="10"
+                  fill="#736d64"
+                  data-astro-cid-2z4hosiv
+                >
+                  COLOR / SEMANTIC
+                </text>
+                <g data-astro-cid-2z4hosiv>
+                  <rect
+                    x="80"
+                    y="108"
+                    width="40"
+                    height="40"
+                    rx="6"
+                    fill="#1c1b18"
+                    stroke="#ddd6c7"
+                    data-astro-cid-2z4hosiv
+                  ></rect>
+                  <text
+                    x="134"
+                    y="126"
+                    font-family="Schibsted Grotesk Variable"
+                    font-size="12"
+                    font-weight="600"
+                    fill="#1c1b18"
+                    data-astro-cid-2z4hosiv
+                  >
+                    text-primary
+                  </text>
+                  <text
+                    x="134"
+                    y="142"
+                    font-family="IBM Plex Mono"
+                    font-size="9"
+                    fill="#736d64"
+                    data-astro-cid-2z4hosiv
+                  >
+                    #1C1B18
+                  </text>
+                </g>
+                <g data-astro-cid-2z4hosiv>
+                  <rect
+                    x="80"
+                    y="160"
+                    width="40"
+                    height="40"
+                    rx="6"
+                    fill="#d4532f"
+                    stroke="#ddd6c7"
+                    data-astro-cid-2z4hosiv
+                  ></rect>
+                  <text
+                    x="134"
+                    y="178"
+                    font-family="Schibsted Grotesk Variable"
+                    font-size="12"
+                    font-weight="600"
+                    fill="#1c1b18"
+                    data-astro-cid-2z4hosiv
+                  >
+                    action-primary
+                  </text>
+                  <text
+                    x="134"
+                    y="194"
+                    font-family="IBM Plex Mono"
+                    font-size="9"
+                    fill="#736d64"
+                    data-astro-cid-2z4hosiv
+                  >
+                    #D4532F
+                  </text>
+                </g>
+                <g data-astro-cid-2z4hosiv>
+                  <rect
+                    x="80"
+                    y="212"
+                    width="40"
+                    height="40"
+                    rx="6"
+                    fill="#3f6b4a"
+                    stroke="#ddd6c7"
+                    data-astro-cid-2z4hosiv
+                  ></rect>
+                  <text
+                    x="134"
+                    y="230"
+                    font-family="Schibsted Grotesk Variable"
+                    font-size="12"
+                    font-weight="600"
+                    fill="#1c1b18"
+                    data-astro-cid-2z4hosiv
+                  >
+                    status-success
+                  </text>
+                  <text
+                    x="134"
+                    y="246"
+                    font-family="IBM Plex Mono"
+                    font-size="9"
+                    fill="#736d64"
+                    data-astro-cid-2z4hosiv
+                  >
+                    #3F6B4A
+                  </text>
+                </g>
+                <g data-astro-cid-2z4hosiv>
+                  <rect
+                    x="80"
+                    y="264"
+                    width="40"
+                    height="40"
+                    rx="6"
+                    fill="#c3ccd6"
+                    stroke="#ddd6c7"
+                    data-astro-cid-2z4hosiv
+                  ></rect>
+                  <text
+                    x="134"
+                    y="282"
+                    font-family="Schibsted Grotesk Variable"
+                    font-size="12"
+                    font-weight="600"
+                    fill="#1c1b18"
+                    data-astro-cid-2z4hosiv
+                  >
+                    surface-muted
+                  </text>
+                  <text
+                    x="134"
+                    y="298"
+                    font-family="IBM Plex Mono"
+                    font-size="9"
+                    fill="#736d64"
+                    data-astro-cid-2z4hosiv
+                  >
+                    #C3CCD6
+                  </text>
+                </g>
+                <g data-astro-cid-2z4hosiv>
+                  <rect
+                    x="80"
+                    y="316"
+                    width="40"
+                    height="40"
+                    rx="6"
+                    fill="#e7e2d6"
+                    stroke="#ddd6c7"
+                    data-astro-cid-2z4hosiv
+                  ></rect>
+                  <text
+                    x="134"
+                    y="334"
+                    font-family="Schibsted Grotesk Variable"
+                    font-size="12"
+                    font-weight="600"
+                    fill="#1c1b18"
+                    data-astro-cid-2z4hosiv
+                  >
+                    surface-raised
+                  </text>
+                  <text
+                    x="134"
+                    y="350"
+                    font-family="IBM Plex Mono"
+                    font-size="9"
+                    fill="#736d64"
+                    data-astro-cid-2z4hosiv
+                  >
+                    #E7E2D6
+                  </text>
+                </g>
+              </g>
+              <g class="float f2" data-astro-cid-2z4hosiv>
+                <rect
+                  x="330"
+                  y="88"
+                  width="250"
+                  height="296"
+                  rx="10"
+                  fill="#1c1b18"
+                  data-astro-cid-2z4hosiv
+                ></rect>
+                <text
+                  x="350"
+                  y="120"
+                  font-family="IBM Plex Mono"
+                  font-size="10"
+                  fill="#e9b7a4"
+                  data-astro-cid-2z4hosiv
+                >
+                  TYPE SCALE · 1.333
+                </text>
+                <text
+                  x="350"
+                  y="178"
+                  font-family="Instrument Serif"
+                  font-size="56"
+                  fill="#efebe2"
+                  data-astro-cid-2z4hosiv
+                >
+                  Aa
+                </text>
+                <text
+                  x="430"
+                  y="178"
+                  font-family="Instrument Serif"
+                  font-size="32"
+                  fill="#efebe2"
+                  opacity=".7"
+                  data-astro-cid-2z4hosiv
+                >
+                  Aa
+                </text>
+                <text
+                  x="482"
+                  y="178"
+                  font-family="Instrument Serif"
+                  font-size="20"
+                  fill="#efebe2"
+                  opacity=".5"
+                  data-astro-cid-2z4hosiv
+                >
+                  Aa
+                </text>
+                <line
+                  x1="350"
+                  y1="204"
+                  x2="560"
+                  y2="204"
+                  stroke="#3a3832"
+                  data-astro-cid-2z4hosiv
+                ></line>
+                <rect
+                  x="350"
+                  y="226"
+                  width="110"
+                  height="38"
+                  rx="19"
+                  fill="#d4532f"
+                  data-astro-cid-2z4hosiv
+                ></rect>
+                <text
+                  x="378"
+                  y="250"
+                  font-family="Schibsted Grotesk Variable"
+                  font-size="12"
+                  font-weight="600"
+                  fill="#fff7ef"
+                  data-astro-cid-2z4hosiv
+                >
+                  Continue
+                </text>
+                <rect
+                  x="470"
+                  y="226"
+                  width="90"
+                  height="38"
+                  rx="19"
+                  fill="none"
+                  stroke="#736d64"
+                  data-astro-cid-2z4hosiv
+                ></rect>
+                <text
+                  x="494"
+                  y="250"
+                  font-family="Schibsted Grotesk Variable"
+                  font-size="12"
+                  fill="#efebe2"
+                  data-astro-cid-2z4hosiv
+                >
+                  Cancel
+                </text>
+                <rect
+                  x="350"
+                  y="284"
+                  width="210"
+                  height="40"
+                  rx="6"
+                  fill="#2a2925"
+                  stroke="#3a3832"
+                  data-astro-cid-2z4hosiv
+                ></rect>
+                <text
+                  x="364"
+                  y="309"
+                  font-family="IBM Plex Mono"
+                  font-size="10"
+                  fill="#736d64"
+                  data-astro-cid-2z4hosiv
+                >
+                  space-200 · radius-md
+                </text>
+                <text
+                  x="350"
+                  y="356"
+                  font-family="IBM Plex Mono"
+                  font-size="9"
+                  fill="#736d64"
+                  data-astro-cid-2z4hosiv
+                >
+                  312 TOKENS · 3 PLATFORMS
+                </text>
+              </g>
+            </svg>
+          </div>
+        </div>
+        <div class="wrap cs-body" data-astro-cid-pznzci7v>
+          <aside class="facts" data-astro-cid-pznzci7v>
+            <dl data-astro-cid-pznzci7v>
+              <div data-astro-cid-pznzci7v>
+                <dt class="mono muted" data-astro-cid-pznzci7v>Client</dt>
+                <dd data-astro-cid-pznzci7v>Otterpay</dd>
+              </div>
+              <div data-astro-cid-pznzci7v>
+                <dt class="mono muted" data-astro-cid-pznzci7v>Role</dt>
+                <dd data-astro-cid-pznzci7v>Design system lead</dd>
+              </div>
+              <div data-astro-cid-pznzci7v>
+                <dt class="mono muted" data-astro-cid-pznzci7v>Duration</dt>
+                <dd data-astro-cid-pznzci7v>6 months</dd>
+              </div>
+              <div data-astro-cid-pznzci7v>
+                <dt class="mono muted" data-astro-cid-pznzci7v>Platform</dt>
+                <dd data-astro-cid-pznzci7v>Web, iOS, Android</dd>
+              </div>
+              <div data-astro-cid-pznzci7v>
+                <dt class="mono muted" data-astro-cid-pznzci7v>Year</dt>
+                <dd data-astro-cid-pznzci7v>2025</dd>
+              </div>
+            </dl>
+          </aside>
+          <div class="prose" data-astro-cid-pznzci7v>
+            <h2 id="the-problem">The problem</h2>
+            <p>
+              Otterpay had grown through two acquisitions. That left four product teams, three Figma
+              libraries, two codebases and eleven shades of “brand blue”.
+            </p>
+            <h2 id="the-approach">The approach</h2>
+            <p>
+              We treated Lattice as a product with its own users, roadmap and changelog, not a side
+              project.
+            </p>
+            <ul>
+              <li>
+                <strong>Tokens first.</strong> A three-tier token architecture (primitive, semantic
+                and component) generated for web, iOS and Android from a single source.
+              </li>
+              <li>
+                <strong>Contribution model.</strong> Any team can propose a component. A fortnightly
+                review decides whether it becomes part of Lattice or stays local.
+              </li>
+              <li>
+                <strong>Documentation in context.</strong> Usage guidance lives next to the
+                component in Figma and Storybook, with do and don’t examples taken from real
+                Otterpay screens.
+              </li>
+            </ul>
+            <h2 id="outcome">Outcome</h2>
+            <p>
+              Four libraries became one. Designers reported designing features 2.1 times faster, and
+              the next rebrand took three days instead of an estimated quarter.
+            </p>
+          </div>
+        </div>
+        <section class="wrap metrics" aria-label="Results" data-astro-cid-pznzci7v>
+          <div class="metric reveal" style="--i: 0" data-astro-cid-pznzci7v>
+            <p class="metric-v serif" data-astro-cid-pznzci7v>4 → 1</p>
+            <p class="mono muted" data-astro-cid-pznzci7v>component libraries merged</p>
+          </div>
+          <div class="metric reveal" style="--i: 1" data-astro-cid-pznzci7v>
+            <p class="metric-v serif" data-astro-cid-pznzci7v>312</p>
+            <p class="mono muted" data-astro-cid-pznzci7v>tokens, fully themed</p>
+          </div>
+          <div class="metric reveal" style="--i: 2" data-astro-cid-pznzci7v>
+            <p class="metric-v serif" data-astro-cid-pznzci7v>2.1×</p>
+            <p class="mono muted" data-astro-cid-pznzci7v>faster feature design</p>
+          </div>
+        </section>
+        <nav class="wrap next" aria-label="Next case study" data-astro-cid-pznzci7v>
+          <a href="/work/tidewater" class="next-link" data-astro-cid-pznzci7v
+            ><span class="mono muted" data-astro-cid-pznzci7v>Next project</span
+            ><span class="next-title serif" data-astro-cid-pznzci7v
+              >Tidewater
+              <span class="arrow" aria-hidden="true" data-astro-cid-pznzci7v>→</span></span
+            ><span class="muted" data-astro-cid-pznzci7v
+              >Cash-flow planning that small finance teams actually open on Monday mornings.</span
+            ></a
+          >
+        </nav>
+      </article>
+      <section class="cta" aria-labelledby="cta-title" data-astro-cid-df764wnf>
+        <div class="wrap cta-inner" data-astro-cid-df764wnf>
+          <p class="label reveal" data-astro-cid-df764wnf>Next step</p>
+          <h2 id="cta-title" class="cta-title reveal" style="--i: 1" data-astro-cid-df764wnf>
+            Let’s make it <em class="italic accent" data-astro-cid-df764wnf>obvious</em
+            ><br data-astro-cid-df764wnf />together.
+          </h2>
+          <div class="cta-foot reveal" style="--i: 2" data-astro-cid-df764wnf>
+            <p class="lede" data-astro-cid-df764wnf>
+              Tell me about your product and where it feels stuck. I reply to every message within
+              two working days.
+            </p>
+            <div class="cta-actions" data-astro-cid-df764wnf>
+              <a href="/contact" class="btn" data-astro-cid-df764wnf
+                >Start a project
+                <span class="arrow" aria-hidden="true" data-astro-cid-df764wnf>→</span></a
+              ><button
+                type="button"
+                class="copy"
+                data-copy="hello@snapline.studio"
+                data-astro-cid-df764wnf
+              >
+                <span class="mono muted" data-copy-label data-astro-cid-df764wnf
+                  >Click to copy email</span
+                ><span class="copy-mail" data-astro-cid-df764wnf>hello@snapline.studio</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="footer" data-astro-cid-jo6i4kqk>
+      <div class="wrap" data-astro-cid-jo6i4kqk>
+        <div class="footer-top" data-astro-cid-jo6i4kqk>
+          <div class="footer-intro" data-astro-cid-jo6i4kqk>
+            <p class="h3" data-astro-cid-jo6i4kqk>
+              Have a product that should feel simpler?
+              <span class="italic accent" data-astro-cid-jo6i4kqk>Let’s talk.</span>
+            </p>
+            <a class="link footer-mail" href="mailto:hello@snapline.studio" data-astro-cid-jo6i4kqk
+              >hello@snapline.studio</a
+            >
+          </div>
+          <div class="cols" data-astro-cid-jo6i4kqk>
+            <div data-astro-cid-jo6i4kqk>
+              <p class="mono muted" data-astro-cid-jo6i4kqk>Pages</p>
+              <ul data-astro-cid-jo6i4kqk>
+                <li data-astro-cid-jo6i4kqk>
+                  <a class="link-plain" href="/" data-astro-cid-jo6i4kqk>Home</a>
+                </li>
+                <li data-astro-cid-jo6i4kqk>
+                  <a class="link-plain" href="/work" data-astro-cid-jo6i4kqk>Work</a>
+                </li>
+                <li data-astro-cid-jo6i4kqk>
+                  <a class="link-plain" href="/about" data-astro-cid-jo6i4kqk>About</a>
+                </li>
+                <li data-astro-cid-jo6i4kqk>
+                  <a class="link-plain" href="/journal" data-astro-cid-jo6i4kqk>Journal</a>
+                </li>
+              </ul>
+            </div>
+            <div data-astro-cid-jo6i4kqk>
+              <p class="mono muted" data-astro-cid-jo6i4kqk>Info</p>
+              <ul data-astro-cid-jo6i4kqk>
+                <li data-astro-cid-jo6i4kqk>
+                  <a class="link-plain" href="/contact" data-astro-cid-jo6i4kqk>Contact</a>
+                </li>
+                <li data-astro-cid-jo6i4kqk>
+                  <a class="link-plain" href="/privacy" data-astro-cid-jo6i4kqk>Privacy</a>
+                </li>
+                <li data-astro-cid-jo6i4kqk>
+                  <a class="link-plain" href="/terms" data-astro-cid-jo6i4kqk>Terms</a>
+                </li>
+              </ul>
+            </div>
+            <div data-astro-cid-jo6i4kqk>
+              <p class="mono muted" data-astro-cid-jo6i4kqk>Elsewhere</p>
+              <ul data-astro-cid-jo6i4kqk>
+                <li data-astro-cid-jo6i4kqk>
+                  <a
+                    class="link-plain"
+                    href="https://www.linkedin.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-astro-cid-jo6i4kqk
+                    >LinkedIn <span aria-hidden="true" data-astro-cid-jo6i4kqk>↗</span></a
+                  >
+                </li>
+                <li data-astro-cid-jo6i4kqk>
+                  <a
+                    class="link-plain"
+                    href="https://dribbble.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-astro-cid-jo6i4kqk
+                    >Dribbble <span aria-hidden="true" data-astro-cid-jo6i4kqk>↗</span></a
+                  >
+                </li>
+                <li data-astro-cid-jo6i4kqk>
+                  <a
+                    class="link-plain"
+                    href="https://www.instagram.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-astro-cid-jo6i4kqk
+                    >Instagram <span aria-hidden="true" data-astro-cid-jo6i4kqk>↗</span></a
+                  >
+                </li>
+                <li data-astro-cid-jo6i4kqk>
+                  <a
+                    class="link-plain"
+                    href="https://x.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-astro-cid-jo6i4kqk
+                    >X <span aria-hidden="true" data-astro-cid-jo6i4kqk>↗</span></a
+                  >
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <p class="wordmark serif" aria-hidden="true" data-astro-cid-jo6i4kqk>
+          <span style="--i: 0" data-astro-cid-jo6i4kqk>S</span
+          ><span style="--i: 1" data-astro-cid-jo6i4kqk>n</span
+          ><span style="--i: 2" data-astro-cid-jo6i4kqk>a</span
+          ><span style="--i: 3" data-astro-cid-jo6i4kqk>p</span
+          ><span style="--i: 4" data-astro-cid-jo6i4kqk>l</span
+          ><span style="--i: 5" data-astro-cid-jo6i4kqk>i</span
+          ><span style="--i: 6" data-astro-cid-jo6i4kqk>n</span
+          ><span style="--i: 7" data-astro-cid-jo6i4kqk>e</span>
+        </p>
+        <div class="footer-bottom mono" data-astro-cid-jo6i4kqk>
+          <span data-astro-cid-jo6i4kqk>© 2026 Ines Calloway</span
+          ><span data-astro-cid-jo6i4kqk
+            ><time data-clock data-tz="Europe/Lisbon" data-astro-cid-jo6i4kqk>--:--</time> in
+            Lisbon</span
+          ><a href="#top" class="to-top" data-to-top data-astro-cid-jo6i4kqk>Back to top ↑</a>
+        </div>
+      </div>
+    </footer>
+    <nav class="dock" aria-label="Primary" data-astro-cid-4pg35wjo>
+      <ul data-astro-cid-4pg35wjo>
+        <li data-astro-cid-4pg35wjo>
+          <a href="/" data-key="H" aria-keyshortcuts="H" data-astro-cid-4pg35wjo
+            ><span class="dock-label" data-astro-cid-4pg35wjo>Home</span
+            ><kbd data-astro-cid-4pg35wjo>H</kbd></a
+          >
+        </li>
+        <li data-astro-cid-4pg35wjo>
+          <a
+            href="/work"
+            data-key="W"
+            aria-current="page"
+            aria-keyshortcuts="W"
+            data-astro-cid-4pg35wjo
+            ><span class="dock-label" data-astro-cid-4pg35wjo>Work</span
+            ><kbd data-astro-cid-4pg35wjo>W</kbd></a
+          >
+        </li>
+        <li data-astro-cid-4pg35wjo>
+          <a href="/about" data-key="A" aria-keyshortcuts="A" data-astro-cid-4pg35wjo
+            ><span class="dock-label" data-astro-cid-4pg35wjo>About</span
+            ><kbd data-astro-cid-4pg35wjo>A</kbd></a
+          >
+        </li>
+        <li data-astro-cid-4pg35wjo>
+          <a href="/journal" data-key="J" aria-keyshortcuts="J" data-astro-cid-4pg35wjo
+            ><span class="dock-label" data-astro-cid-4pg35wjo>Journal</span
+            ><kbd data-astro-cid-4pg35wjo>J</kbd></a
+          >
+        </li>
+        <li data-astro-cid-4pg35wjo>
+          <a href="/contact" data-key="C" aria-keyshortcuts="C" data-astro-cid-4pg35wjo
+            ><span class="dock-label" data-astro-cid-4pg35wjo>Contact</span
+            ><kbd data-astro-cid-4pg35wjo>C</kbd></a
+          >
+        </li>
+      </ul>
+      <span class="dock-meter mono" aria-hidden="true" data-astro-cid-4pg35wjo
+        ><span class="dock-meter-k" data-astro-cid-4pg35wjo>y</span
+        ><span data-scroll-readout data-astro-cid-4pg35wjo>0</span>%</span
+      >
+    </nav>
+    <script type="module">
+      var e = window.matchMedia(`(prefers-reduced-motion: reduce)`).matches,
+        t = document.querySelectorAll(`.reveal`);
+      if (`IntersectionObserver` in window && !e) {
+        let e = new IntersectionObserver(
+          (t) => {
+            for (let n of t)
+              n.isIntersecting && (n.target.classList.add(`in`), e.unobserve(n.target));
+          },
+          { rootMargin: `0px 0px -8% 0px`, threshold: 0.08 },
+        );
+        t.forEach((t) => e.observe(t));
+      } else t.forEach((e) => e.classList.add(`in`));
+      var n = document.querySelector(`[data-header]`),
+        r = document.querySelector(`[data-scroll-readout]`),
+        i = !1,
+        a = () => {
+          i ||
+            ((i = !0),
+            requestAnimationFrame(() => {
+              let e = window.scrollY;
+              if ((n?.classList.toggle(`scrolled`, e > 12), r)) {
+                let t = document.documentElement.scrollHeight - window.innerHeight;
+                r.textContent = String(t > 0 ? Math.round((e / t) * 100) : 0);
+              }
+              i = !1;
+            }));
+        };
+      window.addEventListener(`scroll`, a, { passive: !0 }), a();
+      var o = new Map();
+      document.querySelectorAll(`[data-key]`).forEach((e) => {
+        o.set(e.dataset.key.toLowerCase(), e);
+      }),
+        window.addEventListener(`keydown`, (t) => {
+          if (t.metaKey || t.ctrlKey || t.altKey || t.shiftKey || t.repeat) return;
+          let n = t.target;
+          if (n && (n.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(n.tagName))) return;
+          let r = o.get(t.key.toLowerCase());
+          r &&
+            (t.preventDefault(),
+            r.classList.add(`pressed`),
+            r.getAttribute(`aria-current`) === `page`
+              ? (window.scrollTo({ top: 0, behavior: e ? `auto` : `smooth` }),
+                setTimeout(() => r.classList.remove(`pressed`), 150))
+              : setTimeout(() => (window.location.href = r.href), 90));
+        }),
+        document.querySelectorAll(`[data-to-top]`).forEach((t) =>
+          t.addEventListener(`click`, (t) => {
+            t.preventDefault(), window.scrollTo({ top: 0, behavior: e ? `auto` : `smooth` });
+          }),
+        );
+      var s = document.querySelectorAll(`[data-clock]`);
+      if (s.length) {
+        let e = () => {
+          s.forEach((e) => {
+            e.textContent = new Intl.DateTimeFormat(`en-GB`, {
+              hour: `2-digit`,
+              minute: `2-digit`,
+              timeZone: e.dataset.tz,
+            }).format(new Date());
+          });
+        };
+        e(), setInterval(e, 15e3);
+      }
+      document.querySelectorAll(`[data-copy]`).forEach((e) => {
+        let t = e.querySelector(`[data-copy-label]`),
+          n = t?.textContent ?? ``;
+        e.addEventListener(`click`, async () => {
+          try {
+            await navigator.clipboard.writeText(e.dataset.copy),
+              t && (t.textContent = `Copied to clipboard`),
+              e.classList.add(`copied`);
+          } catch {
+            window.location.href = `mailto:${e.dataset.copy}`;
+            return;
+          }
+          setTimeout(() => {
+            t && (t.textContent = n), e.classList.remove(`copied`);
+          }, 2200);
+        });
+      });
+    </script>
+  </body>
+</html>
