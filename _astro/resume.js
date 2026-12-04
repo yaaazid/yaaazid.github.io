@@ -4,7 +4,7 @@
 
   const style = document.createElement("style");
   style.textContent = `
-    .resume { width: min(94vw, 860px); max-width: none; height: 92vh; max-height: none; margin: auto; padding: 0; border: 0; background: transparent; }
+    .resume { width: min(94vw, calc((94vh - 4rem) * 0.76)); min-width: min(94vw, 340px); max-width: none; height: 94vh; max-height: none; margin: auto; padding: 0; border: 0; background: transparent; }
     .resume[open] { display: flex; flex-direction: column; gap: 1rem; animation: resume-in 0.35s ease-in-out; }
     .resume::backdrop { background: rgb(28 27 24 / 85%); }
     .resume-pages { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; border-radius: 12px; background: #fff; }
