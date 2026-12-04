@@ -878,3 +878,107 @@ p.wordmark[data-astro-cid-jo6i4kqk] {
     grid-column: 1 / -1;
   }
 }
+/* floating liquid glass navbar */
+.header[data-astro-cid-nen7h5rs].scrolled {
+  background: transparent;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.header[data-astro-cid-nen7h5rs] .header-inner[data-astro-cid-nen7h5rs] {
+  position: relative;
+  max-width: min(var(--max), 100%);
+  transition:
+    transform 0.7s cubic-bezier(0.65, 0, 0.35, 1),
+    max-width 0.7s cubic-bezier(0.65, 0, 0.35, 1),
+    padding 0.7s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.header[data-astro-cid-nen7h5rs] .header-inner[data-astro-cid-nen7h5rs]::before {
+  content: "";
+  position: absolute;
+  inset: 0.4rem 0;
+  z-index: -1;
+  border-radius: 999px;
+  border: 1px solid rgb(255 255 255 / 65%);
+  background: linear-gradient(135deg, rgb(255 255 255 / 65%), rgb(255 255 255 / 42%) 50%, rgb(255 255 255 / 55%));
+  -webkit-backdrop-filter: blur(14px) saturate(1.9);
+  backdrop-filter: blur(14px) saturate(1.9);
+  box-shadow:
+    0 12px 32px rgb(28 27 24 / 16%),
+    0 0 0 1px rgb(28 27 24 / 6%),
+    inset 0 1px 1px rgb(255 255 255 / 90%),
+    inset 0 -8px 16px rgb(255 255 255 / 25%);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.7s cubic-bezier(0.65, 0, 0.35, 1),
+    visibility 0.7s;
+}
+.header[data-astro-cid-nen7h5rs].scrolled .header-inner[data-astro-cid-nen7h5rs] {
+  transform: translateY(0.9rem);
+  max-width: min(70rem, calc(100% - 1.5rem));
+  padding-inline: 1.4rem 0.75rem;
+}
+.header[data-astro-cid-nen7h5rs].scrolled .header-inner[data-astro-cid-nen7h5rs]::before {
+  opacity: 1;
+  visibility: visible;
+}
+@media (max-width: 520px) {
+  .header[data-astro-cid-nen7h5rs].scrolled .header-inner[data-astro-cid-nen7h5rs] {
+    padding-inline: 0.9rem 0.55rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .header[data-astro-cid-nen7h5rs] .header-inner[data-astro-cid-nen7h5rs],
+  .header[data-astro-cid-nen7h5rs] .header-inner[data-astro-cid-nen7h5rs]::before {
+    transition: none;
+  }
+}
+
+/* glass touch effect, only while floating */
+.header[data-astro-cid-nen7h5rs] .header-inner[data-astro-cid-nen7h5rs]::after {
+  content: "";
+  position: absolute;
+  inset: 0.4rem 0;
+  z-index: -1;
+  border-radius: 999px;
+  background: linear-gradient(110deg, transparent 38%, rgb(255 255 255 / 85%) 50%, transparent 62%) no-repeat;
+  background-size: 250% 100%;
+  background-position: 130% 0;
+  opacity: 0;
+  pointer-events: none;
+}
+@media (hover: hover) {
+  .header[data-astro-cid-nen7h5rs].scrolled .header-inner[data-astro-cid-nen7h5rs]::before {
+    transition:
+      opacity 0.7s cubic-bezier(0.65, 0, 0.35, 1),
+      visibility 0.7s,
+      transform 0.45s ease-in-out,
+      box-shadow 0.45s ease-in-out;
+  }
+  .header[data-astro-cid-nen7h5rs].scrolled .header-inner[data-astro-cid-nen7h5rs]::after {
+    transition:
+      opacity 0.45s ease-in-out,
+      transform 0.45s ease-in-out,
+      background-position 0.9s ease-in-out;
+  }
+  .header[data-astro-cid-nen7h5rs].scrolled .header-inner[data-astro-cid-nen7h5rs]:hover::before {
+    transform: scale(1.012, 1.07);
+    box-shadow:
+      0 18px 40px rgb(28 27 24 / 22%),
+      0 0 0 1px rgb(28 27 24 / 8%),
+      inset 0 2px 2px rgb(255 255 255 / 100%),
+      inset 0 -10px 22px rgb(255 255 255 / 55%);
+  }
+  .header[data-astro-cid-nen7h5rs].scrolled .header-inner[data-astro-cid-nen7h5rs]:hover::after {
+    transform: scale(1.012, 1.07);
+    background-position: -30% 0;
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .header[data-astro-cid-nen7h5rs] .header-inner[data-astro-cid-nen7h5rs]::before,
+  .header[data-astro-cid-nen7h5rs] .header-inner[data-astro-cid-nen7h5rs]::after {
+    transition: none !important;
+  }
+}
