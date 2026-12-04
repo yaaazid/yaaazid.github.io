@@ -668,3 +668,4 @@ ol[data-astro-cid-grsovck6] {
 .canvas[data-astro-cid-ge2uvauf] main>section:not(.hero),.canvas[data-astro-cid-ge2uvauf]>footer{background-image:radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--ink) 16%, transparent) 1px, transparent 1.4px);background-size:24px 24px}
 .canvas[data-astro-cid-ge2uvauf] main>section:not(.hero) .wrap,.canvas[data-astro-cid-ge2uvauf]>footer .wrap{padding-left:calc(var(--gutter) + var(--ruler))}
 @media (width<=640px){.canvas[data-astro-cid-ge2uvauf]{--ruler:0px}}
+.canvas[data-astro-cid-ge2uvauf] main>header .wrap{padding-left:calc(var(--gutter) + var(--ruler))}
