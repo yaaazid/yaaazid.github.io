@@ -12,6 +12,9 @@
   const style = document.createElement("style");
   style.textContent = `
     .row.has-docs { cursor: zoom-in; }
+    .docs-cursor { position: fixed; top: 0; left: 0; z-index: 60; pointer-events: none; padding: 0.7rem 1.2rem; border-radius: 999px; background: var(--ink); color: var(--paper); font: 12px/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; box-shadow: 0 10px 24px rgb(28 27 24 / 25%); opacity: 0; scale: 0.5; transition: opacity 0.2s ease-in-out, scale 0.2s ease-in-out; }
+    .docs-cursor.on { opacity: 1; scale: 1; }
+    @media (hover: hover) and (pointer: fine) { .row.has-docs, .row.has-docs * { cursor: none; } }
     .docs { width: min(94vw, 980px); max-width: none; max-height: 92vh; margin: auto; padding: 0; border: 0; border-radius: 14px; background: var(--paper); color: var(--ink); overscroll-behavior: contain; }
     .docs[open] { animation: docs-in 0.35s ease-in-out; }
     .docs::backdrop { background: rgb(28 27 24 / 85%); }
@@ -24,7 +27,7 @@
     .docs button { justify-self: center; font: inherit; padding: 0.6rem 1.4rem; border: 0; border-radius: 999px; background: var(--ink); color: var(--paper); cursor: pointer; }
     @media (max-width: 520px) { .docs-photos { grid-template-columns: 1fr; } }
     @keyframes docs-in { from { opacity: 0; transform: scale(0.92); } }
-    @media (prefers-reduced-motion: reduce) { .docs[open] { animation: none; } }
+    @media (prefers-reduced-motion: reduce) { .docs[open] { animation: none; } .docs-cursor { transition: none; } }
   `;
   document.head.append(style);
 
@@ -34,6 +37,25 @@
   dialog.addEventListener("click", (e) => {
     if (e.target === dialog || e.target.closest("button")) dialog.close();
   });
+
+  const label = document.createElement("div");
+  label.className = "docs-cursor";
+  label.setAttribute("aria-hidden", "true");
+  label.textContent = "Detail";
+  document.body.append(label);
+  const fine = window.matchMedia("(hover: hover) and (pointer: fine)");
+  let mx = 0, my = 0;
+  function follow(e) {
+    mx = e.clientX;
+    my = e.clientY;
+    label.style.translate = `calc(${mx}px - 50%) calc(${my}px - 50%)`;
+    label.classList.toggle("on", fine.matches && !dialog.open && !!e.target.closest?.(".row.has-docs"));
+  }
+  window.addEventListener("pointermove", follow);
+  window.addEventListener("scroll", () => {
+    if (!document.elementFromPoint(mx, my)?.closest(".row.has-docs")) label.classList.remove("on");
+  }, { passive: true });
+  document.documentElement.addEventListener("pointerleave", () => label.classList.remove("on"));
 
   function open(school) {
     dialog.setAttribute("aria-label", school.title);
@@ -47,6 +69,7 @@
         </div>
         <button type="button">Close</button>
       </div>`;
+    label.classList.remove("on");
     dialog.showModal();
     dialog.scrollTop = 0;
   }
