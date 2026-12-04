@@ -22,6 +22,8 @@
     return el;
   });
 
+  const interactive = "a, button, [role=button], input, textarea, select, label, summary, dialog, img, .cover, .art";
+
   let tx = 0, ty = 0, x = 0, y = 0, shown = false, frame = 0;
 
   function draw() {
@@ -42,11 +44,16 @@
 
   window.addEventListener("pointermove", (e) => {
     if (!mouse.matches || e.pointerType === "touch") return show(false);
+    if (e.buttons === 0 && e.target.closest?.(interactive)) return show(false);
     tx = e.clientX;
     ty = e.clientY;
     if (!shown) { x = tx; y = ty; show(true); }
     run();
   });
-  window.addEventListener("scroll", () => { if (shown) run(); }, { passive: true });
+  window.addEventListener("scroll", () => {
+    if (!shown) return;
+    if (document.elementFromPoint(tx, ty)?.closest(interactive)) show(false);
+    else run();
+  }, { passive: true });
   document.documentElement.addEventListener("pointerleave", () => show(false));
 })();
