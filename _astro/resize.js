@@ -1,83 +1,82 @@
 (() => {
-  // The About photo can be resized by dragging its corner handles. Double-click a handle to reset.
+  // About photo as a selected layer: drag a handle to resize it inside its frame, let go and it springs back.
   const figure = document.querySelector("main .story-portrait .portrait");
   if (!figure) return;
   const frame = figure.querySelector(".frame");
-  const handles = [...frame.querySelectorAll(".h")];
+  const art = frame.querySelector(".art");
 
   const style = document.createElement("style");
   style.textContent = `
-    /* a wide photo floats over the text instead of stretching the page grid */
-    .story-portrait { min-width: 0; position: relative; z-index: 3; }
-    .portrait { position: relative; }
-    .portrait .frame img { -webkit-user-drag: none; user-select: none; }
-    .portrait .frame .h { touch-action: none; z-index: 2; }
-    /* a bigger invisible target around each small square */
-    .portrait .frame .h::before { content: ""; position: absolute; inset: -14px; }
-    .portrait .tl, .portrait .br { cursor: nwse-resize; }
-    .portrait .tr, .portrait .bl { cursor: nesw-resize; }
-    .portrait-size { position: absolute; left: 50%; bottom: -22px; transform: translateX(-50%); z-index: 1; white-space: nowrap;
-      background: #dcff5c; color: #111; font: 700 0.8rem/1.2 system-ui, sans-serif; padding: 0.3rem 0.7rem; border-radius: 7px;
-      pointer-events: none; opacity: 0; transition: opacity 0.2s; }
-    .portrait:hover .portrait-size, .portrait.resizing .portrait-size { opacity: 1; }
-    @media (hover: none) { .portrait-size { opacity: 1; } }
-    .portrait figcaption { margin-top: 2.2rem; }
+    .portrait .frame { outline: none; background: rgb(28 27 24 / 7%); }
+    .photo-box { position: absolute; inset: 0; }
+    .photo-box .art { position: absolute; inset: 0; overflow: hidden; }
+    .photo-box img { -webkit-user-drag: none; user-select: none; }
+    .photo-box::after { content: ""; position: absolute; inset: 0; border: 2px solid var(--ink); pointer-events: none; }
+    .photo-box i { position: absolute; z-index: 2; width: 13px; height: 13px; background: #fff; border: 2px solid var(--ink);
+      transform: translate(-50%, -50%); touch-action: none; }
+    .photo-box i::before { content: ""; position: absolute; inset: -12px; }
+    .photo-box i.held { background: #dcff5c; }
+    .photo-name, .photo-size { position: absolute; z-index: 1; white-space: nowrap; pointer-events: none; font: 500 0.85rem/1.2 system-ui, sans-serif; }
+    .photo-name { left: 0; bottom: calc(100% + 9px); color: var(--ink); }
+    .photo-name b { font-weight: 400; opacity: 0.45; margin-right: 0.35rem; }
+    .photo-size { left: 50%; top: calc(100% + 11px); transform: translateX(-50%); background: #dcff5c; color: #111; font-weight: 700;
+      padding: 0.3rem 0.7rem; border-radius: 7px; }
+    .photo-box.back { transition: inset 0.7s cubic-bezier(0.34, 1.75, 0.5, 1); }
+    .portrait figcaption { margin-top: 3rem; }
+    @media (prefers-reduced-motion: reduce) { .photo-box.back { transition: none; } }
   `;
   document.head.append(style);
 
-  const badge = document.createElement("span");
-  badge.className = "portrait-size";
-  badge.setAttribute("aria-hidden", "true");
-  frame.append(badge);
-  new ResizeObserver(() => (badge.textContent = `${frame.offsetWidth} × ${frame.offsetHeight}`)).observe(frame);
+  const box = document.createElement("div");
+  box.className = "photo-box";
+  frame.querySelectorAll(".h").forEach((el) => el.remove());
+  frame.append(box);
+  box.append(art);
+  box.insertAdjacentHTML("beforeend", `<span class="photo-name" aria-hidden="true"><b>#</b>foto.jpg</span><span class="photo-size" aria-hidden="true"></span>`);
+  const badge = box.querySelector(".photo-size");
+  new ResizeObserver(() => (badge.textContent = `${box.offsetWidth} × ${box.offsetHeight}`)).observe(box);
 
-  const MIN = 140;
-  let x = 0, y = 0, drag = null;
-  function apply(w, h) {
-    figure.style.width = `${w}px`;
-    frame.style.aspectRatio = "auto";
-    frame.style.height = `${h}px`;
-    figure.style.translate = `${x}px ${y}px`;
-  }
-  function reset() {
-    x = y = 0;
-    figure.style.width = figure.style.translate = frame.style.height = frame.style.aspectRatio = "";
-  }
-  handles.forEach((handle) => {
-    handle.title = "Drag to resize, double-click to reset";
-    const left = handle.matches(".tl, .bl"), upper = handle.matches(".tl, .tr");
+  // x and y say which edges a handle moves: 0 = left/top, 1 = right/bottom, 0.5 = neither
+  const cursors = { "0,0": "nwse", "1,1": "nwse", "1,0": "nesw", "0,1": "nesw", "0.5,0": "ns", "0.5,1": "ns", "0,0.5": "ew", "1,0.5": "ew" };
+  for (const [key, cursor] of Object.entries(cursors)) {
+    const [x, y] = key.split(",").map(Number);
+    const handle = document.createElement("i");
+    handle.style.cssText = `left:${x * 100}%;top:${y * 100}%;cursor:${cursor}-resize`;
+    box.append(handle);
+    let drag = null;
     handle.addEventListener("pointerdown", (e) => {
       if (e.button) return;
       e.preventDefault();
       handle.setPointerCapture(e.pointerId);
-      const r = frame.getBoundingClientRect();
-      drag = { px: e.pageX, py: e.pageY, w: frame.offsetWidth, h: frame.offsetHeight, x, y, left: r.left };
-      figure.classList.add("resizing");
+      // start from wherever it is, even mid-bounce
+      const inset = { left: box.offsetLeft, top: box.offsetTop };
+      inset.right = frame.clientWidth - inset.left - box.offsetWidth;
+      inset.bottom = frame.clientHeight - inset.top - box.offsetHeight;
+      drag = { px: e.pageX, py: e.pageY, ...inset };
+      box.classList.remove("back");
+      handle.classList.add("held");
     });
     handle.addEventListener("pointermove", (e) => {
       if (!drag) return;
       const dx = e.pageX - drag.px, dy = e.pageY - drag.py;
-      // Stay inside the screen sideways so the page never scrolls horizontally.
-      const room = left ? drag.left + drag.w - 28 : document.documentElement.clientWidth - drag.left - 32;
-      const w = Math.round(Math.min(Math.max(MIN, room), Math.max(MIN, drag.w + (left ? -dx : dx))));
-      const h = Math.round(Math.min(900, Math.max(MIN, drag.h + (upper ? -dy : dy))));
-      // The corner opposite the one being dragged stays put.
-      x = left ? drag.x + drag.w - w : drag.x;
-      y = upper ? drag.y + drag.h - h : drag.y;
-      apply(w, h);
+      // An edge can't leave the frame, and the photo never gets smaller than MIN.
+      const MIN = 120;
+      const clamp = (value, other, size) => Math.min(Math.max(0, value), size - other - MIN);
+      const inset = { ...drag };
+      if (x === 0) inset.left = clamp(drag.left + dx, drag.right, frame.clientWidth);
+      if (x === 1) inset.right = clamp(drag.right - dx, drag.left, frame.clientWidth);
+      if (y === 0) inset.top = clamp(drag.top + dy, drag.bottom, frame.clientHeight);
+      if (y === 1) inset.bottom = clamp(drag.bottom - dy, drag.top, frame.clientHeight);
+      box.style.inset = `${inset.top}px ${inset.right}px ${inset.bottom}px ${inset.left}px`;
     });
-    const stop = () => {
+    const release = () => {
+      if (!drag) return;
       drag = null;
-      figure.classList.remove("resizing");
+      handle.classList.remove("held");
+      box.classList.add("back");
+      box.style.inset = "0px";
     };
-    handle.addEventListener("pointerup", stop);
-    handle.addEventListener("pointercancel", stop);
-    handle.addEventListener("dblclick", reset);
-  });
-  // A rotated phone or resized window gets the normal size back.
-  let width = window.innerWidth;
-  window.addEventListener("resize", () => {
-    if (window.innerWidth !== width) reset();
-    width = window.innerWidth;
-  });
+    handle.addEventListener("pointerup", release);
+    handle.addEventListener("pointercancel", release);
+  }
 })();
