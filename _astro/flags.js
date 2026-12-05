@@ -14,7 +14,7 @@
   const style = document.createElement("style");
   style.textContent = `
     .flags-view { overflow: hidden; padding: 0.25rem 0 1.75rem; }
-    .flags-track { display: flex; gap: 1.5rem; width: max-content; margin: 0; padding: 0; list-style: none; }
+    .flags-track { will-change: transform; display: flex; gap: 1.5rem; width: max-content; margin: 0; padding: 0; list-style: none; }
     .flags-track li { width: 140px; border: 0; padding: 0; }
     .flags-track img { display: block; width: 100%; aspect-ratio: 4 / 3; border-radius: 8px; border: 1px solid var(--line); }
     .flags-track span { display: block; margin-top: 0.5rem; }
@@ -51,9 +51,23 @@
 
   const track = view.firstElementChild;
   let distance = 0, top = 0;
+  // The flags glide towards the scroll position each frame instead of jumping with each wheel step.
+  let target = 0, current = null, frame = 0, last = 0;
   function update() {
     const passed = top - holder.getBoundingClientRect().top;
-    track.style.transform = `translateX(${-Math.min(distance, Math.max(0, passed))}px)`;
+    target = Math.min(distance, Math.max(0, passed));
+    if (current === null) current = target;
+    if (!frame) frame = requestAnimationFrame(glide);
+  }
+  function glide(now) {
+    // Based on elapsed time, so it feels the same on 60Hz and 120Hz screens.
+    const step = last ? Math.min(now - last, 50) : 16;
+    last = now;
+    current += (target - current) * (1 - Math.exp(-step / 110));
+    if (Math.abs(target - current) < 0.3) current = target;
+    track.style.transform = `translate3d(${-current}px, 0, 0)`;
+    if (current === target) frame = last = 0;
+    else frame = requestAnimationFrame(glide);
   }
   // Re-placed only when the window changes, so rows don't jump when hover text opens.
   function place() {
