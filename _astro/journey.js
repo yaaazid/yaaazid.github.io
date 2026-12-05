@@ -88,9 +88,11 @@
   }
   more.hidden = countries.length <= FIRST;
   more.addEventListener("click", () => {
+    const before = more.getBoundingClientRect().top;
     open = !open;
     toggle();
-    if (!open) section.scrollIntoView();
+    // Closing removes a lot of height above the button, so keep it where it was.
+    if (!open) window.scrollBy({ top: more.getBoundingClientRect().top - before, behavior: "instant" });
   });
   toggle();
 

@@ -35,40 +35,49 @@
     return;
   }
 
-  // The whole list sticks (not just this row, so no gap opens above it)
-  // while page scrolling slides the flags sideways.
+  // The list and everything after it stick together while page scrolling slides the
+  // flags sideways. The browser holds them still itself (CSS sticky), so nothing shakes.
   const list = item.parentElement;
   const holder = document.createElement("div");
+  const stage = document.createElement("div");
   list.before(holder);
-  holder.append(list);
-  list.style.position = "sticky";
-  list.style.marginBlock = "0";
+  list.style.marginTop = "0";
+  while (holder.nextSibling) stage.append(holder.nextSibling);
+  // Room to stay stuck. A spacer lets the holder follow the stage's height on its own.
+  const spacer = document.createElement("div");
+  holder.append(stage, spacer);
+  stage.style.display = "flow-root";
+  stage.style.position = "sticky";
 
   const track = view.firstElementChild;
   let distance = 0, top = 0;
   function update() {
     const passed = top - holder.getBoundingClientRect().top;
-    const moved = Math.min(distance, Math.max(0, passed));
-    track.style.transform = `translateX(${-moved}px)`;
-    // Pull what follows up under the list, so it is already there and holds still too.
-    for (let el = holder.nextElementSibling; el; el = el.nextElementSibling) el.style.translate = `0 ${moved - distance}px`;
+    track.style.transform = `translateX(${-Math.min(distance, Math.max(0, passed))}px)`;
   }
   // Re-placed only when the window changes, so rows don't jump when hover text opens.
   function place() {
     // Below the navbar, or higher if needed to keep the flags above the dock.
     top = Math.min(90, window.innerHeight - list.offsetHeight - 90);
-    list.style.top = `${top}px`;
+    stage.style.top = `${top}px`;
     build();
   }
   function build() {
     distance = Math.max(0, track.offsetWidth - view.clientWidth);
-    holder.style.height = `${list.offsetHeight + distance}px`;
+    spacer.style.height = `${distance}px`;
     update();
   }
   place();
   new ResizeObserver(build).observe(list);
-  window.addEventListener("resize", place);
+  // Phone toolbars change only the height while scrolling; re-placing then would jump.
+  let width = window.innerWidth, height = window.innerHeight;
+  window.addEventListener("resize", () => {
+    if (window.innerWidth === width && Math.abs(window.innerHeight - height) < 150) return;
+    width = window.innerWidth;
+    height = window.innerHeight;
+    place();
+  });
   window.addEventListener("load", place);
   document.fonts.ready.then(place);
-  window.addEventListener("scroll", update, { passive: true, capture: true });
+  window.addEventListener("scroll", update, { passive: true });
 })();
