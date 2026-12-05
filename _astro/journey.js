@@ -30,21 +30,21 @@
   style.textContent = `
     .journey { margin-top: 6rem; }
     .journey > h2 { margin: 0.5rem 0 3.5rem; font-size: clamp(2.2rem, 5vw, 3.8rem); }
-    .journey-map { position: relative; display: grid; gap: 6rem; }
+    .journey-map { position: relative; display: grid; gap: 5rem; max-width: 680px; margin: 0 auto; }
     .journey-map svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
-    .journey-stop { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+    .journey-stop { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: center; }
     .journey-stop:nth-of-type(even) .journey-photo { order: 2; }
     .journey-photo { position: relative; aspect-ratio: 4 / 3; border-radius: 12px; overflow: hidden; background: var(--paper-2, #dfd9cb); border: 1px solid var(--line); display: grid; place-items: center; }
     .journey-photo img { width: 100%; height: 100%; object-fit: cover; }
-    .journey-text h3 { margin: 0.4rem 0; font-size: clamp(1.8rem, 3.5vw, 2.8rem); }
+    .journey-text h3 { margin: 0.4rem 0; font-size: clamp(1.6rem, 3vw, 2.2rem); }
     .journey-text p { margin: 0; max-width: 34ch; }
     .journey-stop[hidden] { display: none; }
     .journey-more { display: block; margin: 3.5rem auto 0; padding: 0.8rem 1.4rem; border: 1px solid var(--line); border-radius: 999px; background: var(--paper-2, #dfd9cb); color: inherit; font: inherit; cursor: pointer; }
     .journey-more:hover { border-color: var(--accent); }
     @media (max-width: 640px) {
-      .journey-stop { grid-template-columns: 1fr; gap: 1rem; }
+      .journey-stop { grid-template-columns: minmax(0, 240px); justify-content: center; justify-items: stretch; gap: 0.8rem; text-align: center; }
       .journey-stop:nth-of-type(even) .journey-photo { order: 0; }
-      .journey-map { gap: 4.5rem; }
+      .journey-map { gap: 4rem; }
     }
   `;
   document.head.append(style);
@@ -110,7 +110,7 @@
     for (let i = 0; i < boxes.length - 1; i++) {
       const a = boxes[i], b = boxes[i + 1];
       const y1 = a.bottom + 10, y2 = b.top - 14, mid = (y1 + y2) / 2;
-      parts.push(`M ${a.x} ${y1} C ${a.x} ${mid + 40}, ${b.x} ${mid - 40}, ${b.x} ${y2}`);
+      parts.push(`M ${a.x} ${y1} C ${a.x} ${mid + (y2 - y1) * 0.4}, ${b.x} ${mid - (y2 - y1) * 0.4}, ${b.x} ${y2}`);
       d += parts[i] + " ";
     }
     todo.setAttribute("d", d);
