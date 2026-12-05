@@ -44,7 +44,7 @@
 
   window.addEventListener("pointermove", (e) => {
     if (!mouse.matches || e.pointerType === "touch") return show(false);
-    if (e.target.closest?.(".photo-box") || (e.buttons === 0 && e.target.closest?.(interactive))) return show(false);
+    if (e.target.closest?.(".photo-box, footer") || (e.buttons === 0 && e.target.closest?.(interactive))) return show(false);
     tx = e.clientX;
     ty = e.clientY;
     if (!shown) { x = tx; y = ty; show(true); }
@@ -52,7 +52,7 @@
   });
   window.addEventListener("scroll", () => {
     if (!shown) return;
-    if (document.elementFromPoint(tx, ty)?.closest(interactive)) show(false);
+    if (document.elementFromPoint(tx, ty)?.closest(`${interactive}, footer`)) show(false);
     else run();
   }, { passive: true });
   document.documentElement.addEventListener("pointerleave", () => show(false));
