@@ -1000,3 +1000,53 @@ p.wordmark[data-astro-cid-jo6i4kqk] {
 p.wordmark[data-astro-cid-jo6i4kqk] {
   color: rgb(255 255 255 / 11%);
 }
+
+/* Footer links: the hovered one slides, underlines and gets a dot while the others fade back */
+.footer .cols a.link-plain {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 2px;
+  background: linear-gradient(var(--accent), var(--accent)) left bottom / 0 2px no-repeat;
+  transition: color 0.25s, opacity 0.25s, transform 0.45s cubic-bezier(0.34, 1.6, 0.5, 1), background-size 0.35s ease-out;
+}
+.footer .cols a.link-plain::before {
+  content: "";
+  position: absolute;
+  left: -0.85rem;
+  top: calc(50% - 4px);
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  transform: scale(0);
+  transition: transform 0.35s cubic-bezier(0.34, 2, 0.5, 1);
+}
+.footer .cols a.link-plain span {
+  display: inline-block;
+  transition: transform 0.4s cubic-bezier(0.34, 1.8, 0.5, 1), color 0.25s;
+}
+.footer .cols:has(a.link-plain:hover) a.link-plain:not(:hover) {
+  opacity: 0.35;
+}
+.footer .cols a.link-plain:hover,
+.footer .cols a.link-plain:focus-visible {
+  color: #fff;
+  transform: translateX(0.7rem);
+  background-size: 100% 2px;
+}
+.footer .cols a.link-plain:hover::before,
+.footer .cols a.link-plain:focus-visible::before {
+  transform: scale(1);
+}
+.footer .cols a.link-plain:hover span,
+.footer .cols a.link-plain:focus-visible span {
+  color: var(--accent-soft);
+  transform: translate(3px, -3px) rotate(45deg) scale(1.25);
+}
+@media (prefers-reduced-motion: reduce) {
+  .footer .cols a.link-plain,
+  .footer .cols a.link-plain::before,
+  .footer .cols a.link-plain span {
+    transition: none;
+  }
+}
