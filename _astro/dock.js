@@ -124,14 +124,14 @@
     dock.classList.toggle("lifted", lifted);
     if (bends) pill.style.backdropFilter = lifted ? "url(#dock-lens)" : "none";
   }
-  // Lift into a lens, travel, then settle back into a flat capsule.
+  // Lift into a lens and travel. It stays a lens over other pages and settles only on the current one.
   function move(link) {
     if (link === active) return;
     active = link;
     clearTimeout(timer);
     lift(!!link);
     draw();
-    timer = setTimeout(() => { lift(false); draw(); }, 480);
+    if (link === current) timer = setTimeout(() => { lift(false); draw(); }, 480);
   }
 
   links.forEach((a) => {
