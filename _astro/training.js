@@ -6,6 +6,30 @@
       text: "Led a five-day intensive web development course for 120+ high school students, covering web development fundamentals through hands-on sessions focused on building responsive user interfaces.",
       photos: ["/media/sman8-3.jpg", "/media/sman8-1.jpg", "/media/sman8-2.jpg"],
     },
+    qurrota: {
+      title: "IT Trainer, Qurrota A’yun Boarding School",
+      meta: "Feb 2025 · 3 days · 80+ students",
+      text: "Delivered a three-day intensive web development training for 80+ vocational school students, guiding them through hands-on sessions to build responsive web projects using HTML, CSS, and JavaScript.",
+      photos: [],
+    },
+    smkn10: {
+      title: "IT Trainer, SMKN 10 Jakarta",
+      meta: "Feb 2025 · 2 days · 50+ students",
+      text: "Conducted a two-day web development training for 50+ vocational school students, teaching core web principles through hands-on responsive UI activities.",
+      photos: [],
+    },
+    alanwar: {
+      title: "IT Trainer, SMA Al Anwar Bina Mulia",
+      meta: "Nov 2024 · 3 days · 40+ students",
+      text: "Led a three-day web development training for 40+ high school students, introducing essential web technologies through hands-on sessions on responsive UI layouts.",
+      photos: [],
+    },
+    smkn26: {
+      title: "IT Trainer, SMKN 26 Jakarta",
+      meta: "Sep 2024 · 4 days · 60+ students",
+      text: "Facilitated a four-day intensive web development program for 60+ vocational school students, delivering core fundamentals and guiding hands-on practice in building responsive user interfaces.",
+      photos: [],
+    },
   };
   if (!window.HTMLDialogElement) return;
 
@@ -64,9 +88,9 @@
         <p class="mono muted">${school.meta}</p>
         <h2 class="serif">${school.title}</h2>
         <p>${school.text}</p>
-        <div class="docs-photos">
+        ${school.photos.length ? `<div class="docs-photos">
           ${school.photos.map((src, i) => `<img src="${src}" alt="Training documentation ${i + 1}">`).join("")}
-        </div>
+        </div>` : ""}
         <button type="button">Close</button>
       </div>`;
     label.classList.remove("on");
