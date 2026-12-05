@@ -11,9 +11,9 @@
     nav.dock ul { position: relative; }
     nav.dock .dock-pill { position: absolute; left: 0; top: 0; border-radius: 999px; background: var(--paper); opacity: 0; pointer-events: none; }
     nav.dock .dock-pill.ready { transition: transform 0.45s cubic-bezier(0.34, 1.3, 0.5, 1), width 0.45s cubic-bezier(0.34, 1.3, 0.5, 1), opacity 0.25s; }
-    nav.dock ul li a { position: relative; z-index: 1; background: transparent; color: color-mix(in srgb, var(--paper) 72%, transparent); }
-    nav.dock ul li a:hover { background: transparent; color: var(--paper); }
-    nav.dock ul li a.on { color: var(--ink); }
+    nav.dock ul li a[href] { position: relative; z-index: 1; background: transparent; color: color-mix(in srgb, var(--paper) 72%, transparent); }
+    nav.dock ul li a[href]:hover { background: transparent; color: var(--paper); }
+    nav.dock ul li a[href].on { color: var(--ink); }
     @media (prefers-reduced-motion: reduce) { nav.dock .dock-pill.ready { transition: none; } }
   `;
   document.head.append(style);
