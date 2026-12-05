@@ -22,7 +22,7 @@
     return el;
   });
 
-  const interactive = "a, button, [role=button], input, textarea, select, label, summary, dialog, img, .cover, .art";
+  const interactive = "a, button, [role=button], input, textarea, select, label, summary, dialog, img, .cover, .art, .photo-box";
 
   let tx = 0, ty = 0, x = 0, y = 0, shown = false, frame = 0;
 
@@ -44,7 +44,7 @@
 
   window.addEventListener("pointermove", (e) => {
     if (!mouse.matches || e.pointerType === "touch") return show(false);
-    if (e.buttons === 0 && e.target.closest?.(interactive)) return show(false);
+    if (e.target.closest?.(".photo-box") || (e.buttons === 0 && e.target.closest?.(interactive))) return show(false);
     tx = e.clientX;
     ty = e.clientY;
     if (!shown) { x = tx; y = ty; show(true); }

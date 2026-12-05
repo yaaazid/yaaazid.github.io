@@ -1,6 +1,6 @@
 (() => {
-  // About photo as a selected layer: drag a handle to resize it inside its frame, let go and it springs back.
-  const figure = document.querySelector("main .story-portrait .portrait");
+  // Portrait photo (Home and About) as a selected layer: drag a handle to resize it inside its frame, let go and it springs back.
+  const figure = document.querySelector("main .portrait");
   if (!figure) return;
   const frame = figure.querySelector(".frame");
   const art = frame.querySelector(".art");
