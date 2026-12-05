@@ -21,6 +21,7 @@
     { name: "Laos", date: "", story: "", photo: "" },
     { name: "Vietnam", date: "", story: "", photo: "" },
     { name: "Hong Kong", date: "", story: "", photo: "" },
+    { name: "Macau", date: "", story: "", photo: "" },
   ];
   const heading = [...document.querySelectorAll("main h2")].find((h) => h.textContent.trim() === "IT Training");
   if (!heading) return;
@@ -37,6 +38,9 @@
     .journey-photo img { width: 100%; height: 100%; object-fit: cover; }
     .journey-text h3 { margin: 0.4rem 0; font-size: clamp(1.8rem, 3.5vw, 2.8rem); }
     .journey-text p { margin: 0; max-width: 34ch; }
+    .journey-stop[hidden] { display: none; }
+    .journey-more { display: block; margin: 3.5rem auto 0; padding: 0.8rem 1.4rem; border: 1px solid var(--line); border-radius: 999px; background: var(--paper-2, #dfd9cb); color: inherit; font: inherit; cursor: pointer; }
+    .journey-more:hover { border-color: var(--accent); }
     @media (max-width: 640px) {
       .journey-stop { grid-template-columns: 1fr; gap: 1rem; }
       .journey-stop:nth-of-type(even) .journey-photo { order: 0; }
@@ -65,8 +69,27 @@
             ${c.story ? `<p>${c.story}</p>` : ""}
           </div>
         </article>`).join("")}
-    </div>`;
+    </div>
+    <button type="button" class="journey-more" aria-expanded="false"></button>`;
   heading.before(section);
+
+  // Only the first few show until asked, so the sections below stay reachable.
+  const FIRST = 4;
+  const stops = [...section.querySelectorAll(".journey-stop")];
+  const more = section.querySelector(".journey-more");
+  let open = false;
+  function toggle() {
+    stops.forEach((el, i) => (el.hidden = !open && i >= FIRST));
+    more.textContent = open ? "Show less" : `Show all ${countries.length} countries`;
+    more.setAttribute("aria-expanded", String(open));
+  }
+  more.hidden = countries.length <= FIRST;
+  more.addEventListener("click", () => {
+    open = !open;
+    toggle();
+    if (!open) section.scrollIntoView();
+  });
+  toggle();
 
   const map = section.querySelector(".journey-map");
   const [todo, done, arrow] = [".todo", ".done", ".arrow"].map((s) => map.querySelector(s));
@@ -76,7 +99,7 @@
   // Route runs from the bottom of each photo to the top of the next one.
   function build() {
     const base = map.getBoundingClientRect();
-    const boxes = [...map.querySelectorAll(".journey-photo")].map((el) => {
+    const boxes = [...map.querySelectorAll(".journey-stop:not([hidden]) .journey-photo")].map((el) => {
       const r = el.getBoundingClientRect();
       // On narrow screens the text sits under the photo, so leave from below the text.
       const end = window.innerWidth <= 640 ? el.parentElement.getBoundingClientRect().bottom : r.bottom;
@@ -103,6 +126,7 @@
       return leg;
     });
     total = todo.getTotalLength();
+    current = Math.min(current, total);
     update();
   }
 
