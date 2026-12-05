@@ -13,6 +13,10 @@
     { name: "Slovakia", date: "", story: "", photo: "" },
     { name: "Hungary", date: "", story: "", photo: "" },
     { name: "Serbia", date: "", story: "", photo: "" },
+    { name: "Bulgaria", date: "", story: "", photo: "" },
+    { name: "Turkey", date: "", story: "", photo: "" },
+    { name: "Saudi Arabia", date: "", story: "", photo: "" },
+    { name: "Nepal", date: "", story: "", photo: "" },
   ];
   const heading = [...document.querySelectorAll("main h2")].find((h) => h.textContent.trim() === "IT Training");
   if (!heading) return;
