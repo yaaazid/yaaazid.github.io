@@ -995,3 +995,8 @@ p.wordmark[data-astro-cid-jo6i4kqk] {
     inset 0 -1px 1px rgb(255 255 255 / 18%),
     inset 0 -10px 20px rgb(255 255 255 / 6%);
 }
+
+/* Footer name stays faint; a letter lights up on hover */
+p.wordmark[data-astro-cid-jo6i4kqk] {
+  color: rgb(255 255 255 / 11%);
+}
