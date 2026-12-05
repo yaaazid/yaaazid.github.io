@@ -31,7 +31,7 @@
 
   const style = document.createElement("style");
   style.textContent = `
-    .journey { margin-top: 6rem; }
+    .journey { margin-top: 2.5rem; }
     .journey > h2 { margin: 0.5rem 0 3.5rem; font-size: clamp(2.2rem, 5vw, 3.8rem); }
     .journey-map { position: relative; display: grid; gap: 5rem; max-width: 680px; margin: 0 auto; }
     .journey-map svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }

@@ -48,7 +48,10 @@
   let distance = 0, top = 0;
   function update() {
     const passed = top - holder.getBoundingClientRect().top;
-    track.style.transform = `translateX(${-Math.min(distance, Math.max(0, passed))}px)`;
+    const moved = Math.min(distance, Math.max(0, passed));
+    track.style.transform = `translateX(${-moved}px)`;
+    // Pull what follows up under the list, so it is already there and holds still too.
+    for (let el = holder.nextElementSibling; el; el = el.nextElementSibling) el.style.translate = `0 ${moved - distance}px`;
   }
   // Re-placed only when the window changes, so rows don't jump when hover text opens.
   function place() {
@@ -67,5 +70,5 @@
   window.addEventListener("resize", place);
   window.addEventListener("load", place);
   document.fonts.ready.then(place);
-  window.addEventListener("scroll", update, { passive: true });
+  window.addEventListener("scroll", update, { passive: true, capture: true });
 })();
