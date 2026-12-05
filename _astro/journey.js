@@ -17,6 +17,10 @@
     { name: "Turkey", date: "", story: "", photo: "" },
     { name: "Saudi Arabia", date: "", story: "", photo: "" },
     { name: "Nepal", date: "", story: "", photo: "" },
+    { name: "Thailand", date: "", story: "", photo: "" },
+    { name: "Laos", date: "", story: "", photo: "" },
+    { name: "Vietnam", date: "", story: "", photo: "" },
+    { name: "Hong Kong", date: "", story: "", photo: "" },
   ];
   const heading = [...document.querySelectorAll("main h2")].find((h) => h.textContent.trim() === "IT Training");
   if (!heading) return;
