@@ -1,0 +1,122 @@
+(() => {
+  // Fill in: name, date, story, photo (e.g. "/media/trip-malaysia.jpg")
+  const countries = [
+    { name: "Malaysia", date: "", story: "", photo: "" },
+    { name: "China", date: "", story: "", photo: "" },
+    { name: "Egypt", date: "", story: "", photo: "" },
+    { name: "Morocco", date: "", story: "", photo: "" },
+  ];
+  const heading = [...document.querySelectorAll("main h2")].find((h) => h.textContent.trim() === "IT Training");
+  if (!heading) return;
+
+  const style = document.createElement("style");
+  style.textContent = `
+    .journey { margin-top: 6rem; }
+    .journey > h2 { margin: 0.5rem 0 3.5rem; font-size: clamp(2.2rem, 5vw, 3.8rem); }
+    .journey-map { position: relative; display: grid; gap: 6rem; }
+    .journey-map svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+    .journey-stop { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+    .journey-stop:nth-of-type(even) .journey-photo { order: 2; }
+    .journey-photo { position: relative; aspect-ratio: 4 / 3; border-radius: 12px; overflow: hidden; background: var(--paper-2, #dfd9cb); border: 1px solid var(--line); display: grid; place-items: center; }
+    .journey-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .journey-text h3 { margin: 0.4rem 0; font-size: clamp(1.8rem, 3.5vw, 2.8rem); }
+    .journey-text p { margin: 0; max-width: 34ch; }
+    @media (max-width: 640px) {
+      .journey-stop { grid-template-columns: 1fr; gap: 1rem; }
+      .journey-stop:nth-of-type(even) .journey-photo { order: 0; }
+      .journey-map { gap: 4.5rem; }
+    }
+  `;
+  document.head.append(style);
+
+  const section = document.createElement("section");
+  section.className = "journey";
+  section.innerHTML = `
+    <p class="label">Backpacking</p>
+    <h2 class="serif">Places I've been</h2>
+    <div class="journey-map">
+      <svg aria-hidden="true">
+        <path class="todo" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="2 9" stroke-linecap="round" opacity="0.6"></path>
+        <g class="done" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round"></g>
+        <path class="arrow" d="M-9 -11 L12 0 L-9 11 L-4 0 Z" fill="var(--accent)"></path>
+      </svg>
+      ${countries.map((c, i) => `
+        <article class="journey-stop">
+          <div class="journey-photo">${c.photo ? `<img src="${c.photo}" alt="${c.name}">` : `<span class="mono muted">photo</span>`}</div>
+          <div class="journey-text">
+            <p class="mono muted">${String(i + 1).padStart(2, "0")}${c.date ? ` · ${c.date}` : ""}</p>
+            <h3 class="serif">${c.name}</h3>
+            ${c.story ? `<p>${c.story}</p>` : ""}
+          </div>
+        </article>`).join("")}
+    </div>`;
+  heading.before(section);
+
+  const map = section.querySelector(".journey-map");
+  const [todo, done, arrow] = [".todo", ".done", ".arrow"].map((s) => map.querySelector(s));
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let legs = [], total = 0, target = 0, current = 0, frame = 0;
+
+  // Route runs from the bottom of each photo to the top of the next one.
+  function build() {
+    const base = map.getBoundingClientRect();
+    const boxes = [...map.querySelectorAll(".journey-photo")].map((el) => {
+      const r = el.getBoundingClientRect();
+      // On narrow screens the text sits under the photo, so leave from below the text.
+      const end = window.innerWidth <= 640 ? el.parentElement.getBoundingClientRect().bottom : r.bottom;
+      return { x: r.left - base.left + r.width / 2, top: r.top - base.top, bottom: end - base.top };
+    });
+    let d = "";
+    const parts = [];
+    for (let i = 0; i < boxes.length - 1; i++) {
+      const a = boxes[i], b = boxes[i + 1];
+      const y1 = a.bottom + 10, y2 = b.top - 14, mid = (y1 + y2) / 2;
+      parts.push(`M ${a.x} ${y1} C ${a.x} ${mid + 40}, ${b.x} ${mid - 40}, ${b.x} ${y2}`);
+      d += parts[i] + " ";
+    }
+    todo.setAttribute("d", d);
+    let start = 0;
+    done.replaceChildren();
+    legs = parts.map((part) => {
+      const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      path.setAttribute("d", part);
+      done.append(path);
+      const leg = { path, start, length: path.getTotalLength() };
+      path.style.strokeDasharray = `${leg.length} ${leg.length}`;
+      start += leg.length;
+      return leg;
+    });
+    total = todo.getTotalLength();
+    update();
+  }
+
+  // The arrow stays level with the middle of the screen.
+  function update() {
+    const y = window.innerHeight * 0.55 - map.getBoundingClientRect().top;
+    let lo = 0, hi = total;
+    for (let i = 0; i < 18; i++) {
+      const m = (lo + hi) / 2;
+      if (todo.getPointAtLength(m).y < y) lo = m;
+      else hi = m;
+    }
+    target = lo;
+    if (!frame) frame = requestAnimationFrame(draw);
+  }
+  function draw() {
+    current += (target - current) * (reduced ? 1 : 0.14);
+    const p = todo.getPointAtLength(current);
+    const q = todo.getPointAtLength(Math.min(total, current + 4));
+    const o = todo.getPointAtLength(Math.max(0, current - 4));
+    const angle = (Math.atan2(q.y - o.y, q.x - o.x) * 180) / Math.PI;
+    arrow.setAttribute("transform", `translate(${p.x} ${p.y}) rotate(${angle})`);
+    for (const leg of legs) {
+      const shown = Math.min(leg.length, Math.max(0, current - leg.start));
+      leg.path.style.strokeDashoffset = leg.length - shown;
+      leg.path.style.visibility = shown ? "visible" : "hidden";
+    }
+    frame = Math.abs(target - current) > 0.5 ? requestAnimationFrame(draw) : 0;
+  }
+
+  new ResizeObserver(build).observe(map);
+  window.addEventListener("scroll", update, { passive: true });
+})();
