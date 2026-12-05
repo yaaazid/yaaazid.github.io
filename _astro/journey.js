@@ -1,5 +1,7 @@
 (() => {
   // Fill in: name, date, story, photo (e.g. "/media/trip-malaysia.jpg")
+  // by: how you got there: "plane" (default), "bus", "train", "ship" or "car"
+  const vehicles = { plane: "✈️", bus: "🚌", train: "🚆", ship: "🚢", car: "🚗" };
   const countries = [
     { name: "Malaysia", date: "", story: "", photo: "" },
     { name: "China", date: "", story: "", photo: "" },
@@ -58,7 +60,7 @@
       <svg aria-hidden="true">
         <path class="todo" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="2 9" stroke-linecap="round" opacity="0.6"></path>
         <g class="done" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round"></g>
-        <path class="arrow" d="M-9 -11 L12 0 L-9 11 L-4 0 Z" fill="var(--accent)"></path>
+        <text class="arrow" font-size="30" text-anchor="middle" dominant-baseline="central"></text>
       </svg>
       ${countries.map((c, i) => `
         <article class="journey-stop">
@@ -109,7 +111,7 @@
     const parts = [];
     for (let i = 0; i < boxes.length - 1; i++) {
       const a = boxes[i], b = boxes[i + 1];
-      const y1 = a.bottom + 10, y2 = b.top - 14, mid = (y1 + y2) / 2;
+      const y1 = a.bottom + 10, y2 = b.top - 20, mid = (y1 + y2) / 2;
       parts.push(`M ${a.x} ${y1} C ${a.x} ${mid + (y2 - y1) * 0.4}, ${b.x} ${mid - (y2 - y1) * 0.4}, ${b.x} ${y2}`);
       d += parts[i] + " ";
     }
@@ -147,8 +149,12 @@
     const p = todo.getPointAtLength(current);
     const q = todo.getPointAtLength(Math.min(total, current + 4));
     const o = todo.getPointAtLength(Math.max(0, current - 4));
+    // The leg under the marker decides the vehicle, named on the country it leads to.
+    const leg = legs.findIndex((l) => current <= l.start + l.length);
+    const by = countries[(leg < 0 ? legs.length - 1 : leg) + 1]?.by || "plane";
+    arrow.textContent = vehicles[by] || vehicles.plane;
     const angle = (Math.atan2(q.y - o.y, q.x - o.x) * 180) / Math.PI;
-    arrow.setAttribute("transform", `translate(${p.x} ${p.y}) rotate(${angle})`);
+    arrow.setAttribute("transform", `translate(${p.x} ${p.y}) rotate(${by === "plane" ? angle + 45 : 0})`);
     for (const leg of legs) {
       const shown = Math.min(leg.length, Math.max(0, current - leg.start));
       leg.path.style.strokeDashoffset = leg.length - shown;
