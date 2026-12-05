@@ -7,6 +7,8 @@
     { name: "Morocco", date: "", story: "", photo: "" },
     { name: "Netherlands", date: "", story: "", photo: "" },
     { name: "Belgium", date: "", story: "", photo: "" },
+    { name: "Germany", date: "", story: "", photo: "" },
+    { name: "Czech Republic", date: "", story: "", photo: "" },
   ];
   const heading = [...document.querySelectorAll("main h2")].find((h) => h.textContent.trim() === "IT Training");
   if (!heading) return;
