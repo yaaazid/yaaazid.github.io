@@ -28,39 +28,44 @@
     .map(([code, name]) => `<li><img src="/media/flags/${code}.svg" alt="" width="140" height="105"><span class="mono muted">${name}</span></li>`)
     .join("")}</ul>`;
 
-  // The row and flags stick to the screen while page scrolling slides the flags sideways.
-  const pin = document.createElement("div");
-  pin.append(...item.childNodes, view);
-  item.append(pin);
-  // A very tall item would never pass the fade-in threshold.
-  item.classList.remove("reveal");
+  item.append(view);
 
   if (reduced) {
     view.style.overflowX = "auto";
     return;
   }
 
+  // The whole list sticks (not just this row, so no gap opens above it)
+  // while page scrolling slides the flags sideways.
+  const list = item.parentElement;
+  const holder = document.createElement("div");
+  list.before(holder);
+  holder.append(list);
+  list.style.position = "sticky";
+  list.style.marginBlock = "0";
+
   const track = view.firstElementChild;
   let distance = 0, top = 0;
   function update() {
-    const passed = top - item.getBoundingClientRect().top;
+    const passed = top - holder.getBoundingClientRect().top;
     track.style.transform = `translateX(${-Math.min(distance, Math.max(0, passed))}px)`;
   }
-  // Re-centre only when the window changes, so the row doesn't jump when its hover text opens.
+  // Re-placed only when the window changes, so rows don't jump when hover text opens.
   function place() {
-    top = Math.max(90, Math.round((window.innerHeight - pin.offsetHeight) / 2));
-    pin.style.top = `${top}px`;
+    // Below the navbar, or higher if needed to keep the flags above the dock.
+    top = Math.min(90, window.innerHeight - list.offsetHeight - 90);
+    list.style.top = `${top}px`;
     build();
   }
   function build() {
     distance = Math.max(0, track.offsetWidth - view.clientWidth);
-    item.style.height = `${pin.offsetHeight + distance}px`;
+    holder.style.height = `${list.offsetHeight + distance}px`;
     update();
   }
-  pin.style.position = "sticky";
   place();
-  new ResizeObserver(build).observe(pin);
+  new ResizeObserver(build).observe(list);
   window.addEventListener("resize", place);
+  window.addEventListener("load", place);
   document.fonts.ready.then(place);
   window.addEventListener("scroll", update, { passive: true });
 })();
