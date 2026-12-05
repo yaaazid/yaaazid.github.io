@@ -22,8 +22,8 @@
   const style = document.createElement("style");
   style.textContent = `
     nav.dock[data-astro-cid-4pg35wjo] { padding: 0.3rem; touch-action: none;
-      background: linear-gradient(180deg, rgb(32 31 28 / 76%), rgb(6 6 5 / 83%));
-      box-shadow: 0 18px 40px -12px rgb(28 27 24 / 55%), inset 0 0 0 1px rgb(255 255 255 / 14%),
+      background: linear-gradient(180deg, rgb(28 35 52 / 76%), rgb(6 8 15 / 83%));
+      box-shadow: 0 18px 40px -12px rgb(15 20 32 / 55%), inset 0 0 0 1px rgb(255 255 255 / 14%),
         inset 1px 1px 1px rgb(255 255 255 / 40%), inset -1px -1px 1px rgb(255 255 255 / 28%); }
     nav.dock ul { position: relative; gap: 0; }
     nav.dock .dock-meter { display: none; }

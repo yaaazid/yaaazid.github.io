@@ -7,7 +7,7 @@
 
   const style = document.createElement("style");
   style.textContent = `
-    .portrait .frame { outline: none; background: rgb(28 27 24 / 7%); }
+    .portrait .frame { outline: none; background: rgb(15 20 32 / 7%); }
     .photo-box { position: absolute; inset: 0; }
     .photo-box .art { position: absolute; inset: 0; overflow: hidden; }
     .photo-box img { -webkit-user-drag: none; user-select: none; }

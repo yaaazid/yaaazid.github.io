@@ -37,12 +37,12 @@
     .journey-map svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
     .journey-stop { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: center; }
     .journey-stop:nth-of-type(even) .journey-photo { order: 2; }
-    .journey-photo { position: relative; aspect-ratio: 4 / 3; border-radius: 12px; overflow: hidden; background: var(--paper-2, #dfd9cb); border: 1px solid var(--line); display: grid; place-items: center; }
+    .journey-photo { position: relative; aspect-ratio: 4 / 3; border-radius: 12px; overflow: hidden; background: var(--paper-2, #e2e6ec); border: 1px solid var(--line); display: grid; place-items: center; }
     .journey-photo img { width: 100%; height: 100%; object-fit: cover; }
     .journey-text h3 { margin: 0.4rem 0; font-size: clamp(1.6rem, 3vw, 2.2rem); }
     .journey-text p { margin: 0; max-width: 34ch; }
     .journey-stop[hidden] { display: none; }
-    .journey-more { display: block; margin: 3.5rem auto 0; padding: 0.8rem 1.4rem; border: 1px solid var(--line); border-radius: 999px; background: var(--paper-2, #dfd9cb); color: inherit; font: inherit; cursor: pointer; }
+    .journey-more { display: block; margin: 3.5rem auto 0; padding: 0.8rem 1.4rem; border: 1px solid var(--line); border-radius: 999px; background: var(--paper-2, #e2e6ec); color: inherit; font: inherit; cursor: pointer; }
     .journey-more:hover { border-color: var(--accent); }
     @media (max-width: 640px) {
       .journey-stop { grid-template-columns: minmax(0, 240px); justify-content: center; justify-items: stretch; gap: 0.8rem; text-align: center; }

@@ -204,17 +204,17 @@
   navigation: auto;
 }
 :root {
-  --paper: #efebe2;
-  --paper-2: #e7e2d6;
-  --paper-3: #ddd6c7;
-  --ink: #1c1b18;
-  --ink-2: #3a3832;
-  --muted: #736d64;
-  --line: #cfc8b9;
-  --line-soft: #ddd7ca;
-  --accent: #d4532f;
-  --accent-soft: #e9b7a4;
-  --on-accent: #fff7ef;
+  --paper: #f7f8fa;
+  --paper-2: #eef0f4;
+  --paper-3: #e2e6ec;
+  --ink: #0f1420;
+  --ink-2: #2c3444;
+  --muted: #646d7e;
+  --line: #d3d8e1;
+  --line-soft: #e4e8ee;
+  --accent: #2455e6;
+  --accent-soft: #a9bcf5;
+  --on-accent: #ffffff;
   --serif: "Instrument Serif", "Iowan Old Style", Georgia, serif;
   --sans: "Schibsted Grotesk Variable", "Helvetica Neue", sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, monospace;
@@ -676,7 +676,7 @@ p {
   position: fixed;
   transform: translate(-50%);
   box-shadow:
-    0 18px 40px -14px #1c1b188c,
+    0 18px 40px -14px #0f14208c,
     inset 0 0 0 1px #ffffff29;
 }
 @keyframes dock-in {
@@ -904,8 +904,8 @@ p.wordmark[data-astro-cid-jo6i4kqk] {
   -webkit-backdrop-filter: blur(14px) saturate(1.9);
   backdrop-filter: blur(14px) saturate(1.9);
   box-shadow:
-    0 12px 32px rgb(28 27 24 / 16%),
-    0 0 0 1px rgb(28 27 24 / 6%),
+    0 12px 32px rgb(15 20 32 / 16%),
+    0 0 0 1px rgb(15 20 32 / 6%),
     inset 0 1px 1px rgb(255 255 255 / 90%),
     inset 0 -8px 16px rgb(255 255 255 / 25%);
   opacity: 0;
@@ -965,8 +965,8 @@ p.wordmark[data-astro-cid-jo6i4kqk] {
   .header[data-astro-cid-nen7h5rs].scrolled .header-inner[data-astro-cid-nen7h5rs]:hover::before {
     transform: scale(1.012, 1.07);
     box-shadow:
-      0 18px 40px rgb(28 27 24 / 22%),
-      0 0 0 1px rgb(28 27 24 / 8%),
+      0 18px 40px rgb(15 20 32 / 22%),
+      0 0 0 1px rgb(15 20 32 / 8%),
       inset 0 2px 2px rgb(255 255 255 / 100%),
       inset 0 -10px 22px rgb(255 255 255 / 55%);
   }
@@ -985,11 +985,11 @@ p.wordmark[data-astro-cid-jo6i4kqk] {
 
 /* Dark liquid glass on the bottom dock */
 .dock[data-astro-cid-4pg35wjo] {
-  background: linear-gradient(180deg, rgb(40 39 36 / 76%), rgb(8 8 7 / 82%) 45%, rgb(4 4 3 / 84%));
+  background: linear-gradient(180deg, rgb(32 40 58 / 76%), rgb(8 11 20 / 82%) 45%, rgb(5 7 13 / 84%));
   -webkit-backdrop-filter: blur(18px) saturate(180%);
   backdrop-filter: blur(18px) saturate(180%);
   box-shadow:
-    0 18px 40px -12px rgb(28 27 24 / 55%),
+    0 18px 40px -12px rgb(15 20 32 / 55%),
     0 0 0 1px rgb(0 0 0 / 25%),
     inset 0 1px 1px rgb(255 255 255 / 45%),
     inset 0 -1px 1px rgb(255 255 255 / 18%),

@@ -36,12 +36,12 @@
   const style = document.createElement("style");
   style.textContent = `
     .row.has-docs { cursor: zoom-in; }
-    .docs-cursor { position: fixed; top: 0; left: 0; z-index: 60; pointer-events: none; padding: 0.7rem 1.2rem; border-radius: 999px; background: var(--ink); color: var(--paper); font: 12px/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; box-shadow: 0 10px 24px rgb(28 27 24 / 25%); opacity: 0; scale: 0.5; transition: opacity 0.2s ease-in-out, scale 0.2s ease-in-out; }
+    .docs-cursor { position: fixed; top: 0; left: 0; z-index: 60; pointer-events: none; padding: 0.7rem 1.2rem; border-radius: 999px; background: var(--ink); color: var(--paper); font: 12px/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; box-shadow: 0 10px 24px rgb(15 20 32 / 25%); opacity: 0; scale: 0.5; transition: opacity 0.2s ease-in-out, scale 0.2s ease-in-out; }
     .docs-cursor.on { opacity: 1; scale: 1; }
     @media (hover: hover) and (pointer: fine) { .row.has-docs, .row.has-docs * { cursor: none; } }
     .docs { width: min(94vw, 980px); max-width: none; max-height: 92vh; margin: auto; padding: 0; border: 0; border-radius: 14px; background: var(--paper); color: var(--ink); overscroll-behavior: contain; }
     .docs[open] { animation: docs-in 0.35s ease-in-out; }
-    .docs::backdrop { background: rgb(28 27 24 / 85%); }
+    .docs::backdrop { background: rgb(15 20 32 / 85%); }
     .docs-body { padding: 1.5rem; display: grid; gap: 1rem; }
     .docs h2 { margin: 0; font-size: clamp(1.6rem, 4vw, 2.4rem); }
     .docs p { margin: 0; }
