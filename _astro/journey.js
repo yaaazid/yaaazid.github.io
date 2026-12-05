@@ -1,7 +1,8 @@
 (() => {
   // Fill in: name, date, story, photo (e.g. "/media/trip-malaysia.jpg")
   // by: how you got there: "plane" (default), "bus", "train", "ship" or "car"
-  const vehicles = { plane: "✈️", bus: "🚌", train: "🚆", ship: "🚢", car: "🚗" };
+  // Icons are Noto Emoji (Apache 2.0, see /media/emoji-LICENSE.txt) so every device shows the same ones.
+  const vehicles = ["plane", "bus", "train", "ship", "car"];
   const countries = [
     { name: "Malaysia", date: "", story: "", photo: "" },
     { name: "China", date: "", story: "", photo: "", by: "plane" },
@@ -60,7 +61,7 @@
       <svg aria-hidden="true">
         <path class="todo" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="2 9" stroke-linecap="round" opacity="0.6"></path>
         <g class="done" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round"></g>
-        <text class="arrow" font-size="30" text-anchor="middle" dominant-baseline="central"></text>
+        <image class="arrow" x="-16" y="-16" width="32" height="32"></image>
       </svg>
       ${countries.map((c, i) => `
         <article class="journey-stop">
@@ -152,7 +153,8 @@
     // The leg under the marker decides the vehicle, named on the country it leads to.
     const leg = legs.findIndex((l) => current <= l.start + l.length);
     const by = countries[(leg < 0 ? legs.length - 1 : leg) + 1]?.by || "plane";
-    arrow.textContent = vehicles[by] || vehicles.plane;
+    const icon = `/media/emoji-${vehicles.includes(by) ? by : "plane"}.svg`;
+    if (arrow.getAttribute("href") !== icon) arrow.setAttribute("href", icon);
     const angle = (Math.atan2(q.y - o.y, q.x - o.x) * 180) / Math.PI;
     arrow.setAttribute("transform", `translate(${p.x} ${p.y}) rotate(${by === "plane" ? angle + 45 : 0})`);
     for (const leg of legs) {
