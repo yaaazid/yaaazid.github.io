@@ -995,28 +995,3 @@ p.wordmark[data-astro-cid-jo6i4kqk] {
     inset 0 -1px 1px rgb(255 255 255 / 18%),
     inset 0 -10px 20px rgb(255 255 255 / 6%);
 }
-.dock[data-astro-cid-4pg35wjo]::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: linear-gradient(110deg, transparent 38%, rgb(255 255 255 / 22%) 50%, transparent 62%) no-repeat;
-  background-size: 250% 100%;
-  background-position: 130% 0;
-  opacity: 0;
-  pointer-events: none;
-}
-@media (hover: hover) {
-  .dock[data-astro-cid-4pg35wjo]::after {
-    transition: opacity 0.45s ease-in-out, background-position 0.9s ease-in-out;
-  }
-  .dock[data-astro-cid-4pg35wjo]:hover::after {
-    opacity: 1;
-    background-position: -30% 0;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .dock[data-astro-cid-4pg35wjo]::after {
-    transition: none;
-  }
-}
