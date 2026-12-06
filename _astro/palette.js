@@ -1,4 +1,5 @@
 (() => {
+  if (window.top !== window) return;
   const EMAIL = "yazid234g@gmail.com";
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -51,6 +52,7 @@
     { g: "Projects", ic: "▸", t: "Escape Event Website", k: "escape event website project", href: "/work/escape/" },
     { g: "Projects", ic: "▸", t: "MAPEL Web Design", k: "mapel web design project", href: "/work/mapel/" },
     { g: "Actions", ic: "⧉", t: "Copy email", k: "copy email mail gmail", hint: EMAIL, run: copyEmail },
+    ...(matchMedia("(hover: none), (pointer: coarse)").matches ? [] : [{ g: "Actions", ic: "▦", t: "Zoom out to canvas", k: "canvas overview all pages zoom", hint: "Z", run: () => dispatchEvent(new Event("open-canvas")) }]),
     { g: "Actions", ic: "⎙", t: "Open resume", k: "open resume cv pdf", hint: "R", run: openResume },
     ...[["LinkedIn", "linkedin.com"], ["GitHub", "github.com/yaaazid"], ["Instagram", "instagram.com"], ["WhatsApp", "wa.me"]].map(([t, m]) => ({
       g: "Links", ic: "↗", t, k: t.toLowerCase() + " social", ext: m,
