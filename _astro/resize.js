@@ -22,7 +22,11 @@
     .photo-size { left: 50%; top: calc(100% + 11px); transform: translateX(-50%); background: #dcff5c; color: #111; font-weight: 700;
       padding: 0.3rem 0.7rem; border-radius: 7px; }
     .photo-box.back { transition: inset 0.7s cubic-bezier(0.34, 1.75, 0.5, 1); }
-    .portrait figcaption { margin-top: 3rem; }
+    .portrait .photo-hint { display: flex; align-items: center; justify-content: center; gap: 0.5rem; margin-top: 3.2rem; color: var(--muted, #646d7e);
+      font: 500 0.72rem/1.2 "IBM Plex Mono", ui-monospace, monospace; letter-spacing: 0.06em; text-transform: uppercase; transition: opacity 0.4s; }
+    .portrait .photo-hint svg { width: 1.1rem; height: 1.1rem; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+    .portrait .photo-hint.done { opacity: 0; }
+    .portrait figcaption { margin-top: 1.4rem; }
     @media (prefers-reduced-motion: reduce) { .photo-box.back { transition: none; } }
   `;
   document.head.append(style);
@@ -34,6 +38,12 @@
   box.append(art);
   box.insertAdjacentHTML("beforeend", `<span class="photo-name" aria-hidden="true"><b>#</b>foto.jpg</span><span class="photo-size" aria-hidden="true"></span>`);
   const badge = box.querySelector(".photo-size");
+  const hint = document.createElement("p");
+  hint.className = "photo-hint";
+  hint.setAttribute("aria-hidden", "true");
+  hint.innerHTML = '<svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>Drag the handles to resize';
+  frame.after(hint);
+  box.addEventListener("pointerdown", (e) => { if (e.target.closest("i")) hint.classList.add("done"); });
   new ResizeObserver(() => (badge.textContent = `${box.offsetWidth} × ${box.offsetHeight}`)).observe(box);
 
   // x and y say which edges a handle moves: 0 = left/top, 1 = right/bottom, 0.5 = neither
