@@ -19,7 +19,7 @@
         inset 5px 0 7px -4px rgb(40 140 255 / 75%), inset -5px 0 7px -4px rgb(255 60 170 / 70%),
         inset 0 3px 4px -3px rgb(40 230 170 / 80%), inset 0 -3px 4px -3px rgb(255 170 30 / 80%);
       touch-action: none; user-select: none; -webkit-user-select: none; will-change: transform; transition: background-color .2s; }
-    .chip.grab { cursor: grabbing; background: linear-gradient(180deg, rgb(217 255 74 / 70%), rgb(217 255 74 / 38%)); z-index: 2;
+    .chip.grab { cursor: grabbing; z-index: 2;
       box-shadow: 0 16px 26px -8px rgb(15 20 32 / 38%), 0 0 0 1px rgb(15 20 32 / 22%), 0 0 0 2px rgb(255 255 255 / 55%),
         inset 0 1.5px 2px rgb(255 255 255 / 95%), inset 0 -1.5px 2px rgb(255 255 255 / 45%),
         inset 5px 0 7px -4px rgb(40 140 255 / 75%), inset -5px 0 7px -4px rgb(255 60 170 / 70%),
