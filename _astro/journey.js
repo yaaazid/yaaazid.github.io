@@ -62,8 +62,8 @@
     .journey-more { display: block; margin: 3.5rem auto 0; padding: 0.8rem 1.4rem; border: 1px solid var(--line); border-radius: 999px; background: var(--paper-2, #e2e6ec); color: inherit; font: inherit; cursor: pointer; }
     .journey-more:hover { border-color: var(--accent); }
     @media (max-width: 640px) {
-      .journey-stop { grid-template-columns: minmax(0, 1fr); width: 72%; }
-      .journey-photo { aspect-ratio: 16 / 10; }
+      .journey-stop { grid-template-columns: minmax(0, 1fr); width: 84%; }
+      .journey-photo { aspect-ratio: 4 / 3; }
       .journey-photo { order: 0; }
       .journey-map { gap: 5.5rem; }
     }

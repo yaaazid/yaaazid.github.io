@@ -36,7 +36,7 @@
     .pal-trigger svg { width: 15px; height: 15px; opacity: .65; }
     .pal-trigger kbd { font: .72rem "IBM Plex Mono", ui-monospace, monospace; padding: .12rem .4rem; border: 1px solid #c3c9d4; border-radius: 5px; opacity: .75; }
     .pal-trigger + .btn { margin-left: 0; }
-    @media (hover: none), (pointer: coarse) { .pal-trigger kbd, .pal-trigger .lb { display: none; } .pal-trigger { padding: .55rem; width: 2.5rem; height: 2.5rem; justify-content: center; } .pal-trigger svg { width: 18px; height: 18px; } }
+    @media (hover: none), (pointer: coarse), (max-width: 640px) { .pal-trigger kbd, .pal-trigger .lb { display: none; } .pal-trigger { padding: .55rem; width: 2.5rem; height: 2.5rem; justify-content: center; } .pal-trigger svg { width: 18px; height: 18px; } }
     @media (hover: none), (pointer: coarse) { .pal-foot { display: none; } }
     @media (prefers-reduced-motion: reduce) { .pal-back, .pal-box, .pal-toast { transition: none; } }
   `;
