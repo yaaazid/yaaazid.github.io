@@ -17,12 +17,12 @@
     .wmap .grat { fill: none; stroke: #fff; stroke-opacity: .7; stroke-width: .5px; vector-effect: non-scaling-stroke; }
     .wmap .land { fill: #f6f1e7; stroke: #d6cdb8; stroke-width: .5px; vector-effect: non-scaling-stroke; }
     .wmap .vsh { fill: #1b2f66; opacity: .32; pointer-events: none; }
-    .wmap .hatch { fill: url(#wm-hatch); stroke: #fff; stroke-width: .6px; vector-effect: non-scaling-stroke; pointer-events: none; }
+    .wmap .hatch { fill: url(#wm-hatch); stroke: none; vector-effect: non-scaling-stroke; pointer-events: none; }
     .wmap .arc { fill: none; stroke: #0f1420; stroke-opacity: .8; stroke-width: 1.2px; stroke-dasharray: 5 5; vector-effect: non-scaling-stroke; pointer-events: none; animation: wm-march 1.4s linear infinite; }
     @keyframes wm-march { to { stroke-dashoffset: -10; } }
     .wmap .bd { fill: none; stroke: #d9d0bb; stroke-width: .6px; vector-effect: non-scaling-stroke; }
-    .wmap .vis { fill: var(--accent, #2455e6); stroke: #f7f8fa; stroke-width: 1px; vector-effect: non-scaling-stroke; transition: fill .25s; }
-    .wmap .vis.hot, .wmap .vis.focus { fill: #1537a8; }
+    .wmap .vis { fill: var(--c, #2455e6); stroke: #fff; stroke-width: 1.5px; stroke-linejoin: round; vector-effect: non-scaling-stroke; transition: fill .25s; }
+    .wmap .vis.hot, .wmap .vis.focus { fill: color-mix(in srgb, var(--c, #2455e6) 62%, #05102e); }
     .wmap .pin { cursor: pointer; outline: none; }
     .wmap .pin .hit { fill: transparent; r: calc(var(--u, 1) * 14px); }
     .wmap .pin .dot { fill: #d9ff4a; stroke: #0f1420; stroke-width: calc(var(--u, 1) * 2px); r: calc(var(--u, 1) * 6px); transition: r .15s; }
@@ -59,7 +59,12 @@
   svg.append(defs, el("rect", { class: "sea", x: -400, y: -300, width: 1640, height: 1040 }), el("path", { class: "grat", d: DATA.grat }), el("path", { class: "land", d: DATA.land }), el("path", { class: "bd", d: DATA.borders }));
   for (const d of Object.values(DATA.visited)) svg.append(el("path", { class: "vsh", d, transform: "translate(0 1.4)" }));
   const vis = {};
-  for (const [n, d] of Object.entries(DATA.visited)) { const p = el("path", { class: "vis", d }); vis[n] = p; svg.append(p); }
+  // Give neighbouring countries different colours so each one reads on its own.
+  const NEAR = ["Netherlands-Belgium","Netherlands-Germany","Belgium-Germany","Germany-Czech Republic","Germany-Austria","Czech Republic-Austria","Czech Republic-Slovakia","Austria-Slovakia","Austria-Hungary","Slovakia-Hungary","Hungary-Serbia","Serbia-Bulgaria","Bulgaria-Turkey","Thailand-Laos","Thailand-Malaysia","Laos-Vietnam","Laos-China","Vietnam-China","Nepal-China","Egypt-Saudi Arabia"];
+  const PAL = ["#2455e6", "#12a0b5", "#7a56e0", "#1c3d99", "#3aa86b"];
+  const col = {};
+  for (const n of ORDER) { const used = new Set(NEAR.filter((k) => k.split("-").includes(n)).map((k) => col[k.split("-").find((x) => x !== n)])); col[n] = PAL.find((c) => !used.has(c)) || PAL[0]; }
+  for (const [n, d] of Object.entries(DATA.visited)) { const p = el("path", { class: "vis", d }); p.style.setProperty("--c", col[n]); vis[n] = p; svg.append(p); }
   for (const d of Object.values(DATA.visited)) svg.append(el("path", { class: "hatch", d }));
   let arcs = "";
   for (let i = 0; i < ORDER.length - 1; i++) { const a = DATA.pins[ORDER[i]], b = DATA.pins[ORDER[i + 1]]; if (!a || !b) continue; arcs += `M${a[0]},${a[1]}Q${(a[0] + b[0]) / 2},${(a[1] + b[1]) / 2 - Math.hypot(a[0] - b[0], a[1] - b[1]) * 0.28} ${b[0]},${b[1]}`; }
