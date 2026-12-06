@@ -50,7 +50,12 @@
         inset 0 -4px 9px rgb(255 255 255 / 28%), inset 7px 0 12px -5px rgb(120 190 255 / 75%), inset -7px 0 12px -5px rgb(255 140 200 / 65%); }
     nav.dock.lifted .dock-pill::before { opacity: 1; }
     @media (max-width: 480px) {
-      nav.dock ul li a[href], nav.dock ul li a[href]:hover { min-width: 3.6rem; padding: 0 0.3rem; font-size: 0.64rem; }
+      /* the bar fills the width of the phone, and the long label gets more room than the short ones */
+      nav.dock[data-astro-cid-4pg35wjo] { width: calc(100vw - 1.5rem); max-width: 25rem; box-sizing: border-box; }
+      nav.dock ul { width: 100%; display: flex; }
+      nav.dock ul li { flex: 1 1 0; min-width: 0; }
+      nav.dock ul li:nth-child(4) { flex-grow: 1.55; }
+      nav.dock ul li a[href], nav.dock ul li a[href]:hover { width: 100%; min-width: 0; padding: 0 0.15rem; font-size: 0.68rem; box-sizing: border-box; }
     }
     @media (prefers-reduced-motion: reduce) { nav.dock[data-astro-cid-4pg35wjo] { transition: none; } }
   `;
