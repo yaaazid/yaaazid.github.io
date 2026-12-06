@@ -11,12 +11,14 @@
     .chips { position: absolute; inset: 0; z-index: 3; pointer-events: none; display: none; }
     .chips.on { display: block; }
     .chip { position: absolute; left: 0; top: 0; padding: .6rem 1.05rem; border-radius: 999px; color: #0f1420;
-      background: linear-gradient(135deg, rgb(255 255 255 / 58%), rgb(255 255 255 / 42%) 50%, rgb(255 255 255 / 50%));
+      background: linear-gradient(180deg, rgb(255 255 255 / 70%), rgb(255 255 255 / 38%));
       -webkit-backdrop-filter: blur(3px) saturate(1.9); backdrop-filter: blur(3px) saturate(1.9);
       font: 500 .9rem/1 "IBM Plex Mono", ui-monospace, monospace; white-space: nowrap; cursor: grab; pointer-events: auto;
-      box-shadow: 0 12px 32px rgb(15 20 32 / 16%), 0 0 0 1px rgb(15 20 32 / 6%), inset 0 1px 1px rgb(255 255 255 / 90%), inset 6px 0 8px -5px rgb(40 140 255), inset -6px 0 8px -5px rgb(255 60 170), inset 0 2px 3px -2px rgb(40 230 170 / 90%), inset 0 -2px 3px -2px rgb(255 170 30 / 90%);
+      box-shadow: 0 14px 22px -8px rgb(15 20 32 / 40%), 0 2px 0 rgb(15 20 32 / 10%), 0 0 0 1px rgb(15 20 32 / 14%), inset 0 1px 0 #fff,
+        inset 3px 0 4px -3px rgb(40 140 255 / 70%), inset -3px 0 4px -3px rgb(255 60 170 / 60%), inset 0 -2px 3px -2px rgb(255 170 30 / 60%);
       touch-action: none; user-select: none; -webkit-user-select: none; will-change: transform; }
-    .chip.grab { cursor: grabbing; z-index: 2; box-shadow: 0 18px 40px rgb(15 20 32 / 24%), 0 0 0 1px rgb(15 20 32 / 8%), inset 0 2px 2px #fff, inset 6px 0 8px -5px rgb(40 140 255), inset -6px 0 8px -5px rgb(255 60 170), inset 0 2px 3px -2px rgb(40 230 170 / 90%), inset 0 -2px 3px -2px rgb(255 170 30 / 90%); }
+    .chip.grab { cursor: grabbing; z-index: 2; box-shadow: 0 22px 30px -10px rgb(15 20 32 / 45%), 0 2px 0 rgb(15 20 32 / 10%), 0 0 0 1px rgb(15 20 32 / 18%), inset 0 1px 0 #fff,
+        inset 3px 0 4px -3px rgb(40 140 255 / 70%), inset -3px 0 4px -3px rgb(255 60 170 / 60%), inset 0 -2px 3px -2px rgb(255 170 30 / 60%); }
     .chips-hint { position: absolute; font: 500 .75rem/1 "IBM Plex Mono", ui-monospace, monospace; letter-spacing: .06em; text-transform: uppercase; color: #646d7e; pointer-events: none; transition: opacity .4s; }
     .chips-hint.done { opacity: 0; }
   `;
