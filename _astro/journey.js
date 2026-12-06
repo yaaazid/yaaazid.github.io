@@ -33,21 +33,26 @@
   style.textContent = `
     .journey { margin-top: 2.5rem; }
     .journey > h2 { margin: 0.5rem 0 3.5rem; font-size: clamp(2.2rem, 5vw, 3.8rem); }
-    .journey-map { position: relative; display: grid; gap: 5rem; max-width: 680px; margin: 0 auto; }
+    .journey-map { position: relative; display: grid; gap: 7rem; }
     .journey-map svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
-    .journey-stop { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: center; }
-    .journey-stop:nth-of-type(even) .journey-photo { order: 2; }
-    .journey-photo { position: relative; aspect-ratio: 4 / 3; border-radius: 12px; overflow: hidden; background: var(--paper-2, #e2e6ec); border: 1px solid var(--line); display: grid; place-items: center; }
+    /* cards zig-zag: left, right, left ... like screens on a prototype canvas */
+    .journey-stop { display: grid; grid-template-columns: minmax(0, 1fr) 240px; width: min(480px, 64%); background: #fff; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+    .journey-stop:nth-of-type(odd) { justify-self: start; }
+    .journey-stop:nth-of-type(even) { justify-self: end; }
+    .journey-photo { position: relative; order: 2; aspect-ratio: 4 / 3; background: var(--paper-2, #e2e6ec); display: grid; place-items: center; }
     .journey-photo img { width: 100%; height: 100%; object-fit: cover; }
-    .journey-text h3 { margin: 0.4rem 0; font-size: clamp(1.6rem, 3vw, 2.2rem); }
-    .journey-text p { margin: 0; max-width: 34ch; }
+    .journey-text { display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; padding: 1.1rem 1.3rem; }
+    .journey-text h3 { margin: 0; font-size: clamp(1.6rem, 3vw, 2.2rem); }
+    .journey-text p { margin: 0.5rem 0 0; max-width: 34ch; }
+    .journey-text p.mono { margin: 0; }
     .journey-stop[hidden] { display: none; }
     .journey-more { display: block; margin: 3.5rem auto 0; padding: 0.8rem 1.4rem; border: 1px solid var(--line); border-radius: 999px; background: var(--paper-2, #e2e6ec); color: inherit; font: inherit; cursor: pointer; }
     .journey-more:hover { border-color: var(--accent); }
     @media (max-width: 640px) {
-      .journey-stop { grid-template-columns: minmax(0, 240px); justify-content: center; justify-items: stretch; gap: 0.8rem; text-align: center; }
-      .journey-stop:nth-of-type(even) .journey-photo { order: 0; }
-      .journey-map { gap: 4rem; }
+      .journey-stop { grid-template-columns: minmax(0, 1fr); width: 72%; }
+      .journey-photo { aspect-ratio: 16 / 10; }
+      .journey-photo { order: 0; }
+      .journey-map { gap: 5.5rem; }
     }
   `;
   document.head.append(style);
@@ -60,6 +65,7 @@
     <div class="journey-map">
       <svg aria-hidden="true">
         <path class="todo" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="2 9" stroke-linecap="round" opacity="0.6"></path>
+        <g class="dots" fill="var(--paper, #f7f8fa)" stroke="var(--accent)" stroke-width="2"></g>
         <g class="done" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round"></g>
         <image class="arrow" x="-16" y="-16" width="32" height="32"></image>
       </svg>
@@ -97,28 +103,40 @@
   toggle();
 
   const map = section.querySelector(".journey-map");
-  const [todo, done, arrow] = [".todo", ".done", ".arrow"].map((s) => map.querySelector(s));
+  const [todo, done, arrow, dots] = [".todo", ".done", ".arrow", ".dots"].map((s) => map.querySelector(s));
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let legs = [], total = 0, target = 0, current = 0, frame = 0;
 
-  // Route runs from the bottom of each photo to the top of the next one.
+  // Desktop: the route leaves the side of a card, runs across and drops onto the top of the next card.
+  // Narrow screens: it leaves the bottom of a card and swings down to the next.
   function build() {
     const base = map.getBoundingClientRect();
-    const boxes = [...map.querySelectorAll(".journey-stop:not([hidden]) .journey-photo")].map((el) => {
+    const narrow = window.innerWidth <= 640;
+    const boxes = [...map.querySelectorAll(".journey-stop:not([hidden])")].map((el, i) => {
       const r = el.getBoundingClientRect();
-      // On narrow screens the text sits under the photo, so leave from below the text.
-      const end = window.innerWidth <= 640 ? el.parentElement.getBoundingClientRect().bottom : r.bottom;
-      return { x: r.left - base.left + r.width / 2, top: r.top - base.top, bottom: end - base.top };
+      return { left: r.left - base.left, right: r.right - base.left, top: r.top - base.top, bottom: r.bottom - base.top, side: i % 2 ? "right" : "left" };
     });
-    let d = "";
-    const parts = [];
+    const parts = [], starts = [];
     for (let i = 0; i < boxes.length - 1; i++) {
       const a = boxes[i], b = boxes[i + 1];
-      const y1 = a.bottom + 10, y2 = b.top - 20, mid = (y1 + y2) / 2;
-      parts.push(`M ${a.x} ${y1} C ${a.x} ${mid + (y2 - y1) * 0.4}, ${b.x} ${mid - (y2 - y1) * 0.4}, ${b.x} ${y2}`);
-      d += parts[i] + " ";
+      const ex = (b.left + b.right) / 2, ey = b.top - 14;
+      if (narrow) {
+        const sx = (a.left + a.right) / 2, sy = a.bottom + 10, mid = (sy + ey) / 2, k = (ey - sy) * 0.4;
+        parts.push(`M ${sx} ${sy} C ${sx} ${mid + k}, ${ex} ${mid - k}, ${ex} ${ey}`);
+        starts.push([sx, sy]);
+        continue;
+      }
+      const sx = a.side === "left" ? a.right + 1 : a.left - 1, sy = (a.top + a.bottom) / 2;
+      const dir = ex >= sx ? 1 : -1, r = Math.max(0, Math.min(90, Math.abs(ex - sx) / 2, (ey - sy) / 2));
+      parts.push(`M ${sx} ${sy} L ${ex - dir * r} ${sy} Q ${ex} ${sy} ${ex} ${sy + r} L ${ex} ${ey}`);
+      starts.push([sx, sy]);
     }
-    todo.setAttribute("d", d);
+    todo.setAttribute("d", parts.join(" "));
+    dots.replaceChildren(...starts.map(([x, y]) => {
+      const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+      c.setAttribute("cx", x); c.setAttribute("cy", y); c.setAttribute("r", 5);
+      return c;
+    }));
     let start = 0;
     done.replaceChildren();
     legs = parts.map((part) => {
