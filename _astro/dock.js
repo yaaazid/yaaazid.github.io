@@ -101,9 +101,15 @@
     const stretch = Math.max(-0.12, spot.s);
     const w = (spot.w + 18 * spot.t) * (1 + stretch);
     const h = (b.h + 30 * spot.t) * (1 - stretch * 0.4);
-    pill.style.width = `${w}px`;
-    pill.style.height = `${h}px`;
-    pill.style.transform = `translate(${spot.x - w / 2}px, ${b.y - (h - b.h) / 2}px)`;
+    if (coarse) {
+      // Phones: the capsule keeps its resting size and only moves/scales (compositor work, no layout or repaint per frame).
+      if (pill._w !== b.w || pill._h !== b.h) { pill.style.width = `${b.w}px`; pill.style.height = `${b.h}px`; pill._w = b.w; pill._h = b.h; }
+      pill.style.transform = `translate(${spot.x - b.w / 2}px, ${b.y}px) scale(${w / b.w}, ${h / b.h})`;
+    } else {
+      pill.style.width = `${w}px`;
+      pill.style.height = `${h}px`;
+      pill.style.transform = `translate(${spot.x - w / 2}px, ${b.y - (h - b.h) / 2}px)`;
+    }
     // icons grow as the bubble passes over them
     links.forEach((a) => {
       const near = Math.max(0, 1 - Math.abs(middle(a) - spot.x) / box(a).w);
@@ -276,7 +282,7 @@
       const urls = [...new Set(links.map((a) => a.getAttribute("href")))].filter((h) => h && new URL(h, location.href).pathname !== location.pathname);
       const rules = document.createElement("script");
       rules.type = "speculationrules";
-      rules.textContent = JSON.stringify({ prefetch: [{ urls, eagerness: "eager" }], prerender: [{ urls, eagerness: "moderate" }] });
+      rules.textContent = JSON.stringify({ prefetch: [{ urls, eagerness: "eager" }] });
       document.head.append(rules);
     }
   } catch {}

@@ -1121,3 +1121,9 @@ figcaption.mono, figcaption.mono span, .svc-list li, .footer-bottom, .footer-bot
     nav.dock:not(.ready) ul li a[aria-current="page"] { background: rgb(255 255 255 / 14%) !important; border-radius: 999px; }
 /* arriving from another page of this site: show content quickly instead of the slow first-visit fade */
 html.nav-in .reveal { transition: opacity 0.22s var(--ease), transform 0.22s var(--ease); transition-delay: 0s; }
+/* touch screens: a cheap bubble (no blurred conic ring, no big soft shadow) so it can follow a finger at full speed */
+@media (pointer: coarse) {
+  nav.dock .dock-pill { transform-origin: 50% 50%; will-change: transform; }
+  nav.dock .dock-pill::before { display: none; }
+  nav.dock.lifted .dock-pill { background: rgb(255 255 255 / 13%); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 42%), inset 0 2px 3px rgb(255 255 255 / 45%), inset 0 -3px 6px rgb(255 255 255 / 18%); }
+}
