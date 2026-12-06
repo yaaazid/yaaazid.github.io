@@ -7,11 +7,12 @@
 
   const style = document.createElement("style");
   style.textContent = `
+    @font-face { font-family: "Plus Jakarta Sans"; font-weight: 600; font-style: normal; font-display: swap; src: url(/media/fonts/plus-jakarta-sans-latin-600-normal.woff2) format("woff2"); }
     .chat-cursor { position: absolute; z-index: 3; left: 60%; top: 70%; width: 0; height: 0; pointer-events: none; opacity: 0;
       transition: opacity 0.25s ease, transform 0.6s cubic-bezier(0.34, 1.5, 0.5, 1); transform: translate(0, 14px); }
     .chat-cursor.on { opacity: 1; transform: translate(0, 0); }
     .chat-cursor .bubble { position: absolute; right: -2px; bottom: 14px; width: max-content; max-width: min(15rem, 62vw); color: #fff;
-      font: 600 0.88rem/1.35 system-ui, sans-serif; padding: 0.6rem 0.85rem; border-radius: 16px 16px 4px 16px;
+      font: 600 0.88rem/1.35 "Plus Jakarta Sans", system-ui, sans-serif; padding: 0.6rem 0.85rem; border-radius: 16px 16px 4px 16px;
       background: linear-gradient(180deg, rgb(20 26 42 / 42%), rgb(8 10 18 / 52%)); -webkit-backdrop-filter: blur(6px) saturate(1.4); backdrop-filter: blur(6px) saturate(1.4);
       text-shadow: 0 1px 2px rgb(0 0 0 / 55%);
       box-shadow: 0 10px 26px rgb(0 0 0 / 35%), 0 0 0 1px rgb(255 255 255 / 38%), inset 0 1.5px 2px rgb(255 255 255 / 85%),
@@ -78,6 +79,7 @@
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   (async function loop() {
     await wait(1800);
+    try { await document.fonts.load('600 14px "Plus Jakarta Sans"'); } catch {}
     for (;;) {
       // pick a new random spot that keeps the bubble inside the photo
       const line = lines[n++ % lines.length];
