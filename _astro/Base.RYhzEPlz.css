@@ -203,6 +203,10 @@
 @view-transition {
   navigation: auto;
 }
+::view-transition-group(dock) { animation: none; }
+::view-transition-old(dock) { display: none; }
+::view-transition-new(dock) { animation: none; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.18s; }
 :root {
   --paper: #f7f8fa;
   --paper-2: #eef0f4;
@@ -667,7 +671,7 @@ p {
   background: color-mix(in srgb, var(--ink) 94%, transparent);
   color: var(--paper);
   backdrop-filter: blur(10px);
-  animation: dock-in 0.9s 0.5s var(--ease-spring) both;
+  view-transition-name: dock;
   border-radius: 999px;
   align-items: center;
   gap: 0.25rem;

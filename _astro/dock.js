@@ -6,6 +6,7 @@
   const links = [...list.querySelectorAll("a")];
   const current = links.find((a) => a.getAttribute("aria-current") === "page");
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const coarse = matchMedia("(pointer: coarse)").matches; // phones: skip the expensive blur-lens and bar swell
 
   const icons = {
     H: '<path d="M3 11 12 3.5 21 11M5.5 9.5V20h5v-5.5h3V20h5V9.5"/>',
@@ -71,7 +72,7 @@
 
   // Edge refraction with a slight colour split. Only Chromium bends a backdrop through an SVG
   // filter; other browsers keep the clear glass capsule and the enlarged icon.
-  const bends = /Chrome\//.test(navigator.userAgent) && CSS.supports("backdrop-filter", "url(#dock-lens)");
+  const bends = !coarse && /Chrome\//.test(navigator.userAgent) && CSS.supports("backdrop-filter", "url(#dock-lens)");
   let map = null;
   if (bends) {
     const channel = (name, scale, row) =>
@@ -208,7 +209,7 @@
     lift(glass);
     run();
   }
-  function engage(on) { dock.classList.toggle("engaged", on && !reduced); }
+  function engage(on) { dock.classList.toggle("engaged", on && !reduced && !coarse); }
   function rest() {
     clearTimeout(timer);
     engage(false);
@@ -270,7 +271,7 @@
     go(chosen, undefined, false);
     if (chosen === current) return;
     leaving = true;
-    timer = setTimeout(() => chosen.click(), 320);
+    timer = setTimeout(() => chosen.click(), 220);
   }
   // Holding a finger on the dock must not open the browser's link menu
   dock.addEventListener("contextmenu", (e) => e.preventDefault());
