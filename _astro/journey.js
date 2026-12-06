@@ -65,7 +65,12 @@
       .journey-stop { grid-template-columns: minmax(0, 1fr); width: 84%; }
       .journey-photo { aspect-ratio: 4 / 3; }
       .journey-photo { order: 0; }
-      .journey-map { gap: 5.5rem; }
+      .journey-map { gap: 5rem; }
+      .journey-map .arrow { display: none; }
+      .journey-map .todo { opacity: .35; }
+      .journey-pill { gap: .35rem; padding: .28rem .65rem; font-size: .76rem; box-shadow: 0 6px 14px -8px rgb(15 20 32 / 30%); }
+      .journey-pill img { width: .9rem; height: .9rem; }
+      .journey-pill .mono { display: none; }
     }
   `;
   document.head.append(style);
