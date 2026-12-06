@@ -16,7 +16,7 @@
     .flags-view { overflow: hidden; padding: 0.25rem 0 1.75rem; }
     .flags-track { will-change: transform; display: flex; gap: 1.5rem; width: max-content; margin: 0; padding: 0; list-style: none; }
     .flags-track li { width: 140px; border: 0; padding: 0; }
-    .flags-track img { display: block; width: 100%; aspect-ratio: 4 / 3; border-radius: 8px; border: 1px solid var(--line); }
+    .flags-track img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); }
     .flags-track span { display: block; margin-top: 0.5rem; }
     @media (max-width: 640px) { .flags-track { gap: 1rem; } .flags-track li { width: 112px; } }
   `;
