@@ -1067,3 +1067,7 @@ p.wordmark[data-astro-cid-jo6i4kqk] {
 
 /* No grey/blue flash box when a link or button is tapped on a phone */
 a, button, summary, [role="button"] { -webkit-tap-highlight-color: transparent; }
+
+/* Small mono labels were 10-11px; nothing readable should be under 12px */
+.mono.muted, .card-badge, dt.mono, p.mono, time.mono, .mono.tag, p.status, .to-top, .opt, .label, p.hint, .hint span,
+figcaption.mono, figcaption.mono span, .svc-list li, .footer-bottom, .footer-bottom span, .footer-bottom time, form label, .photo-hint { font-size: 12px !important; }
