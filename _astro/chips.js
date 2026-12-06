@@ -10,10 +10,20 @@
   style.textContent = `
     .chips { position: absolute; inset: 0; z-index: 3; pointer-events: none; display: none; }
     .chips.on { display: block; }
-    .chip { position: absolute; left: 0; top: 0; padding: .6rem 1.05rem; border-radius: 999px; background: #fff; color: #0f1420; border: 1px solid #0f1420;
-      box-shadow: 0 4px 0 #0f1420; font: 500 .9rem/1 "IBM Plex Mono", ui-monospace, monospace; white-space: nowrap; cursor: grab; pointer-events: auto;
-      touch-action: none; user-select: none; -webkit-user-select: none; will-change: transform; }
-    .chip.grab { cursor: grabbing; background: #d9ff4a; box-shadow: 0 8px 0 #0f1420, 0 18px 24px -8px rgb(15 20 32 / 35%); z-index: 2; }
+    .chip { position: absolute; left: 0; top: 0; padding: .6rem 1.05rem; border-radius: 999px; color: #0f1420;
+      background: linear-gradient(180deg, rgb(255 255 255 / 34%), rgb(255 255 255 / 10%));
+      -webkit-backdrop-filter: blur(5px) saturate(1.6); backdrop-filter: blur(5px) saturate(1.6);
+      font: 500 .9rem/1 "IBM Plex Mono", ui-monospace, monospace; white-space: nowrap; cursor: grab; pointer-events: auto;
+      box-shadow: 0 8px 18px -6px rgb(15 20 32 / 28%), 0 0 0 1px rgb(15 20 32 / 16%), 0 0 0 2px rgb(255 255 255 / 45%),
+        inset 0 1.5px 2px rgb(255 255 255 / 95%), inset 0 -1.5px 2px rgb(255 255 255 / 45%),
+        inset 5px 0 7px -4px rgb(40 140 255 / 75%), inset -5px 0 7px -4px rgb(255 60 170 / 70%),
+        inset 0 3px 4px -3px rgb(40 230 170 / 80%), inset 0 -3px 4px -3px rgb(255 170 30 / 80%);
+      touch-action: none; user-select: none; -webkit-user-select: none; will-change: transform; transition: background-color .2s; }
+    .chip.grab { cursor: grabbing; background: linear-gradient(180deg, rgb(217 255 74 / 70%), rgb(217 255 74 / 38%)); z-index: 2;
+      box-shadow: 0 16px 26px -8px rgb(15 20 32 / 38%), 0 0 0 1px rgb(15 20 32 / 22%), 0 0 0 2px rgb(255 255 255 / 55%),
+        inset 0 1.5px 2px rgb(255 255 255 / 95%), inset 0 -1.5px 2px rgb(255 255 255 / 45%),
+        inset 5px 0 7px -4px rgb(40 140 255 / 75%), inset -5px 0 7px -4px rgb(255 60 170 / 70%),
+        inset 0 3px 4px -3px rgb(40 230 170 / 80%), inset 0 -3px 4px -3px rgb(255 170 30 / 80%); }
     .chips-hint { position: absolute; font: 500 .75rem/1 "IBM Plex Mono", ui-monospace, monospace; letter-spacing: .06em; text-transform: uppercase; color: #646d7e; pointer-events: none; transition: opacity .4s; }
     .chips-hint.done { opacity: 0; }
   `;
@@ -36,6 +46,44 @@
     return { el, x: 0, y: 0, vx: 0, vy: 0, a: 0, base: (Math.random() - 0.5) * 12, w: 0, h: 0, r: 0 };
   });
 
+  // Edge refraction like the dock: Chromium bends what is behind each capsule through an SVG filter;
+  // other browsers keep the blurred glass.
+  const bends = /Chrome\//.test(navigator.userAgent) && CSS.supports("backdrop-filter", "url(#chip-lens-0)");
+  let lensSvg = null;
+  function lensMap(w, h) {
+    const canvas = Object.assign(document.createElement("canvas"), { width: w, height: h });
+    const ctx = canvas.getContext("2d"), img = ctx.createImageData(w, h);
+    const r = h / 2, rim = 11;
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const px = x + 0.5 - w / 2, py = y + 0.5 - h / 2;
+      const qx = Math.abs(px) - (w / 2 - r), qy = Math.abs(py) - (h / 2 - r);
+      const ox = Math.max(qx, 0), oy = Math.max(qy, 0), len = Math.hypot(ox, oy);
+      const inside = -(len + Math.min(Math.max(qx, qy), 0) - r);
+      let nx = 0, ny = 0;
+      if (len > 0) { nx = (ox / len) * Math.sign(px); ny = (oy / len) * Math.sign(py); }
+      else if (qx > qy) nx = Math.sign(px); else ny = Math.sign(py);
+      const bend = Math.max(0, 1 - Math.max(0, inside) / rim) ** 2;
+      const i = (y * w + x) * 4;
+      img.data[i] = 128 - nx * bend * 127; img.data[i + 1] = 128 - ny * bend * 127; img.data[i + 2] = 128; img.data[i + 3] = 255;
+    }
+    ctx.putImageData(img, 0, 0);
+    return canvas.toDataURL();
+  }
+  function buildLens() {
+    if (!bends || !active) return;
+    if (!lensSvg) {
+      lensSvg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      lensSvg.setAttribute("width", "0"); lensSvg.setAttribute("height", "0");
+      lensSvg.style.cssText = "position:absolute"; lensSvg.setAttribute("aria-hidden", "true");
+      document.body.append(lensSvg);
+    }
+    lensSvg.innerHTML = items.map((c, i) => `<filter id="chip-lens-${i}" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feImage result="map" x="0" y="0" width="${c.w}" height="${c.h}" preserveAspectRatio="none" href="${lensMap(c.w, c.h)}"/>
+      <feGaussianBlur in="SourceGraphic" stdDeviation="2" result="soft"/>
+      <feDisplacementMap in="soft" in2="map" scale="16" xChannelSelector="R" yChannelSelector="G"/></filter>`).join("");
+    items.forEach((c, i) => { c.el.style.backdropFilter = c.el.style.webkitBackdropFilter = `url(#chip-lens-${i}) saturate(1.5)`; });
+  }
+
   let zone = { x0: 0, y0: 0, x1: 0, y1: 0 };
   let active = false, raf = 0, last = 0, still = 0, drag = null;
 
@@ -50,6 +98,7 @@
       c.w = c.el.offsetWidth; c.h = c.el.offsetHeight; c.r = c.w * 0.42;
       clampTo(c);
     });
+    buildLens();
     hint.style.left = zone.x0 + "px";
     hint.style.top = zone.y0 - 34 + "px";
   }
@@ -178,6 +227,6 @@
 
   let rt;
   addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { measure(); wake(); }, 120); });
-  const start = () => setTimeout(seed, 700);
+  const start = () => setTimeout(() => (document.fonts?.ready || Promise.resolve()).then(seed), 700);
   if (document.readyState === "complete") start(); else addEventListener("load", start);
 })();
