@@ -14,9 +14,9 @@
       font: 600 0.88rem/1.35 system-ui, sans-serif; padding: 0.6rem 0.85rem; border-radius: 16px 16px 4px 16px;
       background: linear-gradient(180deg, rgb(20 26 42 / 42%), rgb(8 10 18 / 52%)); -webkit-backdrop-filter: blur(6px) saturate(1.4); backdrop-filter: blur(6px) saturate(1.4);
       text-shadow: 0 1px 2px rgb(0 0 0 / 55%);
-      box-shadow: 0 10px 26px rgb(15 20 32 / 22%), 0 0 0 1px rgb(255 255 255 / 30%), inset 0 1px 2px rgb(255 255 255 / 70%),
-        inset 5px 0 7px -4px rgb(40 140 255 / 85%), inset -5px 0 7px -4px rgb(255 60 170 / 80%),
-        inset 0 3px 4px -3px rgb(40 230 170 / 90%), inset 0 -3px 4px -3px rgb(255 170 30 / 90%);
+      box-shadow: 0 10px 26px rgb(0 0 0 / 35%), 0 0 0 1px rgb(255 255 255 / 38%), inset 0 1.5px 2px rgb(255 255 255 / 85%),
+        inset 0 -2px 3px rgb(255 255 255 / 30%), inset 8px 0 10px -5px rgb(70 160 255 / 90%), inset -8px 0 10px -5px rgb(255 90 190 / 85%),
+        inset 0 5px 6px -4px rgb(60 240 180 / 90%), inset 0 -5px 6px -4px rgb(255 180 40 / 90%);
       transform-origin: 100% 100%; transform: scale(0.3); opacity: 0;
       transition: transform 0.45s cubic-bezier(0.34, 1.7, 0.5, 1), opacity 0.2s ease; }
     .chat-cursor.say .bubble { transform: scale(1); opacity: 1; }
@@ -45,14 +45,14 @@
       <filter id="chat-lens" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
         <feImage result="map" x="0" y="0" preserveAspectRatio="none"/>
         <feGaussianBlur in="SourceGraphic" stdDeviation="3" result="soft"/>
-        <feDisplacementMap in="soft" in2="map" scale="14" xChannelSelector="R" yChannelSelector="G"/>
+        <feDisplacementMap in="soft" in2="map" scale="22" xChannelSelector="R" yChannelSelector="G"/>
       </filter></svg>`);
     lens = document.querySelector("#chat-lens feImage");
   }
   function lensMap(w, h) {
     const canvas = Object.assign(document.createElement("canvas"), { width: w, height: h });
     const context = canvas.getContext("2d"), image = context.createImageData(w, h);
-    const r = Math.min(16, h / 2), rim = 10;
+    const r = Math.min(16, h / 2), rim = 13;
     for (let y = 0; y < h; y++) {
       for (let x = 0; x < w; x++) {
         const px = x + 0.5 - w / 2, py = y + 0.5 - h / 2;
