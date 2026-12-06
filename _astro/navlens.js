@@ -3,7 +3,7 @@
   const inner = document.querySelector(".header .header-inner");
   if (!inner) return;
   const glass = "html body .header.scrolled .header-inner[data-astro-cid-nen7h5rs]";
-  const rim = "inset 12px 0 16px -8px rgb(40 140 255), inset -12px 0 16px -8px rgb(255 60 170), inset 0 4px 6px -3px rgb(40 230 170 / 90%), inset 0 -4px 6px -3px rgb(255 170 30 / 90%)";
+  const rim = "inset 6px 0 8px -5px rgb(40 140 255), inset -6px 0 8px -5px rgb(255 60 170), inset 0 2px 3px -2px rgb(40 230 170 / 90%), inset 0 -2px 3px -2px rgb(255 170 30 / 90%)";
   const style = document.createElement("style");
   style.textContent = `
     ${glass}::before {
