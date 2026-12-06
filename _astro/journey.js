@@ -2,6 +2,14 @@
   // Fill in: name, date, story, photo (e.g. "/media/trip-malaysia.jpg")
   // by: how you got there: "plane" (default), "bus", "train", "ship" or "car"
   // Icons are Noto Emoji (Apache 2.0, see /media/emoji-LICENSE.txt) so every device shows the same ones.
+  // Add time: "6 h" to a country to show how long it took to get there. The distance is worked out from the places.
+  const places = { Malaysia: [101.7, 3.1], China: [104, 35], Egypt: [30.5, 28.5], Morocco: [-6.5, 32], Netherlands: [5, 52.2], Belgium: [4.6, 50.6], Germany: [10.4, 51], "Czech Republic": [15.5, 49.8], Austria: [14.5, 47.5], Slovakia: [19.5, 48.7], Hungary: [19.3, 47.2], Serbia: [20.8, 44], Bulgaria: [25, 42.7], Turkey: [34, 39], "Saudi Arabia": [44, 24], Nepal: [84, 28.3], Thailand: [101, 15.5], Laos: [103.8, 18.5], Vietnam: [106.2, 16.5], "Hong Kong": [114.2, 22.3], Macau: [113.5, 22.1] };
+  const km = (a, b) => {
+    if (!a || !b) return 0;
+    const r = (d) => (d * Math.PI) / 180, [x1, y1] = a, [x2, y2] = b;
+    const h = Math.sin(r(y2 - y1) / 2) ** 2 + Math.cos(r(y1)) * Math.cos(r(y2)) * Math.sin(r(x2 - x1) / 2) ** 2;
+    return 2 * 6371 * Math.asin(Math.sqrt(h));
+  };
   const vehicles = ["plane", "bus", "train", "ship", "car"];
   const countries = [
     { name: "Malaysia", date: "", story: "", photo: "" },
@@ -46,6 +54,11 @@
     .journey-text p { margin: 0.5rem 0 0; max-width: 34ch; }
     .journey-text p.mono { margin: 0; }
     .journey-stop[hidden] { display: none; }
+    .journey-pill { position: absolute; z-index: 2; display: inline-flex; align-items: center; gap: .5rem; padding: .4rem .85rem; transform: translate(-50%, -50%); white-space: nowrap; pointer-events: none;
+      background: #fff; border: 1px solid var(--line); border-radius: 999px; box-shadow: 0 12px 26px -10px rgb(15 20 32 / 30%); font-size: .9rem; line-height: 1; }
+    .journey-pill img { width: 1.15rem; height: 1.15rem; }
+    .journey-pill b { font-weight: 600; }
+    .journey-pill .mono { font-size: .75rem; }
     .journey-more { display: block; margin: 3.5rem auto 0; padding: 0.8rem 1.4rem; border: 1px solid var(--line); border-radius: 999px; background: var(--paper-2, #e2e6ec); color: inherit; font: inherit; cursor: pointer; }
     .journey-more:hover { border-color: var(--accent); }
     @media (max-width: 640px) {
@@ -116,7 +129,7 @@
       const r = el.getBoundingClientRect();
       return { left: r.left - base.left, right: r.right - base.left, top: r.top - base.top, bottom: r.bottom - base.top, side: i % 2 ? "right" : "left" };
     });
-    const parts = [], starts = [];
+    const parts = [], starts = [], mids = [];
     for (let i = 0; i < boxes.length - 1; i++) {
       const a = boxes[i], b = boxes[i + 1];
       const ex = (b.left + b.right) / 2, ey = b.top - 14;
@@ -124,13 +137,28 @@
         const sx = (a.left + a.right) / 2, sy = a.bottom + 10, mid = (sy + ey) / 2, k = (ey - sy) * 0.4;
         parts.push(`M ${sx} ${sy} C ${sx} ${mid + k}, ${ex} ${mid - k}, ${ex} ${ey}`);
         starts.push([sx, sy]);
+        mids.push([(sx + ex) / 2, (sy + ey) / 2]);
         continue;
       }
       const sx = a.side === "left" ? a.right + 1 : a.left - 1, sy = (a.top + a.bottom) / 2;
       const dir = ex >= sx ? 1 : -1, r = Math.max(0, Math.min(90, Math.abs(ex - sx) / 2, (ey - sy) / 2));
       parts.push(`M ${sx} ${sy} L ${ex - dir * r} ${sy} Q ${ex} ${sy} ${ex} ${sy + r} L ${ex} ${ey}`);
       starts.push([sx, sy]);
+      mids.push([(sx + ex) / 2, sy]);
     }
+    map.querySelectorAll(".journey-pill").forEach((p) => p.remove());
+    const shown = [...map.querySelectorAll(".journey-stop:not([hidden])")].map((el) => countries.findIndex((c) => c.name === el.querySelector("h3").textContent));
+    mids.forEach(([x, y], i) => {
+      const a = countries[shown[i]], b = countries[shown[i + 1]];
+      if (!a || !b) return;
+      const d = Math.round(km(places[a.name], places[b.name]) / 10) * 10;
+      const by = vehicles.includes(b.by) ? b.by : "plane";
+      const pill = document.createElement("div");
+      pill.className = "journey-pill";
+      pill.style.left = x + "px"; pill.style.top = y + "px";
+      pill.innerHTML = `<img src="/media/emoji-${by}.svg" alt=""><b>${d ? d.toLocaleString("en-US") + " km" : by}</b>${b.time ? `<span class="mono muted">· ${b.time}</span>` : ""}`;
+      map.append(pill);
+    });
     todo.setAttribute("d", parts.join(" "));
     dots.replaceChildren(...starts.map(([x, y]) => {
       const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
