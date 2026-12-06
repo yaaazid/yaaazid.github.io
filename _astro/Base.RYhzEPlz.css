@@ -1059,3 +1059,8 @@ p.wordmark[data-astro-cid-jo6i4kqk] {
   footer a.to-top { display: inline-block; padding-block: 0.9rem; }
   main a.link { display: inline-block; padding-block: 0.6rem; }
 }
+
+/* Phones: no design-tool selection box around the hero word */
+@media (hover: none), (max-width: 640px) {
+  .sel-frame, .sel-size { display: none !important; }
+}
