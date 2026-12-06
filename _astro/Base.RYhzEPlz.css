@@ -1125,5 +1125,5 @@ html.nav-in .reveal { transition: opacity 0.22s var(--ease), transform 0.22s var
 @media (pointer: coarse) {
   nav.dock .dock-pill { transform-origin: 50% 50%; will-change: transform; }
   nav.dock .dock-pill::before { display: none; }
-  nav.dock.lifted .dock-pill { background: rgb(255 255 255 / 13%); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 42%), inset 0 2px 3px rgb(255 255 255 / 45%), inset 0 -3px 6px rgb(255 255 255 / 18%); }
+  nav.dock.lifted .dock-pill { background: rgb(255 255 255 / 9%); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 45%), inset 0 2px 4px rgb(255 255 255 / 55%), inset 0 -4px 8px rgb(255 255 255 / 22%), inset 8px 0 11px -5px rgb(60 150 255 / 90%), inset -8px 0 11px -5px rgb(255 80 175 / 80%), inset 0 4px 6px -3px rgb(50 230 175 / 85%), inset 0 -4px 6px -3px rgb(255 175 40 / 85%); }
 }
