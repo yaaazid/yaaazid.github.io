@@ -12,17 +12,17 @@
   const style = document.createElement("style");
   style.textContent = `
     .wmap { position: relative; margin: 0 0 4.5rem; }
-    .wmap svg { display: block; width: 100%; height: auto; overflow: visible; }
+    .wmap svg { display: block; width: 100%; height: auto; overflow: hidden; border-radius: 12px; }
     .wmap .land { fill: #d9dde5; }
-    .wmap .bd { fill: none; stroke: #f7f8fa; stroke-width: .6; }
-    .wmap .vis { fill: var(--accent, #2455e6); stroke: #f7f8fa; stroke-width: .5; transition: fill .2s; }
+    .wmap .bd { fill: none; stroke: #f7f8fa; stroke-width: .8px; vector-effect: non-scaling-stroke; }
+    .wmap .vis { fill: var(--accent, #2455e6); stroke: #f7f8fa; stroke-width: 1px; vector-effect: non-scaling-stroke; transition: fill .2s; }
     .wmap .vis.hot { fill: #1537a8; }
     .wmap .pin { cursor: pointer; outline: none; }
-    .wmap .pin .hit { fill: transparent; }
-    .wmap .pin .dot { fill: #d9ff4a; stroke: #0f1420; stroke-width: 1.6; transition: r .15s; }
-    .wmap .pin:hover .dot, .wmap .pin:focus-visible .dot, .wmap .pin.on .dot { r: 6; }
-    .wmap .pin:focus-visible .dot { stroke: var(--accent, #2455e6); stroke-width: 3; }
-    .wmap .lead { fill: none; stroke: #0f1420; stroke-width: 1.4; pointer-events: none; }
+    .wmap .pin .hit { fill: transparent; r: calc(var(--u, 1) * 14px); }
+    .wmap .pin .dot { fill: #d9ff4a; stroke: #0f1420; stroke-width: calc(var(--u, 1) * 2px); r: calc(var(--u, 1) * 6px); transition: r .15s; }
+    .wmap .pin:hover .dot, .wmap .pin:focus-visible .dot, .wmap .pin.on .dot { r: calc(var(--u, 1) * 8px); }
+    .wmap .pin:focus-visible .dot { stroke: var(--accent, #2455e6); stroke-width: calc(var(--u, 1) * 3px); }
+    .wmap .lead { fill: none; stroke: #0f1420; stroke-width: 1.4px; vector-effect: non-scaling-stroke; pointer-events: none; }
     .wmap.go .pin .dot { animation: wm-pop .5s cubic-bezier(.3,1.6,.5,1) both; animation-delay: calc(var(--i) * 55ms); transform-box: fill-box; transform-origin: center; }
     @keyframes wm-pop { from { transform: scale(0); opacity: 0; } }
     .wmap-card { position: absolute; z-index: 4; width: min(250px, 70%); background: #fff; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; box-shadow: 0 24px 50px -16px rgb(15 20 32 / 35%); opacity: 0; pointer-events: none; transform: translateY(6px); transition: opacity .18s, transform .18s; }
@@ -32,7 +32,7 @@
     .wmap-card .tx { padding: .8rem 1rem 1rem; }
     .wmap-card h3 { margin: .25rem 0 0; font-size: 1.7rem; }
     .wmap-card a { display: inline-block; margin-top: .6rem; font-size: .8rem; }
-    @media (pointer: coarse) { .wmap .pin .hit { r: 13; } }
+    @media (pointer: coarse) { .wmap .pin .hit { r: calc(var(--u, 1) * 20px); } }
     @media (max-width: 640px) { .wmap { margin-bottom: 3.5rem; } }
     @media (prefers-reduced-motion: reduce) { .wmap-card { transition: none; } .wmap.go .pin .dot { animation: none; } }
   `;
@@ -56,20 +56,23 @@
   const pins = ORDER.filter((n) => DATA.pins[n]).map((n, i) => {
     const [x, y] = DATA.pins[n];
     const g = el("g", { class: "pin", tabindex: "0", role: "button", "aria-label": n, transform: `translate(${x} ${y})`, style: `--i:${i}` });
-    g.append(el("circle", { class: "hit", r: 9 }), el("circle", { class: "dot", r: 4.2 }));
+    g.append(el("circle", { class: "hit" }), el("circle", { class: "dot" }));
     svg.append(g);
     return { n, x, y, g, i };
   });
   wrap.append(svg, card);
   stack.before(wrap);
 
-  // On a phone the whole world is tiny, so crop to the part that has pins.
+  // Zoom in on the part of the world that has pins so the dots do not pile up.
   function fitView() {
-    if (innerWidth <= 640) {
-      const xs = pins.map((p) => p.x), ys = pins.map((p) => p.y), pad = 34;
-      const x0 = Math.min(...xs) - pad, x1 = Math.max(...xs) + pad, y0 = Math.min(...ys) - pad, y1 = Math.max(...ys) + pad;
-      svg.setAttribute("viewBox", `${x0} ${y0} ${x1 - x0} ${y1 - y0}`);
-    } else svg.setAttribute("viewBox", "0 0 840 440");
+    const xs = pins.map((p) => p.x), ys = pins.map((p) => p.y);
+    const narrow = innerWidth <= 640, padX = narrow ? 30 : 46, padY = narrow ? 34 : 40;
+    let x0 = Math.min(...xs) - padX, x1 = Math.max(...xs) + padX, y0 = Math.min(...ys) - padY, y1 = Math.max(...ys) + padY;
+    const minH = (x1 - x0) * (narrow ? 0.7 : 0.42);
+    if (y1 - y0 < minH) { const m = (y0 + y1) / 2; y0 = m - minH / 2; y1 = m + minH / 2; }
+    svg.setAttribute("viewBox", `${x0} ${y0} ${x1 - x0} ${y1 - y0}`);
+    const px = svg.getBoundingClientRect().width || 1;
+    svg.style.setProperty("--u", ((x1 - x0) / px).toFixed(4));
   }
   fitView();
   addEventListener("resize", () => { fitView(); if (cur) place(cur); });
