@@ -17,53 +17,9 @@
   };
   links.forEach((a) => {
     const paths = icons[a.dataset.key];
-    if (paths) a.insertAdjacentHTML("afterbegin", `<svg class="dock-icon" viewBox="0 0 24 24" aria-hidden="true">${paths}</svg>`);
+    if (paths && !a.querySelector(".dock-icon")) a.insertAdjacentHTML("afterbegin", `<svg class="dock-icon" viewBox="0 0 24 24" aria-hidden="true">${paths}</svg>`);
   });
 
-  const style = document.createElement("style");
-  style.textContent = `
-    nav.dock[data-astro-cid-4pg35wjo] { padding: 0.3rem; touch-action: none; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none;
-      background: linear-gradient(180deg, rgb(28 35 52 / 76%), rgb(6 8 15 / 83%));
-      box-shadow: 0 18px 40px -12px rgb(15 20 32 / 55%), inset 0 0 0 1px rgb(255 255 255 / 14%),
-        inset 1px 1px 1px rgb(255 255 255 / 40%), inset -1px -1px 1px rgb(255 255 255 / 28%), inset 0 0 0 100px rgb(255 255 255 / 0%);
-      transition: scale 0.35s cubic-bezier(0.34, 1.6, 0.5, 1), translate 0.35s cubic-bezier(0.34, 1.6, 0.5, 1), box-shadow 0.3s ease; }
-    /* the whole bar swells and lightens while it is being used (translate keeps it centred) */
-    nav.dock.engaged[data-astro-cid-4pg35wjo] { scale: 1.04; translate: 2% 0;
-      box-shadow: 0 22px 46px -12px rgb(15 20 32 / 60%), inset 0 0 0 1px rgb(255 255 255 / 22%),
-        inset 1px 1px 1px rgb(255 255 255 / 48%), inset -1px -1px 1px rgb(255 255 255 / 34%), inset 0 0 0 100px rgb(255 255 255 / 11%); }
-    nav.dock ul { position: relative; gap: 0; }
-    nav.dock .dock-meter { display: none; }
-    nav.dock ul li a[href], nav.dock ul li a[href]:hover { position: relative; flex-direction: column; justify-content: center; gap: 0.2rem;
-      height: 3.5rem; min-width: 4.8rem; padding: 0 0.8rem; background: transparent; color: #fff; font-size: 0.7rem; line-height: 1;
-      -webkit-user-drag: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; will-change: transform; transition: none; }
-    nav.dock ul li a kbd[data-astro-cid-4pg35wjo] { display: none; }
-    nav.dock .dock-icon { width: 1.45rem; height: 1.45rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-    nav.dock .dock-pill { position: absolute; left: 0; top: 0; z-index: 2; will-change: transform, width, height; border-radius: 999px; pointer-events: none; opacity: 0;
-      background: rgb(255 255 255 / 14%); transition: background-color 0.25s, box-shadow 0.25s, opacity 0.25s; }
-    nav.dock .dock-pill::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 3px; opacity: 0; transition: opacity 0.25s;
-      background: conic-gradient(from 0deg, rgb(255 255 255 / 20%), rgb(110 190 255 / 95%) 35deg, rgb(180 130 255 / 80%) 60deg,
-        transparent 95deg, rgb(255 255 255 / 55%) 130deg, rgb(255 190 90 / 90%) 160deg, transparent 195deg,
-        rgb(90 255 210 / 60%) 235deg, transparent 265deg, rgb(255 110 170 / 85%) 300deg, rgb(255 225 120 / 80%) 320deg, rgb(255 255 255 / 20%));
-      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
-      mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); filter: blur(0.7px); }
-    nav.dock.lifted .dock-pill { background: rgb(255 255 255 / 7%);
-      box-shadow: 0 10px 28px rgb(0 0 0 / 42%), inset 0 0 0 1px rgb(255 255 255 / 45%), inset 0 2px 4px rgb(255 255 255 / 60%),
-        inset 0 -4px 9px rgb(255 255 255 / 28%), inset 7px 0 12px -5px rgb(120 190 255 / 75%), inset -7px 0 12px -5px rgb(255 140 200 / 65%); }
-    nav.dock.lifted .dock-pill::before { opacity: 1; }
-    @media (max-width: 480px) {
-      /* the bar fills the width of the phone and the five items share it evenly (only very narrow phones give the long label extra) */
-      nav.dock[data-astro-cid-4pg35wjo] { width: calc(100vw - 1.5rem); max-width: 25rem; box-sizing: border-box; }
-      nav.dock ul { width: 100%; display: flex; }
-      nav.dock ul li { flex: 1 1 0; min-width: 0; }
-      nav.dock ul li a[href], nav.dock ul li a[href]:hover { width: 100%; min-width: 0; padding: 0 0.1rem; font-size: 0.66rem; letter-spacing: -0.01em; white-space: nowrap; box-sizing: border-box; }
-    }
-    @media (max-width: 360px) {
-      nav.dock ul li:nth-child(4) { flex-grow: 1.25; }
-      nav.dock ul li a[href], nav.dock ul li a[href]:hover { font-size: 0.62rem; }
-    }
-    @media (prefers-reduced-motion: reduce) { nav.dock[data-astro-cid-4pg35wjo] { transition: none; } }
-  `;
-  document.head.append(style);
 
   const pill = document.createElement("li");
   pill.className = "dock-pill";
@@ -300,6 +256,7 @@
   if (gliding) active = from;
   measure();
   jump();
+  dock.classList.add("ready");
   if (gliding) requestAnimationFrame(() => requestAnimationFrame(() => {
     go(current, undefined, true);
     timer = setTimeout(rest, 480);
