@@ -1050,3 +1050,12 @@ p.wordmark[data-astro-cid-jo6i4kqk] {
     transition: none;
   }
 }
+
+/* Phones: bigger tap areas for small text links (the look stays the same, only the touchable area grows) */
+@media (pointer: coarse) {
+  .header a.logo { display: inline-flex; align-items: center; min-height: 44px; }
+  footer .cols a.link-plain { display: inline-block; padding-block: 0.85rem; }
+  footer a.footer-mail { display: inline-block; padding-block: 0.7rem; }
+  footer a.to-top { display: inline-block; padding-block: 0.9rem; }
+  main a.link { display: inline-block; padding-block: 0.6rem; }
+}
