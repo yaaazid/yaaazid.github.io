@@ -13,6 +13,9 @@
     .pick-size { left: 50%; top: calc(100% + 10px); transform: translateX(-50%); background: #dcff5c; color: #111; font-weight: 700; padding: 0.3rem 0.7rem; border-radius: 7px; z-index: 1; }
     a.card:focus-visible .pick { opacity: 1; }
     a.card:focus-visible h3 { text-decoration: underline; text-underline-offset: 0.18em; }
+    /* Touch screens have no hover: the card in the middle of the screen (or being pressed) gets the frame */
+    a.card.picked .pick, a.card:active .pick { opacity: 1; }
+    a.card.picked h3, a.card:active h3 { text-decoration: underline; text-underline-offset: 0.18em; }
     @media (hover: hover) {
       a.card:hover .pick { opacity: 1; }
       a.card:hover h3 { text-decoration: underline; text-underline-offset: 0.18em; }
@@ -34,4 +37,11 @@
     const size = frame.querySelector(".pick-size");
     new ResizeObserver(() => (size.textContent = `${media.offsetWidth} × ${media.offsetHeight}`)).observe(media);
   });
+
+  if (!matchMedia("(hover: none)").matches || !("IntersectionObserver" in window)) return;
+  const watcher = new IntersectionObserver(
+    (entries) => entries.forEach((e) => e.target.classList.toggle("picked", e.isIntersecting)),
+    { rootMargin: "-38% 0px -38% 0px" },
+  );
+  cards.forEach((card) => watcher.observe(card));
 })();
