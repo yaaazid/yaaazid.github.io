@@ -24,27 +24,35 @@
     nav.dock[data-astro-cid-4pg35wjo] { padding: 0.3rem; touch-action: none;
       background: linear-gradient(180deg, rgb(28 35 52 / 76%), rgb(6 8 15 / 83%));
       box-shadow: 0 18px 40px -12px rgb(15 20 32 / 55%), inset 0 0 0 1px rgb(255 255 255 / 14%),
-        inset 1px 1px 1px rgb(255 255 255 / 40%), inset -1px -1px 1px rgb(255 255 255 / 28%); }
+        inset 1px 1px 1px rgb(255 255 255 / 40%), inset -1px -1px 1px rgb(255 255 255 / 28%), inset 0 0 0 100px rgb(255 255 255 / 0%);
+      transition: scale 0.35s cubic-bezier(0.34, 1.6, 0.5, 1), translate 0.35s cubic-bezier(0.34, 1.6, 0.5, 1), box-shadow 0.3s ease; }
+    /* the whole bar swells and lightens while it is being used (translate keeps it centred) */
+    nav.dock.engaged[data-astro-cid-4pg35wjo] { scale: 1.04; translate: 2% 0;
+      box-shadow: 0 22px 46px -12px rgb(15 20 32 / 60%), inset 0 0 0 1px rgb(255 255 255 / 22%),
+        inset 1px 1px 1px rgb(255 255 255 / 48%), inset -1px -1px 1px rgb(255 255 255 / 34%), inset 0 0 0 100px rgb(255 255 255 / 11%); }
     nav.dock ul { position: relative; gap: 0; }
     nav.dock .dock-meter { display: none; }
     nav.dock ul li a[href], nav.dock ul li a[href]:hover { position: relative; flex-direction: column; justify-content: center; gap: 0.2rem;
       height: 3.5rem; min-width: 4.8rem; padding: 0 0.8rem; background: transparent; color: #fff; font-size: 0.7rem; line-height: 1;
-      -webkit-user-drag: none; user-select: none; -webkit-touch-callout: none; transition: transform 0.3s ease; }
+      -webkit-user-drag: none; user-select: none; -webkit-touch-callout: none; transition: none; }
     nav.dock ul li a kbd[data-astro-cid-4pg35wjo] { display: none; }
     nav.dock .dock-icon { width: 1.45rem; height: 1.45rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-    nav.dock.lifted ul li a[href].on { transform: scale(1.14); }
     nav.dock .dock-pill { position: absolute; left: 0; top: 0; z-index: 2; border-radius: 999px; pointer-events: none; opacity: 0;
-      background: rgb(255 255 255 / 14%); }
-    nav.dock .dock-pill.ready { transition: transform 0.42s cubic-bezier(0.34, 1.35, 0.5, 1), width 0.42s cubic-bezier(0.34, 1.35, 0.5, 1),
-      height 0.3s ease, background-color 0.3s, box-shadow 0.3s, opacity 0.25s; }
-    nav.dock.dragging .dock-pill.ready { transition: height 0.3s ease, width 0.2s ease, background-color 0.3s, box-shadow 0.3s; }
-    nav.dock.lifted .dock-pill { background: rgb(255 255 255 / 5%);
-      box-shadow: 0 8px 24px rgb(0 0 0 / 35%), inset 0 0 0 1px rgb(255 255 255 / 35%), inset 0 2px 3px rgb(255 255 255 / 55%),
-        inset 0 -3px 6px rgb(255 255 255 / 25%), inset 5px 0 10px -4px rgb(120 190 255 / 55%), inset -5px 0 10px -4px rgb(255 140 200 / 45%); }
+      background: rgb(255 255 255 / 14%); transition: background-color 0.25s, box-shadow 0.25s, opacity 0.25s; }
+    nav.dock .dock-pill::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 3px; opacity: 0; transition: opacity 0.25s;
+      background: conic-gradient(from 0deg, rgb(255 255 255 / 20%), rgb(110 190 255 / 95%) 35deg, rgb(180 130 255 / 80%) 60deg,
+        transparent 95deg, rgb(255 255 255 / 55%) 130deg, rgb(255 190 90 / 90%) 160deg, transparent 195deg,
+        rgb(90 255 210 / 60%) 235deg, transparent 265deg, rgb(255 110 170 / 85%) 300deg, rgb(255 225 120 / 80%) 320deg, rgb(255 255 255 / 20%));
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+      mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); filter: blur(0.7px); }
+    nav.dock.lifted .dock-pill { background: rgb(255 255 255 / 7%);
+      box-shadow: 0 10px 28px rgb(0 0 0 / 42%), inset 0 0 0 1px rgb(255 255 255 / 45%), inset 0 2px 4px rgb(255 255 255 / 60%),
+        inset 0 -4px 9px rgb(255 255 255 / 28%), inset 7px 0 12px -5px rgb(120 190 255 / 75%), inset -7px 0 12px -5px rgb(255 140 200 / 65%); }
+    nav.dock.lifted .dock-pill::before { opacity: 1; }
     @media (max-width: 480px) {
       nav.dock ul li a[href], nav.dock ul li a[href]:hover { min-width: 3.6rem; padding: 0 0.3rem; font-size: 0.64rem; }
     }
-    @media (prefers-reduced-motion: reduce) { nav.dock .dock-pill.ready { transition: none; } }
+    @media (prefers-reduced-motion: reduce) { nav.dock[data-astro-cid-4pg35wjo] { transition: none; } }
   `;
   document.head.append(style);
 
@@ -64,9 +72,9 @@
     document.body.insertAdjacentHTML("beforeend", `<svg width="0" height="0" style="position:absolute" aria-hidden="true">
       <filter id="dock-lens" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
         <feImage result="map" x="0" y="0" preserveAspectRatio="none"/>
-        ${channel("r", 18, "1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0")}
-        ${channel("g", 15, "0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0")}
-        ${channel("b", 12, "0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0")}
+        ${channel("r", 22, "1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0")}
+        ${channel("g", 20, "0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0")}
+        ${channel("b", 18, "0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0")}
         <feComposite in="r" in2="g" operator="arithmetic" k2="1" k3="1" result="rg"/>
         <feComposite in="rg" in2="b" operator="arithmetic" k2="1" k3="1"/>
       </filter></svg>`);
@@ -80,7 +88,7 @@
       const canvas = Object.assign(document.createElement("canvas"), { width: w, height: h });
       const context = canvas.getContext("2d");
       const image = context.createImageData(w, h);
-      const radius = h / 2, rim = Math.min(14, radius);
+      const radius = h / 2, rim = Math.min(15, radius);
       for (let y = 0; y < h; y++) {
         for (let x = 0; x < w; x++) {
           const dx = x + 0.5 - Math.min(Math.max(x + 0.5, radius), w - radius);
@@ -89,7 +97,7 @@
           const bend = Math.max(0, 1 - Math.max(0, radius - length) / rim) ** 2;
           const i = (y * w + x) * 4;
           image.data[i] = 128 - (dx / length) * bend * 127;
-          image.data[i + 1] = 128 - (dy / length) * bend * 127;
+          image.data[i + 1] = 128 - (dy / length) * bend * 45; // gentle top and bottom, or the bar edge shows as a blotch
           image.data[i + 2] = 128;
           image.data[i + 3] = 255;
         }
@@ -100,86 +108,171 @@
     return maps.get(key);
   }
 
-  let active = current, lifted = false, dragging = false, timer = 0;
-  // offsets ignore the press, zoom and entrance transforms
+  // The bubble is driven frame by frame: springs for position, width and lift, and a looser one for the
+  // jelly stretch, which grows with speed.
+  let active = current, lifted = false, dragging = false, leaving = false, timer = 0, frame = 0, last = 0;
+  const spot = { x: 0, w: 0, t: 0, s: 0 }, speed = { x: 0, w: 0, t: 0, s: 0 };
+  let goal = 0; // where the middle of the bubble is heading
+  // offsets ignore the zoom and entrance transforms
   const box = (link) => ({ x: link.parentElement.offsetLeft, y: link.parentElement.offsetTop, w: link.offsetWidth, h: link.offsetHeight });
-  function draw(x) {
-    links.forEach((a) => a.classList.toggle("on", a === active));
+  const middle = (link) => { const b = box(link); return b.x + b.w / 2; };
+
+  function spring(key, to, stiffness, damping, dt) {
+    speed[key] += ((to - spot[key]) * stiffness - speed[key] * damping) * dt;
+    spot[key] += speed[key] * dt;
+  }
+  function paint() {
     pill.style.opacity = active ? "1" : "0";
     if (!active) return;
     const b = box(active);
-    const w = b.w + (lifted ? 14 : 0), h = b.h + (lifted ? 22 : 0);
-    const left = (x === undefined ? b.x + b.w / 2 : x) - w / 2;
+    const stretch = Math.max(-0.12, spot.s);
+    const w = (spot.w + 18 * spot.t) * (1 + stretch);
+    const h = (b.h + 30 * spot.t) * (1 - stretch * 0.4);
     pill.style.width = `${w}px`;
     pill.style.height = `${h}px`;
-    pill.style.transform = `translate(${left}px, ${b.y - (h - b.h) / 2}px)`;
+    pill.style.transform = `translate(${spot.x - w / 2}px, ${b.y - (h - b.h) / 2}px)`;
     if (map && lifted) {
-      map.setAttribute("href", lensMap(w, h));
       map.setAttribute("width", w);
       map.setAttribute("height", h);
     }
+    // icons grow as the bubble passes over them
+    links.forEach((a) => {
+      const near = Math.max(0, 1 - Math.abs(middle(a) - spot.x) / a.offsetWidth);
+      const scale = 1 + 0.24 * Math.max(0, spot.t) * near;
+      a.style.transform = scale > 1.002 ? `scale(${scale})` : "";
+    });
+  }
+  function tick(now) {
+    const passed = Math.min((now - last) / 1000, 0.05);
+    last = now;
+    const width = box(active).w, up = lifted ? 1 : 0;
+    for (let left = passed; left > 0; left -= 0.004) {
+      const dt = Math.min(left, 0.004);
+      spring("x", goal, 380, 31, dt);
+      spring("w", width, 380, 36, dt);
+      spring("t", up, 420, 27, dt);
+      spring("s", lifted ? Math.min(Math.abs(speed.x) / 1700, 0.42) : 0, 520, 19, dt);
+    }
+    const still = Math.abs(goal - spot.x) < 0.2 && Math.abs(speed.x) < 4 && Math.abs(width - spot.w) < 0.2
+      && Math.abs(up - spot.t) < 0.003 && Math.abs(speed.t) < 0.03 && Math.abs(spot.s) < 0.003 && Math.abs(speed.s) < 0.03;
+    if (still) Object.assign(spot, { x: goal, w: width, t: up, s: 0 });
+    paint();
+    frame = still ? 0 : requestAnimationFrame(tick);
+  }
+  function run() {
+    if (!active) return paint();
+    if (reduced) {
+      Object.assign(spot, { x: goal, w: box(active).w, t: 0, s: 0 });
+      return paint();
+    }
+    if (!frame) {
+      last = performance.now();
+      frame = requestAnimationFrame(tick);
+    }
+  }
+  function jump() { // place without animating
+    if (active) Object.assign(spot, { x: goal || middle(active), w: box(active).w });
+    paint();
   }
   function lift(on) {
-    lifted = on && !reduced;
-    dock.classList.toggle("lifted", lifted);
-    if (bends) pill.style.backdropFilter = lifted ? "url(#dock-lens)" : "none";
+    on = on && !reduced;
+    if (on === lifted) return;
+    lifted = on;
+    dock.classList.toggle("lifted", on);
+    if (!bends) return;
+    if (on && active) {
+      const b = box(active);
+      map.setAttribute("href", lensMap(b.w + 18, b.h + 30));
+    }
+    pill.style.backdropFilter = on ? "url(#dock-lens)" : "none";
   }
-  // Lift into a lens and travel. It stays a lens over other pages and settles only on the current one.
-  function move(link) {
-    if (link === active) return;
+  // Head for a point (default: the middle of the link), as a lens or as the resting capsule.
+  function go(link, x, glass) {
+    if (!link) { active = null; lift(false); return paint(); }
+    const hidden = !active;
     active = link;
-    clearTimeout(timer);
-    lift(!!link);
-    draw();
-    if (link === current) timer = setTimeout(() => { lift(false); draw(); }, 480);
+    goal = x === undefined ? middle(link) : x;
+    if (hidden) Object.assign(spot, { x: goal, w: box(link).w });
+    lift(glass);
+    run();
   }
+  function engage(on) { dock.classList.toggle("engaged", on && !reduced); }
+  function rest() {
+    clearTimeout(timer);
+    engage(false);
+    go(current, undefined, false);
+  }
+
+  // Pointer position in the list's own pixels (the bar is scaled while engaged).
+  const pointerX = (e) => {
+    const r = list.getBoundingClientRect();
+    return (e.clientX - r.left) * (list.offsetWidth / r.width);
+  };
+  const nearest = (x) => links.reduce((best, a) => (Math.abs(middle(a) - x) < Math.abs(middle(best) - x) ? a : best));
+  function follow(e) {
+    clearTimeout(timer);
+    const x = pointerX(e);
+    const link = nearest(x);
+    const half = link.offsetWidth / 2;
+    engage(true);
+    go(link, Math.min(list.offsetWidth - half, Math.max(half, x)), true);
+  }
+
+  // Mouse: the bubble follows the cursor. Mouse or finger: press and drag, let go to open that page.
+  let press = null;
+  dock.addEventListener("pointerdown", (e) => {
+    if (e.button || leaving) return;
+    press = { id: e.pointerId, x: e.clientX };
+    follow(e);
+  });
+  dock.addEventListener("pointermove", (e) => {
+    if (leaving) return;
+    if (press && e.pointerId === press.id) {
+      if (!dragging && Math.abs(e.clientX - press.x) >= 6) {
+        dragging = true;
+        dock.setPointerCapture(e.pointerId);
+      }
+      if (dragging) follow(e);
+    } else if (!press && e.pointerType === "mouse") follow(e);
+  });
+  dock.addEventListener("pointerleave", (e) => {
+    if (leaving || dragging) return;
+    press = null;
+    if (e.pointerType === "mouse") rest();
+  });
+  function release(e, cancelled) {
+    if (!press || e.pointerId !== press.id) return;
+    const dragged = dragging;
+    press = null;
+    dragging = false;
+    if (!dragged) {
+      // a plain tap or click: the link opens by itself
+      if (e.pointerType !== "mouse" || cancelled) timer = setTimeout(rest, 260);
+      return;
+    }
+    const r = dock.getBoundingClientRect();
+    const away = e.clientY < r.top - 80 || e.clientY > r.bottom + 80;
+    if (cancelled || away) return rest();
+    const chosen = nearest(pointerX(e));
+    engage(false);
+    go(chosen, undefined, false);
+    if (chosen === current) return;
+    leaving = true;
+    timer = setTimeout(() => chosen.click(), 320);
+  }
+  dock.addEventListener("pointerup", (e) => release(e, false));
+  dock.addEventListener("pointercancel", (e) => release(e, true));
 
   links.forEach((a) => {
     a.draggable = false;
-    a.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") move(a); });
-    a.addEventListener("focus", () => { if (a.matches(":focus-visible")) move(a); });
+    a.addEventListener("focus", () => { if (a.matches(":focus-visible")) { clearTimeout(timer); engage(true); go(a, undefined, true); } });
     a.addEventListener("click", () => remember(a));
   });
-  list.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") move(current); });
-  list.addEventListener("focusout", (e) => { if (!list.contains(e.relatedTarget)) move(current); });
+  list.addEventListener("focusout", (e) => { if (!list.contains(e.relatedTarget)) rest(); });
 
-  // Touch: slide a finger along the dock to carry the lens, let go to open that page.
-  let startX = null;
-  const linkAt = (x) => links.reduce((best, a) => {
-    const d = (el) => { const r = el.getBoundingClientRect(); return Math.abs(r.left + r.width / 2 - x); };
-    return d(a) < d(best) ? a : best;
-  });
-  list.addEventListener("pointerdown", (e) => { if (e.pointerType !== "mouse") startX = e.clientX; });
-  list.addEventListener("pointermove", (e) => {
-    if (startX === null || (!dragging && Math.abs(e.clientX - startX) < 8)) return;
-    if (!dragging) {
-      dragging = true;
-      clearTimeout(timer);
-      list.setPointerCapture(e.pointerId);
-      dock.classList.add("dragging");
-      lift(true);
-    }
-    active = linkAt(e.clientX);
-    const r = list.getBoundingClientRect();
-    const half = active.offsetWidth / 2;
-    draw(Math.min(list.offsetWidth - half, Math.max(half, e.clientX - r.left)));
-  });
-  function release(open) {
-    startX = null;
-    if (!dragging) return;
-    dragging = false;
-    dock.classList.remove("dragging");
-    lift(false);
-    const chosen = active;
-    if (!open) active = current;
-    draw();
-    if (open && chosen !== current) chosen.click();
-  }
-  list.addEventListener("pointerup", () => release(true));
-  list.addEventListener("pointercancel", () => release(false));
-
-  // On the next page the lens glides over from where you came.
+  // On the next page the bubble glides over from where you came (not needed after a drag, it is there already).
   function remember(link) {
+    if (leaving) return;
     try { sessionStorage.setItem("dock-from", current ? current.dataset.key : link.dataset.key); } catch {}
   }
   let from = null;
@@ -188,11 +281,18 @@
     sessionStorage.removeItem("dock-from");
   } catch {}
 
-  if (from && current && from !== current) active = from;
-  draw();
-  requestAnimationFrame(() => requestAnimationFrame(() => {
-    pill.classList.add("ready");
-    if (active !== current) move(current);
+  const gliding = from && current && from !== current && !reduced;
+  if (gliding) active = from;
+  jump();
+  if (gliding) requestAnimationFrame(() => requestAnimationFrame(() => {
+    go(current, undefined, true);
+    timer = setTimeout(rest, 480);
   }));
-  new ResizeObserver(() => draw()).observe(list);
+  else if (current) goal = spot.x;
+  new ResizeObserver(() => {
+    if (!active) return;
+    goal = middle(active);
+    jump();
+  }).observe(list);
+  window.addEventListener("pageshow", (e) => { if (e.persisted) { leaving = false; press = null; dragging = false; rest(); } });
 })();
