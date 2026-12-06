@@ -11,19 +11,12 @@
     .chips { position: absolute; inset: 0; z-index: 3; pointer-events: none; display: none; }
     .chips.on { display: block; }
     .chip { position: absolute; left: 0; top: 0; padding: .6rem 1.05rem; border-radius: 999px; color: #0f1420;
-      background: linear-gradient(180deg, rgb(255 255 255 / 14%), rgb(255 255 255 / 3%) 55%, rgb(120 150 220 / 8%));
-      -webkit-backdrop-filter: blur(1.5px) saturate(1.8); backdrop-filter: blur(1.5px) saturate(1.8);
+      background: linear-gradient(135deg, rgb(255 255 255 / 58%), rgb(255 255 255 / 42%) 50%, rgb(255 255 255 / 50%));
+      -webkit-backdrop-filter: blur(3px) saturate(1.9); backdrop-filter: blur(3px) saturate(1.9);
       font: 500 .9rem/1 "IBM Plex Mono", ui-monospace, monospace; white-space: nowrap; cursor: grab; pointer-events: auto;
-      box-shadow: 0 8px 18px -6px rgb(15 20 32 / 28%), 0 0 0 1px rgb(15 20 32 / 16%), 0 0 0 2px rgb(255 255 255 / 45%),
-        inset 0 1.5px 1px rgb(255 255 255 / 100%), inset 0 -1.5px 2px rgb(255 255 255 / 55%), inset 0 0 0 1px rgb(255 255 255 / 35%), inset 0 -8px 12px -8px rgb(15 20 32 / 14%),
-        inset 5px 0 7px -4px rgb(40 140 255 / 75%), inset -5px 0 7px -4px rgb(255 60 170 / 70%),
-        inset 0 3px 4px -3px rgb(40 230 170 / 80%), inset 0 -3px 4px -3px rgb(255 170 30 / 80%);
-      touch-action: none; user-select: none; -webkit-user-select: none; will-change: transform; transition: background-color .2s; }
-    .chip.grab { cursor: grabbing; z-index: 2;
-      box-shadow: 0 16px 26px -8px rgb(15 20 32 / 38%), 0 0 0 1px rgb(15 20 32 / 22%), 0 0 0 2px rgb(255 255 255 / 55%),
-        inset 0 1.5px 1px rgb(255 255 255 / 100%), inset 0 -1.5px 2px rgb(255 255 255 / 55%), inset 0 0 0 1px rgb(255 255 255 / 35%), inset 0 -8px 12px -8px rgb(15 20 32 / 14%),
-        inset 5px 0 7px -4px rgb(40 140 255 / 75%), inset -5px 0 7px -4px rgb(255 60 170 / 70%),
-        inset 0 3px 4px -3px rgb(40 230 170 / 80%), inset 0 -3px 4px -3px rgb(255 170 30 / 80%); }
+      box-shadow: 0 12px 32px rgb(15 20 32 / 16%), 0 0 0 1px rgb(15 20 32 / 6%), inset 0 1px 1px rgb(255 255 255 / 90%), inset 6px 0 8px -5px rgb(40 140 255), inset -6px 0 8px -5px rgb(255 60 170), inset 0 2px 3px -2px rgb(40 230 170 / 90%), inset 0 -2px 3px -2px rgb(255 170 30 / 90%);
+      touch-action: none; user-select: none; -webkit-user-select: none; will-change: transform; }
+    .chip.grab { cursor: grabbing; z-index: 2; box-shadow: 0 18px 40px rgb(15 20 32 / 24%), 0 0 0 1px rgb(15 20 32 / 8%), inset 0 2px 2px #fff, inset 6px 0 8px -5px rgb(40 140 255), inset -6px 0 8px -5px rgb(255 60 170), inset 0 2px 3px -2px rgb(40 230 170 / 90%), inset 0 -2px 3px -2px rgb(255 170 30 / 90%); }
     .chips-hint { position: absolute; font: 500 .75rem/1 "IBM Plex Mono", ui-monospace, monospace; letter-spacing: .06em; text-transform: uppercase; color: #646d7e; pointer-events: none; transition: opacity .4s; }
     .chips-hint.done { opacity: 0; }
   `;
@@ -53,7 +46,7 @@
   function lensMap(w, h) {
     const canvas = Object.assign(document.createElement("canvas"), { width: w, height: h });
     const ctx = canvas.getContext("2d"), img = ctx.createImageData(w, h);
-    const r = h / 2, rim = 17;
+    const r = h / 2, rim = Math.min(28, r);
     for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
       const px = x + 0.5 - w / 2, py = y + 0.5 - h / 2;
       const qx = Math.abs(px) - (w / 2 - r), qy = Math.abs(py) - (h / 2 - r);
@@ -77,11 +70,12 @@
       lensSvg.style.cssText = "position:absolute"; lensSvg.setAttribute("aria-hidden", "true");
       document.body.append(lensSvg);
     }
+    const ch = (name, scale, row) => `<feDisplacementMap in="SourceGraphic" in2="map" scale="${scale}" xChannelSelector="R" yChannelSelector="G"/><feColorMatrix type="matrix" values="${row}" result="${name}"/>`;
     lensSvg.innerHTML = items.map((c, i) => `<filter id="chip-lens-${i}" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
       <feImage result="map" x="0" y="0" width="${c.w}" height="${c.h}" preserveAspectRatio="none" href="${lensMap(c.w, c.h)}"/>
-      <feGaussianBlur in="SourceGraphic" stdDeviation="1" result="soft"/>
-      <feDisplacementMap in="soft" in2="map" scale="30" xChannelSelector="R" yChannelSelector="G"/></filter>`).join("");
-    items.forEach((c, i) => { c.el.style.backdropFilter = c.el.style.webkitBackdropFilter = `url(#chip-lens-${i}) saturate(1.8)`; });
+      ${ch("r", 40, "1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0")}${ch("g", 30, "0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0")}${ch("b", 20, "0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0")}
+      <feComposite in="r" in2="g" operator="arithmetic" k2="1" k3="1" result="rg"/><feComposite in="rg" in2="b" operator="arithmetic" k2="1" k3="1"/></filter>`).join("");
+    items.forEach((c, i) => { c.el.style.backdropFilter = c.el.style.webkitBackdropFilter = `blur(3px) url(#chip-lens-${i}) saturate(1.9)`; });
   }
 
   let zone = { x0: 0, y0: 0, x1: 0, y1: 0 };
