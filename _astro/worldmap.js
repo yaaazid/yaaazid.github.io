@@ -46,7 +46,7 @@
     .wmap-card h3 { margin: .25rem 0 0; font-size: 1.7rem; }
     .wmap-card a { display: inline-block; margin-top: .6rem; font-size: .8rem; }
     @media (pointer: coarse) { .wmap .pin .hit { r: calc(var(--u, 1) * 20px); } }
-    @media (max-width: 640px) { .wmap { top: 5rem; margin-bottom: 2.5rem; } .wmap svg { height: clamp(190px, 30vh, 260px); } }
+    @media (max-width: 640px) { .wmap { top: 4.9rem; margin-bottom: 2rem; border-radius: 12px; } .wmap svg { height: clamp(130px, 19vh, 165px); border-radius: 11px; } .wmap-now { left: .45rem; top: .45rem; gap: .4rem; padding: .28rem .65rem; } .wmap-now .serif { font-size: 1rem; } .wmap-now .mono { font-size: .62rem; } }
     @media (prefers-reduced-motion: reduce) { .wmap .arc { animation: none; } .wmap-card, .wmap-now { transition: none; } .wmap.go .pin .dot { animation: none; } }
   `;
   document.head.append(style);
