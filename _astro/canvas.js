@@ -3,11 +3,11 @@
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const W = 1280, H = 800;
   const PAGES = [
-    { t: "Home", href: "/", x: 0, y: 0 },
-    { t: "Work", href: "/work/", x: 1440, y: 0 },
-    { t: "About", href: "/about/", x: 2880, y: 0 },
-    { t: "Experiences", href: "/journal/", x: 720, y: 1000 },
-    { t: "Contact", href: "/contact/", x: 2160, y: 1000 },
+    { t: "Home", img: "home", href: "/", x: 0, y: 0 },
+    { t: "Work", img: "work", href: "/work/", x: 1440, y: 0 },
+    { t: "About", img: "about", href: "/about/", x: 2880, y: 0 },
+    { t: "Experiences", img: "journal", href: "/journal/", x: 720, y: 1000 },
+    { t: "Contact", img: "contact", href: "/contact/", x: 2160, y: 1000 },
   ];
   const BX = 0, BY = -70, BW = 2880 + W, BH = 1000 + H + 70;
 
@@ -19,8 +19,8 @@
     .cv.drag { cursor: grabbing; }
     .cv-world { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; }
     .cv-world.ease { transition: transform .4s cubic-bezier(.65, 0, .35, 1); }
-    .cv-frame { position: absolute; width: ${W}px; height: ${H}px; border-radius: 18px; background: #f7f8fa; box-shadow: 0 30px 70px -20px rgb(15 20 32 / 35%), 0 0 0 1px rgb(15 20 32 / 8%); cursor: pointer; overflow: hidden; }
-    .cv-frame iframe { width: ${W}px; height: ${H}px; border: 0; pointer-events: none; display: block; background: #f7f8fa; }
+    .cv-frame { position: absolute; width: ${W}px; height: ${H}px; border-radius: 18px; background: #f7f8fa; box-shadow: 0 30px 70px -20px rgb(15 20 32 / 35%), 0 0 0 1px rgb(15 20 32 / 8%); cursor: pointer; overflow: hidden; contain: strict; }
+    .cv-frame img { width: ${W}px; height: ${H}px; display: block; pointer-events: none; user-select: none; -webkit-user-drag: none; }
     .cv-frame:hover { box-shadow: 0 30px 70px -20px rgb(15 20 32 / 35%), 0 0 0 6px #2455e6; }
     .cv-frame.cur { box-shadow: 0 30px 70px -20px rgb(15 20 32 / 35%), 0 0 0 4px #2455e6; }
     .cv-label { position: absolute; width: ${W}px; font: 500 38px/1 -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, system-ui, sans-serif; color: #4a5266; white-space: nowrap; }
@@ -86,9 +86,9 @@
       f.setAttribute("role", "link");
       f.setAttribute("aria-label", p.t);
       f.tabIndex = 0;
-      const ifr = document.createElement("iframe");
-      ifr.src = p.href; ifr.title = p.t; ifr.tabIndex = -1; ifr.setAttribute("aria-hidden", "true");
-      f.append(ifr);
+      const im = document.createElement("img");
+      im.src = `/media/canvas/${p.img}.webp`; im.alt = ""; im.width = W; im.height = H; im.draggable = false; im.decoding = "async";
+      f.append(im);
       world.append(l, f);
     });
     root.classList.add("open");
