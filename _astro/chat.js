@@ -10,18 +10,18 @@
     .chat-cursor { position: absolute; z-index: 3; left: 60%; top: 70%; width: 0; height: 0; pointer-events: none; opacity: 0;
       transition: opacity 0.25s ease, transform 0.6s cubic-bezier(0.34, 1.5, 0.5, 1); transform: translate(0, 14px); }
     .chat-cursor.on { opacity: 1; transform: translate(0, 0); }
-    .chat-cursor .bubble { position: absolute; right: -2px; bottom: 14px; width: max-content; max-width: min(15rem, 62vw); color: var(--ink, #0f1420);
+    .chat-cursor .bubble { position: absolute; right: -2px; bottom: 14px; width: max-content; max-width: min(15rem, 62vw); color: #fff;
       font: 600 0.88rem/1.35 system-ui, sans-serif; padding: 0.6rem 0.85rem; border-radius: 16px 16px 4px 16px;
-      background: rgb(255 255 255 / 26%); -webkit-backdrop-filter: blur(4px) saturate(1.5); backdrop-filter: blur(4px) saturate(1.5);
-      text-shadow: 0 1px 1px rgb(255 255 255 / 55%);
-      box-shadow: 0 10px 26px rgb(15 20 32 / 22%), 0 0 0 1px rgb(255 255 255 / 40%), inset 0 1px 2px rgb(255 255 255 / 90%),
+      background: linear-gradient(180deg, rgb(20 26 42 / 42%), rgb(8 10 18 / 52%)); -webkit-backdrop-filter: blur(6px) saturate(1.4); backdrop-filter: blur(6px) saturate(1.4);
+      text-shadow: 0 1px 2px rgb(0 0 0 / 55%);
+      box-shadow: 0 10px 26px rgb(15 20 32 / 22%), 0 0 0 1px rgb(255 255 255 / 30%), inset 0 1px 2px rgb(255 255 255 / 70%),
         inset 5px 0 7px -4px rgb(40 140 255 / 85%), inset -5px 0 7px -4px rgb(255 60 170 / 80%),
         inset 0 3px 4px -3px rgb(40 230 170 / 90%), inset 0 -3px 4px -3px rgb(255 170 30 / 90%);
       transform-origin: 100% 100%; transform: scale(0.3); opacity: 0;
       transition: transform 0.45s cubic-bezier(0.34, 1.7, 0.5, 1), opacity 0.2s ease; }
     .chat-cursor.say .bubble { transform: scale(1); opacity: 1; }
     .chat-cursor .dots { display: inline-flex; gap: 4px; padding: 0.3rem 0; }
-    .chat-cursor .dots i { width: 6px; height: 6px; border-radius: 50%; background: rgb(15 20 32 / 55%); animation: chat-dot 1s infinite ease-in-out; }
+    .chat-cursor .dots i { width: 6px; height: 6px; border-radius: 50%; background: rgb(255 255 255 / 80%); animation: chat-dot 1s infinite ease-in-out; }
     .chat-cursor .dots i:nth-child(2) { animation-delay: 0.15s; }
     .chat-cursor .dots i:nth-child(3) { animation-delay: 0.3s; }
     @keyframes chat-dot { 0%, 70%, 100% { transform: translateY(0); opacity: 0.5; } 35% { transform: translateY(-4px); opacity: 1; } }
@@ -44,7 +44,8 @@
     document.body.insertAdjacentHTML("beforeend", `<svg width="0" height="0" style="position:absolute" aria-hidden="true">
       <filter id="chat-lens" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
         <feImage result="map" x="0" y="0" preserveAspectRatio="none"/>
-        <feDisplacementMap in="SourceGraphic" in2="map" scale="14" xChannelSelector="R" yChannelSelector="G"/>
+        <feGaussianBlur in="SourceGraphic" stdDeviation="3" result="soft"/>
+        <feDisplacementMap in="soft" in2="map" scale="14" xChannelSelector="R" yChannelSelector="G"/>
       </filter></svg>`);
     lens = document.querySelector("#chat-lens feImage");
   }
