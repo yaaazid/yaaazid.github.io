@@ -34,10 +34,10 @@
     nav.dock .dock-meter { display: none; }
     nav.dock ul li a[href], nav.dock ul li a[href]:hover { position: relative; flex-direction: column; justify-content: center; gap: 0.2rem;
       height: 3.5rem; min-width: 4.8rem; padding: 0 0.8rem; background: transparent; color: #fff; font-size: 0.7rem; line-height: 1;
-      -webkit-user-drag: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; transition: none; }
+      -webkit-user-drag: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; will-change: transform; transition: none; }
     nav.dock ul li a kbd[data-astro-cid-4pg35wjo] { display: none; }
     nav.dock .dock-icon { width: 1.45rem; height: 1.45rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-    nav.dock .dock-pill { position: absolute; left: 0; top: 0; z-index: 2; border-radius: 999px; pointer-events: none; opacity: 0;
+    nav.dock .dock-pill { position: absolute; left: 0; top: 0; z-index: 2; will-change: transform, width, height; border-radius: 999px; pointer-events: none; opacity: 0;
       background: rgb(255 255 255 / 14%); transition: background-color 0.25s, box-shadow 0.25s, opacity 0.25s; }
     nav.dock .dock-pill::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 3px; opacity: 0; transition: opacity 0.25s;
       background: conic-gradient(from 0deg, rgb(255 255 255 / 20%), rgb(110 190 255 / 95%) 35deg, rgb(180 130 255 / 80%) 60deg,
@@ -69,14 +69,17 @@
     const channel = (name, scale, row) =>
       `<feDisplacementMap in="SourceGraphic" in2="map" scale="${scale}" xChannelSelector="R" yChannelSelector="G"/>
        <feColorMatrix type="matrix" values="${row}" result="${name}"/>`;
+    // Phones get a single displacement (one pass instead of three), so the bubble can follow a finger at full speed.
+    const light = matchMedia("(pointer: coarse)").matches;
     document.body.insertAdjacentHTML("beforeend", `<svg width="0" height="0" style="position:absolute" aria-hidden="true">
       <filter id="dock-lens" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
         <feImage result="map" x="0" y="0" preserveAspectRatio="none"/>
+        ${light ? `<feDisplacementMap in="SourceGraphic" in2="map" scale="20" xChannelSelector="R" yChannelSelector="G"/>` : `
         ${channel("r", 22, "1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0")}
         ${channel("g", 20, "0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0")}
         ${channel("b", 18, "0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0")}
         <feComposite in="r" in2="g" operator="arithmetic" k2="1" k3="1" result="rg"/>
-        <feComposite in="rg" in2="b" operator="arithmetic" k2="1" k3="1"/>
+        <feComposite in="rg" in2="b" operator="arithmetic" k2="1" k3="1"/>`}
       </filter></svg>`);
     map = document.querySelector("#dock-lens feImage");
   }
@@ -114,7 +117,12 @@
   const spot = { x: 0, w: 0, t: 0, s: 0 }, speed = { x: 0, w: 0, t: 0, s: 0 };
   let goal = 0; // where the middle of the bubble is heading
   // offsets ignore the zoom and entrance transforms
-  const box = (link) => ({ x: link.parentElement.offsetLeft, y: link.parentElement.offsetTop, w: link.offsetWidth, h: link.offsetHeight });
+  // Measured once (and again on resize), so nothing has to be read from the layout while the bubble moves.
+  const layout = new Map();
+  function measure() {
+    links.forEach((a) => layout.set(a, { x: a.parentElement.offsetLeft, y: a.parentElement.offsetTop, w: a.offsetWidth, h: a.offsetHeight }));
+  }
+  const box = (link) => { if (!layout.size) measure(); return layout.get(link); };
   const middle = (link) => { const b = box(link); return b.x + b.w / 2; };
 
   function spring(key, to, stiffness, damping, dt) {
@@ -131,13 +139,9 @@
     pill.style.width = `${w}px`;
     pill.style.height = `${h}px`;
     pill.style.transform = `translate(${spot.x - w / 2}px, ${b.y - (h - b.h) / 2}px)`;
-    if (map && lifted) {
-      map.setAttribute("width", w);
-      map.setAttribute("height", h);
-    }
     // icons grow as the bubble passes over them
     links.forEach((a) => {
-      const near = Math.max(0, 1 - Math.abs(middle(a) - spot.x) / a.offsetWidth);
+      const near = Math.max(0, 1 - Math.abs(middle(a) - spot.x) / box(a).w);
       const scale = 1 + 0.24 * Math.max(0, spot.t) * near;
       a.style.transform = scale > 1.002 ? `scale(${scale})` : "";
     });
@@ -285,13 +289,16 @@
 
   const gliding = from && current && from !== current && !reduced;
   if (gliding) active = from;
+  measure();
   jump();
   if (gliding) requestAnimationFrame(() => requestAnimationFrame(() => {
     go(current, undefined, true);
     timer = setTimeout(rest, 480);
   }));
   else if (current) goal = spot.x;
+  window.addEventListener("load", () => { measure(); jump(); });
   new ResizeObserver(() => {
+    measure();
     if (!active) return;
     goal = middle(active);
     jump();
