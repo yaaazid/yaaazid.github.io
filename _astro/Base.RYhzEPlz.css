@@ -1119,4 +1119,5 @@ figcaption.mono, figcaption.mono span, .svc-list li, .footer-bottom, .footer-bot
     @media (prefers-reduced-motion: reduce) { nav.dock[data-astro-cid-4pg35wjo] { transition: none; } }
   
     nav.dock:not(.ready) ul li a[aria-current="page"] { background: rgb(255 255 255 / 14%) !important; border-radius: 999px; }
-  
+/* arriving from another page of this site: show content quickly instead of the slow first-visit fade */
+html.nav-in .reveal { transition: opacity 0.22s var(--ease), transform 0.22s var(--ease); transition-delay: 0s; }

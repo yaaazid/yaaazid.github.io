@@ -243,7 +243,7 @@
 
   // On the next page the bubble glides over from where you came (not needed after a drag, it is there already).
   function remember(link) {
-    if (leaving) return;
+    if (leaving || active === link) return; // the bubble is already there (tap, hover): nothing to replay on the next page
     try { sessionStorage.setItem("dock-from", current ? current.dataset.key : link.dataset.key); } catch {}
   }
   let from = null;
@@ -269,5 +269,16 @@
     goal = middle(active);
     jump();
   }).observe(list);
+
+  // Load the other pages in the background so a tap opens them straight away (Chromium only; harmless elsewhere).
+  try {
+    if (HTMLScriptElement.supports && HTMLScriptElement.supports("speculationrules")) {
+      const urls = [...new Set(links.map((a) => a.getAttribute("href")))].filter((h) => h && new URL(h, location.href).pathname !== location.pathname);
+      const rules = document.createElement("script");
+      rules.type = "speculationrules";
+      rules.textContent = JSON.stringify({ prefetch: [{ urls, eagerness: "eager" }], prerender: [{ urls, eagerness: "moderate" }] });
+      document.head.append(rules);
+    }
+  } catch {}
   window.addEventListener("pageshow", (e) => { if (e.persisted) { leaving = false; press = null; dragging = false; rest(); } });
 })();
