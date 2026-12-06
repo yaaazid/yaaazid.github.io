@@ -1064,3 +1064,6 @@ p.wordmark[data-astro-cid-jo6i4kqk] {
 @media (hover: none), (max-width: 640px) {
   .sel-frame, .sel-size { display: none !important; }
 }
+
+/* No grey/blue flash box when a link or button is tapped on a phone */
+a, button, summary, [role="button"] { -webkit-tap-highlight-color: transparent; }

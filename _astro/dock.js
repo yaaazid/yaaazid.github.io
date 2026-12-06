@@ -21,7 +21,7 @@
 
   const style = document.createElement("style");
   style.textContent = `
-    nav.dock[data-astro-cid-4pg35wjo] { padding: 0.3rem; touch-action: none;
+    nav.dock[data-astro-cid-4pg35wjo] { padding: 0.3rem; touch-action: none; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none;
       background: linear-gradient(180deg, rgb(28 35 52 / 76%), rgb(6 8 15 / 83%));
       box-shadow: 0 18px 40px -12px rgb(15 20 32 / 55%), inset 0 0 0 1px rgb(255 255 255 / 14%),
         inset 1px 1px 1px rgb(255 255 255 / 40%), inset -1px -1px 1px rgb(255 255 255 / 28%), inset 0 0 0 100px rgb(255 255 255 / 0%);
@@ -34,7 +34,7 @@
     nav.dock .dock-meter { display: none; }
     nav.dock ul li a[href], nav.dock ul li a[href]:hover { position: relative; flex-direction: column; justify-content: center; gap: 0.2rem;
       height: 3.5rem; min-width: 4.8rem; padding: 0 0.8rem; background: transparent; color: #fff; font-size: 0.7rem; line-height: 1;
-      -webkit-user-drag: none; user-select: none; -webkit-touch-callout: none; transition: none; }
+      -webkit-user-drag: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; transition: none; }
     nav.dock ul li a kbd[data-astro-cid-4pg35wjo] { display: none; }
     nav.dock .dock-icon { width: 1.45rem; height: 1.45rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
     nav.dock .dock-pill { position: absolute; left: 0; top: 0; z-index: 2; border-radius: 999px; pointer-events: none; opacity: 0;
@@ -260,6 +260,8 @@
     leaving = true;
     timer = setTimeout(() => chosen.click(), 320);
   }
+  // Holding a finger on the dock must not open the browser's link menu
+  dock.addEventListener("contextmenu", (e) => e.preventDefault());
   dock.addEventListener("pointerup", (e) => release(e, false));
   dock.addEventListener("pointercancel", (e) => release(e, true));
 
