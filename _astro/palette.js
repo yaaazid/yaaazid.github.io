@@ -29,6 +29,13 @@
     .pal-foot kbd { font: inherit; padding: .1rem .35rem; border: 1px solid #c3c9d4; border-radius: 5px; background: rgb(255 255 255 / 70%); }
     .pal-toast { position: fixed; left: 50%; bottom: 6rem; z-index: 2100; transform: translateX(-50%); padding: .6rem 1.1rem; border-radius: 999px; background: #0f1420; color: #f1f0eb; font-size: .9rem; opacity: 0; transition: opacity .2s; pointer-events: none; }
     .pal-toast.on { opacity: 1; }
+    .pal-end { display: flex; align-items: center; justify-self: end; }
+    .pal-trigger { display: inline-flex; align-items: center; gap: .55rem; margin-right: .6rem; padding: .38rem .6rem .38rem .7rem; font: inherit; font-size: .85rem; color: #0f1420; background: rgb(255 255 255 / 55%); border: 1px solid #d3d8e1; border-radius: 999px; cursor: pointer; }
+    .pal-trigger:hover { border-color: #2455e6; }
+    .pal-trigger svg { width: 15px; height: 15px; opacity: .65; }
+    .pal-trigger kbd { font: .72rem "IBM Plex Mono", ui-monospace, monospace; padding: .12rem .4rem; border: 1px solid #c3c9d4; border-radius: 5px; opacity: .75; }
+    .pal-trigger + .btn { margin-left: 0; }
+    @media (hover: none), (pointer: coarse) { .pal-trigger kbd, .pal-trigger .lb { display: none; } .pal-trigger { padding: .55rem; width: 2.5rem; height: 2.5rem; justify-content: center; } .pal-trigger svg { width: 18px; height: 18px; } }
     @media (hover: none), (pointer: coarse) { .pal-foot { display: none; } }
     @media (prefers-reduced-motion: reduce) { .pal-back, .pal-box, .pal-toast { transition: none; } }
   `;
@@ -177,6 +184,19 @@
     else if (e.key === "Enter") { e.preventDefault(); if (shown[sel]) run(shown[sel]); }
     else if (e.key === "Tab") { e.preventDefault(); input.focus(); }
   });
+  const hdr = document.querySelector(".header-inner");
+  const resumeBtn = hdr && hdr.querySelector("a[data-resume]");
+  if (hdr && resumeBtn) {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "pal-trigger"; b.setAttribute("aria-label", "Search (command palette)");
+    const mac = /Mac|iPhone|iPad/.test(navigator.platform);
+    b.innerHTML = `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="m14 14 4 4"/></svg><span class="lb">Search</span><kbd>${mac ? "⌘" : "Ctrl"} K</kbd>`;
+    b.addEventListener("click", open);
+    const end = document.createElement("div");
+    end.className = "pal-end";
+    hdr.insertBefore(end, resumeBtn);
+    end.append(b, resumeBtn);
+  }
   addEventListener("keydown", (e) => {
     if ((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === "k") {
       e.preventDefault();
