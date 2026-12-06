@@ -7,11 +7,12 @@
 
   const style = document.createElement("style");
   style.textContent = `
-    .chat-cursor { position: absolute; z-index: 3; right: 32%; bottom: 22%; width: 0; height: 0; pointer-events: none; opacity: 0;
+    .chat-cursor { position: absolute; z-index: 3; left: 60%; top: 70%; width: 0; height: 0; pointer-events: none; opacity: 0;
       transition: opacity 0.25s ease, transform 0.6s cubic-bezier(0.34, 1.5, 0.5, 1); transform: translate(0, 14px); }
     .chat-cursor.on { opacity: 1; transform: translate(0, 0); }
     .chat-cursor .tag { position: absolute; left: -14px; top: 6px; white-space: nowrap; background: var(--accent, #2455e6); color: #fff;
       font: 600 0.78rem/1 system-ui, sans-serif; padding: 0.38rem 0.65rem; border-radius: 999px; box-shadow: 0 6px 14px rgb(36 85 230 / 35%); }
+    .chat-cursor.flip .tag { left: auto; right: -2px; }
     .chat-cursor .tag b { font-weight: 400; opacity: 0.7; margin: 0 0.15rem; }
     .chat-cursor .bubble { position: absolute; right: -2px; bottom: 14px; width: max-content; max-width: min(15rem, 62vw); background: #fff; color: var(--ink, #0f1420);
       font: 500 0.88rem/1.35 system-ui, sans-serif; padding: 0.6rem 0.85rem; border-radius: 16px 16px 4px 16px; border: 1px solid var(--line, #d3d8e1);
@@ -39,12 +40,28 @@
   (async function loop() {
     await wait(1800);
     for (;;) {
+      // pick a new random spot that keeps the tag and the bubble inside the photo
+      const line = lines[n++ % lines.length];
+      bubble.textContent = line;
+      const tag = cursor.querySelector(".tag"), pad = 10;
+      const tw = tag.offsetWidth, th = tag.offsetHeight;
+      bubble.style.maxWidth = `${Math.min(240, frame.clientWidth - 2 * pad - 4)}px`;
+      const bw = bubble.offsetWidth, bh = bubble.offsetHeight;
+      let loX = bw - 2 + pad, hiX = frame.clientWidth - (tw - 14) - pad;
+      const flip = loX >= hiX; // too narrow for the tag on the right: hang it to the left instead
+      cursor.classList.toggle("flip", flip);
+      if (flip) { loX = Math.max(bw, tw) - 2 + pad; hiX = frame.clientWidth - 2 - pad; }
+      const loY = 14 + bh + pad, hiY = frame.clientHeight - (6 + th) - pad;
+      const x = loX < hiX ? loX + Math.random() * (hiX - loX) : loX;
+      const y = loY < hiY ? loY + Math.random() * (hiY - loY) : loY;
+      cursor.style.left = `${x}px`;
+      cursor.style.top = `${y}px`;
       cursor.classList.add("on");
       await wait(600);
       bubble.innerHTML = '<span class="dots"><i></i><i></i><i></i></span>';
       cursor.classList.add("say");
       await wait(reduced ? 300 : 900);
-      bubble.textContent = lines[n++ % lines.length];
+      bubble.textContent = line;
       await wait(3800);
       cursor.classList.remove("say");
       await wait(350);
