@@ -55,6 +55,28 @@
     return `Hi Zed, I'm ${name}${company ? " from " + company : ""}.\n\n${el("message").value.trim()}\n\nTimeline: ${el("timeline").value}\nReply to: ${el("email").value.trim()}`;
   };
 
+  const KEY = "e8a9a131-61dd-4a1b-b35e-00d084c3169d";
+  const deliver = (text) => {
+    const ctl = new AbortController();
+    setTimeout(() => ctl.abort(), 15000);
+    return fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      signal: ctl.signal,
+      body: JSON.stringify({
+        access_key: KEY,
+        subject: "Portfolio enquiry from " + el("name").value.trim(),
+        from_name: el("name").value.trim(),
+        name: el("name").value.trim(),
+        email: el("email").value.trim(),
+        company: el("company").value.trim(),
+        timeline: el("timeline").value,
+        message: el("message").value.trim(),
+        botcheck: "",
+      }),
+    }).then((r) => r.json()).then((j) => !!j.success).catch(() => false);
+  };
+
   const PLANE = '<svg viewBox="0 0 24 24" width="64" height="64"><path d="M2 12 22 3l-5 18-5-7z" fill="#fff" stroke="#0f1420" stroke-width="1.1" stroke-linejoin="round"/><path d="M12 14 22 3" stroke="#0f1420" stroke-width="1.1"/></svg>';
 
   const fly = (rect, vx, vy) => new Promise((resolve) => {
@@ -106,19 +128,23 @@
     requestAnimationFrame(frame);
   });
 
-  const done = (text) => {
+  const done = (text, ok) => {
     const name = el("name").value.trim().split(/\s+/)[0];
     const subject = "Project enquiry from " + el("name").value.trim();
     const panel = document.createElement("div");
     panel.className = "lt-done";
     panel.tabIndex = -1;
-    panel.innerHTML = '<p class="mono muted">LANDED ✓</p><h3></h3><p>Pick where to hand it over. It opens with your message already filled in.</p><div class="lt-btns"><a class="btn lt-wa" target="_blank" rel="noopener">Send via WhatsApp <span aria-hidden="true" class="arrow">→</span></a><a class="btn">Send via email <span aria-hidden="true" class="arrow">→</span></a><button class="btn btn--ghost" type="button">Copy message</button></div><button class="lt-again" type="button">Write another letter</button>';
-    panel.querySelector("h3").textContent = `Your letter landed, ${name}.`;
+    panel.innerHTML = '<p class="mono muted"></p><h3></h3><p></p><div class="lt-btns"><a class="btn lt-wa" target="_blank" rel="noopener">Send via WhatsApp <span aria-hidden="true" class="arrow">→</span></a><a class="btn">Send via email <span aria-hidden="true" class="arrow">→</span></a><button class="btn btn--ghost" type="button">Copy message</button></div><button class="lt-again" type="button">Write another letter</button>';
     const [aWa, aMail] = panel.querySelectorAll("a");
+    const [lab, , msg] = panel.querySelectorAll(".mono, h3, p:not(.mono)");
+    lab.textContent = ok ? "TERKIRIM ✓" : "BELUM TERKIRIM";
+    panel.querySelector("h3").textContent = ok ? `Terkirim ke inbox Zed, ${name}.` : `Suratnya belum sampai, ${name}.`;
+    msg.textContent = ok ? "Zed bakal balas ke email kamu. Mau lebih cepat? Kabari lewat WhatsApp juga." : "Koneksi ke inbox gagal. Kirim lewat WhatsApp atau email, pesannya udah ke-isi.";
+    if (ok) panel.querySelector(".btn--ghost").remove(), aMail.remove();
     aWa.href = wa + "?text=" + encodeURIComponent(text);
-    aMail.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
+    if (!ok) aMail.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
     const copy = panel.querySelector(".btn--ghost");
-    copy.addEventListener("click", async () => {
+    if (copy) copy.addEventListener("click", async () => {
       try { await navigator.clipboard.writeText(text); copy.textContent = "Copied ✓"; } catch { copy.textContent = "Copy failed"; }
       setTimeout(() => (copy.textContent = "Copy message"), 1800);
     });
@@ -148,8 +174,9 @@
     }
     busy = true;
     const text = compose();
-    if (reduced || paper.hidden) { done(text); return true; }
-    fly(sheet.getBoundingClientRect(), vx, vy).then(() => done(text));
+    const sent = deliver(text);
+    if (reduced || paper.hidden) { sent.then((ok) => done(text, ok)); return true; }
+    Promise.all([fly(sheet.getBoundingClientRect(), vx, vy), sent]).then(([, ok]) => done(text, ok));
     return true;
   };
 
