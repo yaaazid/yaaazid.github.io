@@ -67,7 +67,7 @@
     <a class="promo-link" href="/project-request/" style="display:contents;color:inherit;text-decoration:none">
       <span class="promo-av"><img src="/media/promo-avatar.webp" alt="" width="58" height="58"></span>
       <span class="promo-tx"><b>Got a project?</b><span><i></i>Open for projects</span></span>
-      <span class="promo-go"><span>Start a project</span> <span aria-hidden="true">→</span></span>
+      <span class="promo-go"><span>Start a project</span></span>
     </a>
     <button class="promo-x" type="button" aria-label="Dismiss">×</button>`;
   document.body.append(a);

@@ -134,7 +134,7 @@
     const panel = document.createElement("div");
     panel.className = "lt-done";
     panel.tabIndex = -1;
-    panel.innerHTML = '<p class="mono muted"></p><h3></h3><p></p><div class="lt-btns"><a class="btn lt-wa" target="_blank" rel="noopener">Send via WhatsApp <span aria-hidden="true" class="arrow">→</span></a><a class="btn">Send via email <span aria-hidden="true" class="arrow">→</span></a><button class="btn btn--ghost" type="button">Copy message</button></div><button class="lt-again" type="button">Write another letter</button>';
+    panel.innerHTML = '<p class="mono muted"></p><h3></h3><p></p><div class="lt-btns"><a class="btn lt-wa" target="_blank" rel="noopener">Send via WhatsApp</a><a class="btn">Send via email</a><button class="btn btn--ghost" type="button">Copy message</button></div><button class="lt-again" type="button">Write another letter</button>';
     const [aWa, aMail] = panel.querySelectorAll("a");
     const [lab, , msg] = panel.querySelectorAll(".mono, h3, p:not(.mono)");
     lab.textContent = ok ? "DELIVERED ✓" : "NOT DELIVERED";
