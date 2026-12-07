@@ -24,6 +24,11 @@
       background: linear-gradient(135deg, rgb(255 255 255 / 65%), rgb(255 255 255 / 42%) 50%, rgb(255 255 255 / 55%));
       -webkit-backdrop-filter: blur(14px) saturate(1.9); backdrop-filter: blur(14px) saturate(1.9);
       box-shadow: 0 12px 32px rgb(15 20 32 / 16%), 0 0 0 1px rgb(15 20 32 / 6%), inset 0 1px 1px rgb(255 255 255 / 90%), inset 0 -8px 16px rgb(255 255 255 / 25%); }
+    /* thin rainbow rim (static, a masked gradient border) */
+    .promo-glass::before { content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1.5px; pointer-events: none;
+      background: linear-gradient(120deg, #6aa8ff, #b48cff 22%, #ff7ac8 42%, #ffb35a 62%, #5be6b0 82%, #6aa8ff);
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+      mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); opacity: .85; }
     .promo-glass::after { content: ""; position: absolute; inset: 0; border-radius: inherit;
       background: linear-gradient(110deg, transparent 38%, rgb(255 255 255 / 85%) 50%, transparent 62%) no-repeat;
       background-size: 250% 100%; background-position: 130% 0; opacity: 0; }
