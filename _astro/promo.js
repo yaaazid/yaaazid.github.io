@@ -21,14 +21,9 @@
     /* Same glass as the floating top navbar */
     .promo-glass { position: absolute; inset: 0; z-index: 0; border-radius: 999px; pointer-events: none;
       border: 1px solid rgb(255 255 255 / 65%);
-      background: linear-gradient(135deg, rgb(255 255 255 / 65%), rgb(255 255 255 / 42%) 50%, rgb(255 255 255 / 55%));
+      background: linear-gradient(135deg, rgb(255 255 255 / 58%), rgb(255 255 255 / 42%) 50%, rgb(255 255 255 / 50%));
       -webkit-backdrop-filter: blur(14px) saturate(1.9); backdrop-filter: blur(14px) saturate(1.9);
-      box-shadow: 0 12px 32px rgb(15 20 32 / 16%), 0 0 0 1px rgb(15 20 32 / 6%), inset 0 1px 1px rgb(255 255 255 / 90%), inset 0 -8px 16px rgb(255 255 255 / 25%); }
-    /* thin rainbow rim (static, a masked gradient border) */
-    .promo-glass::before { content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1.5px; pointer-events: none;
-      background: linear-gradient(120deg, #6aa8ff, #b48cff 22%, #ff7ac8 42%, #ffb35a 62%, #5be6b0 82%, #6aa8ff);
-      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
-      mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); opacity: .85; }
+      box-shadow: 0 12px 32px rgb(15 20 32 / 16%), 0 0 0 1px rgb(15 20 32 / 6%), inset 0 1px 1px rgb(255 255 255 / 90%), inset 6px 0 8px -5px rgb(40 140 255), inset -6px 0 8px -5px rgb(255 60 170), inset 0 2px 3px -2px rgb(40 230 170 / 90%), inset 0 -2px 3px -2px rgb(255 170 30 / 90%); }
     .promo-glass::after { content: ""; position: absolute; inset: 0; border-radius: inherit;
       background: linear-gradient(110deg, transparent 38%, rgb(255 255 255 / 85%) 50%, transparent 62%) no-repeat;
       background-size: 250% 100%; background-position: 130% 0; opacity: 0; }
@@ -36,7 +31,7 @@
       .promo-glass { transition: transform .45s ease-in-out, box-shadow .45s ease-in-out; }
       .promo-glass::after { transition: opacity .45s ease-in-out, background-position .9s ease-in-out; }
       .promo:hover .promo-glass { transform: scale(1.012, 1.07);
-        box-shadow: 0 18px 40px rgb(15 20 32 / 22%), 0 0 0 1px rgb(15 20 32 / 8%), inset 0 2px 2px rgb(255 255 255 / 100%), inset 0 -10px 22px rgb(255 255 255 / 55%); }
+        box-shadow: 0 18px 40px rgb(15 20 32 / 22%), 0 0 0 1px rgb(15 20 32 / 8%), inset 0 2px 2px #fff, inset 6px 0 8px -5px rgb(40 140 255), inset -6px 0 8px -5px rgb(255 60 170), inset 0 2px 3px -2px rgb(40 230 170 / 90%), inset 0 -2px 3px -2px rgb(255 170 30 / 90%); }
       .promo:hover .promo-glass::after { background-position: -30% 0; opacity: 1; }
     }
     @media (prefers-reduced-motion: reduce) { .promo-glass, .promo-glass::after { transition: none !important; } }
