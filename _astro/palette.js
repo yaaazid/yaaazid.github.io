@@ -43,16 +43,46 @@
   document.head.append(style);
 
   const here = location.pathname;
+  const F = (path, text) => path + "#find=" + encodeURIComponent(text);
+  const countries = ["Malaysia", "China", "Egypt", "Morocco", "Netherlands", "Belgium", "Germany", "Czech Republic", "Austria", "Slovakia", "Hungary", "Serbia", "Bulgaria", "Turkey", "Saudi Arabia", "Nepal", "Thailand", "Laos", "Vietnam", "Hong Kong", "Macau"];
+  const skills = [["Laravel", "php backend"], ["React", "frontend"], ["Next.js", "nextjs react"], ["PHP", "backend"], ["JavaScript", "js"], ["Tailwind CSS", "tailwind css"], ["Bootstrap", "css"], ["Flutter", "mobile dart"], ["Dart", "flutter"], ["Firebase", "database mobile"], ["Node.js", "nodejs backend"], ["MySQL", "database sql"]];
   const items = [
     { g: "Pages", ic: "⌂", t: "Home", k: "home", href: "/", key: "H" },
-    { g: "Pages", ic: "◧", t: "Work", k: "work projects", href: "/work/", key: "W" },
-    { g: "Pages", ic: "☺", t: "About", k: "about me", href: "/about/", key: "A" },
+    { g: "Pages", ic: "◧", t: "Work", k: "work projects portfolio", href: "/work/", key: "W" },
+    { g: "Pages", ic: "☺", t: "About", k: "about me bio bekasi indonesia developer", href: "/about/", key: "A" },
     { g: "Pages", ic: "✈", t: "Experiences", k: "experiences journal travel countries", href: "/journal/", key: "E" },
-    { g: "Pages", ic: "✉", t: "Contact", k: "contact message hire", href: "/contact/", key: "C" },
-    { g: "Projects", ic: "▸", t: "Escape Event Website", k: "escape event website project", href: "/work/escape/" },
-    { g: "Projects", ic: "▸", t: "MAPEL Web Design", k: "mapel web design project", href: "/work/mapel/" },
+    { g: "Pages", ic: "✉", t: "Contact", k: "contact message hire form", href: "/contact/", key: "C" },
+    { g: "Pages", ic: "✎", t: "Project request", k: "project request start a project hire brief", href: "/project-request/" },
+    { g: "Pages", ic: "§", t: "Privacy", k: "privacy policy data", href: "/privacy/" },
+    { g: "Pages", ic: "§", t: "Terms", k: "terms conditions", href: "/terms/" },
+    { g: "Projects", ic: "▸", t: "Escape Event Website", k: "escape event website project podcast tickets merchandise next.js supabase typescript tailwind raymond chin felix siauw", href: "/work/escape/" },
+    { g: "Projects", ic: "▸", t: "MAPEL Web Design", k: "mapel web design project redesign figma html css", href: "/work/mapel/" },
+    { g: "Experience", ic: "✦", t: "IT Intern, BPK RI", k: "internship intern bpk ri audit board information technology bureau", hint: "Jul – Nov 2026", href: F("/journal/", "IT Intern, BPK RI") },
+    { g: "Experience", ic: "✦", t: "Industry visit, Cedar Gate Technologies", k: "visit nepal healthcare company cedar gate", hint: "Jan 2026", href: F("/journal/", "Cedar Gate") },
+    { g: "Experience", ic: "✦", t: "Backpacking across 20 countries", k: "backpacking travel idn backpacker school journey exploration", hint: "2025 – 2026", href: F("/journal/", "Backpacking across") },
+    { g: "Experience", ic: "✦", t: "IT Trainer, SMAN 8 Jakarta", k: "training trainer teaching school sman 8 high school web development", hint: "May 2025", href: F("/journal/", "SMAN 8 Jakarta") },
+    { g: "Experience", ic: "✦", t: "IT Trainer, Qurrota A’yun Boarding School", k: "training trainer teaching school qurrota ayun boarding html css javascript", hint: "Feb 2025", href: F("/journal/", "Qurrota") },
+    { g: "Experience", ic: "✦", t: "IT Trainer, SMKN 10 Jakarta", k: "training trainer teaching school smkn 10 vocational", hint: "Feb 2025", href: F("/journal/", "SMKN 10 Jakarta") },
+    { g: "Experience", ic: "✦", t: "IT Trainer, SMA Al Anwar Bina Mulia", k: "training trainer teaching school al anwar bina mulia responsive", hint: "Nov 2024", href: F("/journal/", "Al Anwar") },
+    { g: "Experience", ic: "✦", t: "IT Trainer, SMKN 26 Jakarta", k: "training trainer teaching school smkn 26 vocational", hint: "Sep 2024", href: F("/journal/", "SMKN 26 Jakarta") },
+    ...countries.map((c) => ({ g: "Countries", ic: "⚑", t: c, k: c.toLowerCase() + " country trip travel backpacking visited", hint: "Journey", href: F("/journal/", c) })),
+    { g: "Services", ic: "◈", t: "Web Development", k: "services web development websites web apps", href: F("/", "Web Development") },
+    { g: "Services", ic: "◈", t: "Mobile Development", k: "services mobile development apps flutter", href: F("/", "Mobile Development") },
+    ...skills.map(([t, k]) => ({ g: "Skills", ic: "◆", t, k: k + " skill stack tech", hint: "Stack", href: F(t === "MySQL" ? "/about/" : "/", t) })),
+    { g: "Skills", ic: "◆", t: "Figma", k: "figma design tools ui", hint: "Tool", href: F("/work/mapel/", "Figma") },
+    { g: "Skills", ic: "◆", t: "Supabase", k: "supabase database backend", hint: "Stack", href: F("/work/escape/", "Supabase") },
+    { g: "Skills", ic: "◆", t: "TypeScript", k: "typescript ts", hint: "Stack", href: F("/work/escape/", "TypeScript") },
+    { g: "On this site", ic: "¶", t: "Things I’ve built so far", k: "featured work selected projects", href: F("/", "Things I’ve built so far") },
+    { g: "On this site", ic: "¶", t: "What I can help you with", k: "services offer help", href: F("/", "What I can help you with") },
+    { g: "On this site", ic: "¶", t: "Clarity over cleverness", k: "principles how i work philosophy", href: F("/", "Clarity over cleverness") },
+    { g: "On this site", ic: "¶", t: "Design the states, not the screens", k: "principles how i work philosophy empty loading error", href: F("/", "Design the states") },
+    { g: "On this site", ic: "¶", t: "Small teams, short loops", k: "principles how i work philosophy weekly reviews", href: F("/", "Small teams") },
+    { g: "On this site", ic: "¶", t: "Business card (QR contact)", k: "business card qr vcard save contact holographic", href: F("/contact/", "Have a project") },
+    { g: "On this site", ic: "¶", t: "Send a letter", k: "send message letter form paper plane enquiry", href: F("/contact/", "About the project") },
+    { g: "On this site", ic: "¶", t: "Studio time (Bekasi)", k: "time clock timezone availability location bekasi", href: F("/contact/", "Studio time") },
     { g: "Actions", ic: "⧉", t: "Copy email", k: "copy email mail gmail", hint: EMAIL, run: copyEmail },
     { g: "Actions", ic: "⎙", t: "Open resume", k: "open resume cv pdf", hint: "R", run: openResume },
+    { g: "Actions", ic: "✎", t: "Start a project", k: "start a project hire request brief", href: "/project-request/" },
     ...[["LinkedIn", "linkedin.com"], ["GitHub", "github.com/yaaazid"], ["Instagram", "instagram.com"], ["WhatsApp", "wa.me"]].map(([t, m]) => ({
       g: "Links", ic: "↗", t, k: t.toLowerCase() + " social", ext: m,
     })),
@@ -97,7 +127,7 @@
     <div class="pal-box" role="dialog" aria-modal="true" aria-label="Command palette">
       <div class="pal-head">
         <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="m14 14 4 4"/></svg>
-        <input class="pal-input" type="text" placeholder="Search pages, projects, actions…" role="combobox" aria-expanded="true" aria-controls="pal-list" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go">
+        <input class="pal-input" type="text" placeholder="Search anything on this site…" role="combobox" aria-expanded="true" aria-controls="pal-list" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go">
       </div>
       <ul class="pal-list" id="pal-list" role="listbox"></ul>
       <div class="pal-foot"><span><kbd>↑</kbd> <kbd>↓</kbd> move</span><span><kbd>↵</kbd> open</span><span><kbd>Esc</kbd> close</span></div>
@@ -138,7 +168,7 @@
       const ic = document.createElement("span"); ic.className = "ic"; ic.textContent = i.ic;
       const tx = document.createElement("span"); tx.className = "tx"; tx.textContent = i.t;
       li.append(ic, tx);
-      const hint = i.hint || (i.href === here ? "current" : i.key);
+      const hint = i.hint || (i.href && i.href.split("#")[0] === here && !i.href.includes("#") ? "current" : i.key);
       if (hint) { const h = document.createElement("span"); h.className = "hint"; h.textContent = hint; li.append(h); }
       li.addEventListener("pointermove", () => { if (sel !== n) { sel = n; mark(false); } });
       li.addEventListener("click", () => run(i));
@@ -171,7 +201,13 @@
     close(false);
     if (i.run) { setTimeout(i.run, 60); return; }
     if (i.blank) { window.open(i.href, "_blank", "noopener"); return; }
-    if (i.href === here) { scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" }); return; }
+    const [path, frag] = i.href.split("#");
+    if (path === here) {
+      if (frag) { history.replaceState(null, "", i.href); jumpTo(); }
+      else scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+      return;
+    }
+    if (frag) { location.href = i.href; return; }
     const dock = document.querySelector(`nav.dock a[href="${i.href}"]`);
     if (dock) dock.click(); else location.href = i.href;
   }
@@ -185,6 +221,36 @@
     else if (e.key === "Enter") { e.preventDefault(); if (shown[sel]) run(shown[sel]); }
     else if (e.key === "Tab") { e.preventDefault(); input.focus(); }
   });
+  // #find=<text>: scroll to that text on the page and flash it
+  function jumpTo() {
+    const m = /^#find=(.+)$/.exec(location.hash);
+    if (!m) return;
+    let q; try { q = decodeURIComponent(m[1]).toLowerCase(); } catch { return; }
+    let tries = 0;
+    const go = () => {
+      const scope = document.querySelector("main") || document.body;
+      let best = null;
+      for (const el of scope.querySelectorAll("h1,h2,h3,h4,p,li,span,a,label,strong,em,dt,dd,figcaption,.journey-pill")) {
+        if (el.closest(".pal, .pal-box")) continue;
+        const tx = (el.textContent || "").toLowerCase();
+        if (!tx.includes(q) || tx.length > 160) continue;
+        if ([...el.children].some((c) => (c.textContent || "").toLowerCase().includes(q))) continue;
+        best = el; break;
+      }
+      if (!best) { if (++tries < 12) setTimeout(go, 150); return; }
+      best.scrollIntoView({ block: "center", behavior: reduce ? "auto" : "smooth" });
+      const prev = best.style.cssText;
+      best.style.transition = "background-color .5s, box-shadow .5s";
+      best.style.backgroundColor = "rgb(255 214 64 / 55%)";
+      best.style.boxShadow = "0 0 0 6px rgb(255 214 64 / 55%)";
+      best.style.borderRadius = "4px";
+      setTimeout(() => { best.style.backgroundColor = ""; best.style.boxShadow = ""; setTimeout(() => { best.style.cssText = prev; }, 600); }, 1800);
+    };
+    setTimeout(go, 350);
+  }
+  addEventListener("hashchange", jumpTo);
+  if (document.readyState === "complete") jumpTo(); else addEventListener("load", jumpTo);
+
   const hdr = document.querySelector(".header-inner");
   const resumeBtn = hdr && hdr.querySelector("a[data-resume]");
   if (hdr && resumeBtn) {
