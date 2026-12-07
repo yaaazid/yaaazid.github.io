@@ -64,8 +64,8 @@
   if (touchy && typeof DeviceOrientationEvent !== "undefined" && typeof DeviceOrientationEvent.requestPermission !== "function") enableTilt();
 
   const toggle = () => { flip = flip ? 0 : 1; enableTilt(); apply(); if (reduced) return; };
-  card.addEventListener("click", toggle);
-  card.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } });
+  card.addEventListener("click", (e) => { if (!e.target.closest("a")) toggle(); });
+  card.addEventListener("keydown", (e) => { if (e.target === card && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); toggle(); } });
 
   apply();
   start();
