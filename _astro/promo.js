@@ -17,16 +17,19 @@
     .promo { position: fixed; z-index: 55; right: max(1.2rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom));
       display: flex; align-items: center; gap: .75rem; width: min(380px, calc(100vw - 2rem)); padding: .5rem .6rem .5rem .5rem; box-sizing: border-box;
       border-radius: 22px; color: #0f1420; text-decoration: none;
+      opacity: 0; transform: translateY(18px) scale(.97); pointer-events: none; isolation: isolate; }
+    .promo-glass { position: absolute; inset: 0; z-index: 0; border-radius: inherit; pointer-events: none;
       background: linear-gradient(135deg, rgb(255 255 255 / 30%), rgb(150 170 210 / 9%) 55%, rgb(255 255 255 / 22%));
       -webkit-backdrop-filter: blur(22px) saturate(190%) brightness(1.06); backdrop-filter: blur(22px) saturate(190%) brightness(1.06);
       box-shadow: 0 18px 40px -14px rgb(15 20 32 / 40%), 0 2px 6px rgb(15 20 32 / 10%),
         inset 0 0 0 1px rgb(255 255 255 / 55%), inset 0 2px 4px rgb(255 255 255 / 70%), inset 0 -3px 8px rgb(255 255 255 / 25%),
         inset 7px 0 12px -6px rgb(60 150 255 / 55%), inset -7px 0 12px -6px rgb(255 80 175 / 45%),
         inset 0 4px 8px -4px rgb(50 230 175 / 50%), inset 0 -4px 8px -4px rgb(255 175 40 / 50%);
-      opacity: 0; transform: translateY(18px) scale(.97); pointer-events: none; }
-    .promo.on { opacity: 1; transform: none; pointer-events: auto; transition: opacity .45s ease, transform .6s cubic-bezier(.2,1.25,.4,1); }
-    .promo::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: linear-gradient(115deg, rgb(255 255 255 / 55%) 0%, rgb(255 255 255 / 0%) 38%, rgb(255 255 255 / 0%) 70%, rgb(255 255 255 / 22%) 100%); mix-blend-mode: soft-light; opacity: .9; }
-    .promo.instant.on { transition: none; }
+    }
+    .promo-av, .promo-tx, .promo-go { position: relative; z-index: 1; }
+    .promo.on { opacity: 1; transform: none; pointer-events: auto; }
+    .promo.in { transition: opacity .45s ease, transform .6s cubic-bezier(.2,1.25,.4,1); }
+    .promo-glass::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(115deg, rgb(255 255 255 / 40%) 0%, rgb(255 255 255 / 0%) 38%, rgb(255 255 255 / 0%) 70%, rgb(255 255 255 / 16%) 100%); }
     .promo.off { opacity: 0; transform: translateY(14px) scale(.97); pointer-events: none; transition: opacity .25s, transform .25s; }
     .promo-av { flex: none; width: 58px; height: 58px; border-radius: 50%; overflow: hidden; background: #fff; position: relative; box-shadow: 0 4px 10px -4px rgb(15 20 32 / 35%), inset 0 0 0 1px rgb(255 255 255 / 80%); }
     .promo-av video, .promo-av img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -34,13 +37,15 @@
     .promo-tx b { display: block; font-size: .9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 600; }
     .promo-tx span { display: flex; white-space: nowrap; align-items: center; gap: .4rem; margin-top: .2rem; font-size: .8rem; color: #2f3747; }
     .promo-tx i { width: .45rem; height: .45rem; border-radius: 50%; background: #34d36b; flex: none; box-shadow: 0 0 0 3px rgb(52 211 107 / 22%); }
-    .promo-go { flex: none; display: inline-flex; align-items: center; gap: .3rem; padding: .55rem .85rem; border-radius: 99px; background: linear-gradient(180deg, rgb(40 48 68 / 88%), rgb(8 11 20 / 92%)); color: #fff; font-size: .82rem; font-weight: 500; white-space: nowrap; box-shadow: inset 0 1px 1px rgb(255 255 255 / 40%), inset 0 0 0 1px rgb(255 255 255 / 10%), 0 6px 12px -6px rgb(15 20 32 / 60%); transition: background .2s; position: relative; }
-    .promo:hover .promo-go { background: linear-gradient(180deg, #4a74f0, #1f48c9); }
-    .promo-x { position: absolute; top: -9px; right: -7px; width: 24px; height: 24px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: rgb(15 20 32 / 70%); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); color: #fff; font-size: 14px; line-height: 1; cursor: pointer; box-shadow: inset 0 1px 1px rgb(255 255 255 / 45%), 0 4px 10px rgb(15 20 32 / 30%); }
+    .promo-go { flex: none; display: inline-flex; align-items: center; gap: .3rem; padding: .55rem .85rem; border-radius: 99px; background: linear-gradient(180deg, rgb(40 48 68 / 88%), rgb(8 11 20 / 92%)); color: #fff; font-size: .82rem; font-weight: 500; white-space: nowrap; box-shadow: inset 0 1px 1px rgb(255 255 255 / 40%), inset 0 0 0 1px rgb(255 255 255 / 10%), 0 6px 12px -6px rgb(15 20 32 / 60%); position: relative; overflow: hidden; }
+    .promo-go::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(180deg, #4a74f0, #1f48c9); opacity: 0; transition: opacity .2s; }
+    .promo-go > * { position: relative; z-index: 1; }
+    .promo:hover .promo-go::after { opacity: 1; }
+    .promo-x { position: absolute; top: -9px; right: -7px; width: 24px; height: 24px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: rgb(15 20 32 / 82%); color: #fff; z-index: 2; font-size: 14px; line-height: 1; cursor: pointer; box-shadow: inset 0 1px 1px rgb(255 255 255 / 45%), 0 4px 10px rgb(15 20 32 / 30%); }
     .promo-x:hover { background: #b3122a; }
     @media (max-width: 1100px) { .promo { bottom: calc(max(1rem, env(safe-area-inset-bottom)) + 4.6rem); } }
     @media (max-width: 420px) { .promo-av { width: 50px; height: 50px; } .promo-tx span { display: none; } }
-    @media (prefers-reduced-motion: reduce) { .promo.on, .promo.off { transition: none; } }
+    @media (prefers-reduced-motion: reduce) { .promo.in, .promo.off { transition: none; } }
     @media print { .promo { display: none; } }
   `;
   document.head.append(css);
@@ -50,10 +55,11 @@
   a.setAttribute("role", "complementary");
   a.setAttribute("aria-label", "Start a project");
   a.innerHTML = `
+    <span class="promo-glass"></span>
     <a class="promo-link" href="/project-request/" style="display:contents;color:inherit;text-decoration:none">
       <span class="promo-av"><img src="/media/promo-avatar.webp" alt="" width="58" height="58"></span>
       <span class="promo-tx"><b>Got a project?</b><span><i></i>Open for projects</span></span>
-      <span class="promo-go">Start a project <span aria-hidden="true">→</span></span>
+      <span class="promo-go"><span>Start a project</span> <span aria-hidden="true">→</span></span>
     </a>
     <button class="promo-x" type="button" aria-label="Dismiss">×</button>`;
   document.body.append(a);
@@ -82,8 +88,9 @@
   });
 
   const show = () => {
-    if (seen) a.classList.add("instant");
+    if (!seen) a.classList.add("in");
     requestAnimationFrame(() => requestAnimationFrame(() => a.classList.add("on")));
+    setTimeout(() => a.classList.remove("in"), 900); // no transitions left running while the page scrolls
     try { sessionStorage.setItem(SEEN, "1"); } catch {}
     addVideo();
   };
