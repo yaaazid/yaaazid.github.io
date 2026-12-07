@@ -137,9 +137,9 @@
     panel.innerHTML = '<p class="mono muted"></p><h3></h3><p></p><div class="lt-btns"><a class="btn lt-wa" target="_blank" rel="noopener">Send via WhatsApp <span aria-hidden="true" class="arrow">→</span></a><a class="btn">Send via email <span aria-hidden="true" class="arrow">→</span></a><button class="btn btn--ghost" type="button">Copy message</button></div><button class="lt-again" type="button">Write another letter</button>';
     const [aWa, aMail] = panel.querySelectorAll("a");
     const [lab, , msg] = panel.querySelectorAll(".mono, h3, p:not(.mono)");
-    lab.textContent = ok ? "TERKIRIM ✓" : "BELUM TERKIRIM";
-    panel.querySelector("h3").textContent = ok ? `Terkirim ke inbox Zed, ${name}.` : `Suratnya belum sampai, ${name}.`;
-    msg.textContent = ok ? "Zed bakal balas ke email kamu. Mau lebih cepat? Kabari lewat WhatsApp juga." : "Koneksi ke inbox gagal. Kirim lewat WhatsApp atau email, pesannya udah ke-isi.";
+    lab.textContent = ok ? "DELIVERED ✓" : "NOT DELIVERED";
+    panel.querySelector("h3").textContent = ok ? `Delivered to Zed's inbox, ${name}.` : `Your letter didn't arrive, ${name}.`;
+    msg.textContent = ok ? "Zed will reply to your email. Want a faster answer? Ping on WhatsApp too." : "Couldn't reach the inbox. Send it via WhatsApp or email instead, your message is already filled in.";
     if (ok) panel.querySelector(".btn--ghost").remove(), aMail.remove();
     aWa.href = wa + "?text=" + encodeURIComponent(text);
     if (!ok) aMail.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
