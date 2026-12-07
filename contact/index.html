@@ -98,6 +98,31 @@
 .hc:focus-visible .hc-face{outline:2px solid var(--accent,#2455e6);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){.hc-in{transition:none}}
 </style>
+<style>
+.lt{margin:0 0 1.8rem}
+.lt[hidden]{display:none}
+.lt-sheet{position:relative;max-width:430px;padding:1.2rem 1.4rem 1.1rem;background:#fffdf6;border-radius:4px;box-shadow:0 22px 34px -22px rgb(15 20 32 / 55%),0 0 0 1px rgb(15 20 32 / 6%);transform:rotate(-2.5deg);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;transition:transform .55s cubic-bezier(.3,1.5,.5,1),opacity .18s}
+.lt-sheet:hover{transform:rotate(-1.2deg) translateY(-3px)}
+.lt-sheet.drag{cursor:grabbing;transition:none}
+.lt-sheet.lt-gone{opacity:0;transition:opacity .12s}
+.lt-sheet.lt-shake{animation:lt-shake .4s}
+@keyframes lt-shake{20%,60%{transform:rotate(-2.5deg) translateX(-8px)}40%,80%{transform:rotate(-2.5deg) translateX(8px)}}
+.lt-fold{position:absolute;right:0;bottom:0;width:26px;height:26px;background:linear-gradient(135deg,#e7e1cd 50%,transparent 50%);border-top-left-radius:6px}
+.lt-to{margin:0 0 .6rem;font:500 .66rem var(--mono);letter-spacing:.1em;color:#9aa0ac}
+.lt-body{margin:0;font-family:var(--serif);font-size:1.15rem;line-height:1.35;color:#0f1420;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.lt-from{margin:.8rem 0 0;font:500 .72rem var(--mono);color:#6b7280}
+.lt-hint{margin:.8rem 0 0;font-size:.72rem}
+.lt-plane{position:fixed;left:0;top:0;z-index:9999;width:64px;height:64px;margin:-32px 0 0 -32px;pointer-events:none;filter:drop-shadow(0 12px 12px rgb(15 20 32 / 30%));will-change:transform}
+.lt-dot{position:fixed;z-index:9998;width:7px;height:7px;margin:-3px 0 0 -3px;border-radius:50%;background:#2455e6;pointer-events:none}
+.lt-sent>:not(.lt-done){display:none!important}
+.lt-done{padding:.4rem 0}
+.lt-done h3{margin:.5rem 0 .6rem;font-family:var(--serif);font-weight:400;font-size:clamp(1.8rem,4vw,2.5rem);line-height:1.05}
+.lt-done p{margin:0 0 1.4rem;color:#4b5563}
+.lt-btns{display:flex;gap:.7rem;flex-wrap:wrap}
+.lt-wa{background:#1fa855!important;color:#fff!important;border-color:#1fa855!important}
+.lt-again{margin-top:1.4rem;background:none;border:0;padding:0;font:inherit;font-size:.9rem;color:#4b5563;text-decoration:underline;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.lt-sheet{transition:none}.lt-sheet.lt-shake{animation:none}}
+</style>
 </head>
   <body id="top">
     <a class="skip" href="#main">Skip to content</a>
@@ -633,6 +658,7 @@
   <script src="/_astro/navlens.js?v=2" defer></script>
   <script src="/_astro/palette.js?v=5" defer></script>
   <script src="/_astro/card.js?v=1" defer></script>
+<script src="/_astro/letter.js?v=1" defer></script>
 </body>
 </html>
 <script type="module">
