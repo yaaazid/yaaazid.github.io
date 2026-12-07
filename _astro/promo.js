@@ -20,7 +20,7 @@
       opacity: 0; transform: translateY(18px) scale(.97); pointer-events: none; isolation: isolate; }
     .promo-glass { position: absolute; inset: 0; z-index: 0; border-radius: inherit; pointer-events: none;
       background: linear-gradient(135deg, rgb(255 255 255 / 30%), rgb(150 170 210 / 9%) 55%, rgb(255 255 255 / 22%));
-      -webkit-backdrop-filter: blur(18px) saturate(180%); backdrop-filter: blur(18px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(190%) brightness(1.06); backdrop-filter: blur(22px) saturate(190%) brightness(1.06);
       box-shadow: 0 18px 40px -14px rgb(15 20 32 / 40%), 0 2px 6px rgb(15 20 32 / 10%),
         inset 0 0 0 1px rgb(255 255 255 / 55%), inset 0 2px 4px rgb(255 255 255 / 70%), inset 0 -3px 8px rgb(255 255 255 / 25%),
         inset 7px 0 12px -6px rgb(60 150 255 / 55%), inset -7px 0 12px -6px rgb(255 80 175 / 45%),
