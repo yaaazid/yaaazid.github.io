@@ -48,7 +48,8 @@
     .journey-stop:nth-of-type(odd) { justify-self: start; }
     .journey-stop:nth-of-type(even) { justify-self: end; }
     .journey-photo { position: relative; order: 2; aspect-ratio: 4 / 3; background: var(--paper-2, #e2e6ec); display: grid; place-items: center; }
-    .journey-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .journey-photo { overflow: hidden; }
+    .journey-photo img { position: absolute; left: 0; bottom: 0; width: 100%; height: 112%; object-fit: cover; object-position: 50% 100%; }
     .journey-text { display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; padding: 1.1rem 1.3rem; }
     .journey-text h3 { margin: 0; font-size: clamp(1.6rem, 3vw, 2.2rem); }
     .journey-text p { margin: 0.5rem 0 0; max-width: 34ch; }
