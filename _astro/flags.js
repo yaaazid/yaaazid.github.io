@@ -18,6 +18,8 @@
     .flags-track li { width: 140px; border: 0; padding: 0; }
     .flags-track img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); }
     .flags-track span { display: block; margin-top: 0.5rem; }
+    /* While the flags slide sideways the page is held still, so the dotted background is held still too. */
+    .canvas::before, main .section { background-position: 0 var(--dot-shift, 0px) !important; }
     @media (max-width: 640px) { .flags-track { gap: 1rem; } .flags-track li { width: 112px; } }
   `;
   document.head.append(style);
@@ -56,6 +58,7 @@
   function update() {
     const passed = top - holder.getBoundingClientRect().top;
     target = Math.min(distance, Math.max(0, passed));
+    document.documentElement.style.setProperty("--dot-shift", target + "px");
     if (current === null) current = target;
     if (!frame) frame = requestAnimationFrame(glide);
   }
