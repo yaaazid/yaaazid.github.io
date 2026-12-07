@@ -13,7 +13,7 @@
 
   const css = document.createElement("style");
   css.textContent = `
-    .promo { position: fixed; z-index: 55; left: max(1.2rem, env(safe-area-inset-left)); bottom: max(1rem, env(safe-area-inset-bottom));
+    .promo { position: fixed; z-index: 55; right: max(1.2rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom));
       display: flex; align-items: center; gap: .75rem; width: min(380px, calc(100vw - 2rem)); padding: .5rem .6rem .5rem .5rem; box-sizing: border-box;
       border-radius: 22px; color: #0f1420; text-decoration: none;
       background: linear-gradient(180deg, rgb(255 255 255 / 88%), rgb(244 246 251 / 82%));
@@ -33,7 +33,7 @@
     .promo:hover .promo-go { background: #2455e6; }
     .promo-x { position: absolute; top: -9px; right: -7px; width: 24px; height: 24px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: #0f1420; color: #fff; font-size: 14px; line-height: 1; cursor: pointer; box-shadow: 0 4px 10px rgb(15 20 32 / 35%); }
     .promo-x:hover { background: #b3122a; }
-    @media (max-width: 1100px) { .promo { left: 50%; right: auto; bottom: calc(max(1rem, env(safe-area-inset-bottom)) + 4.6rem); margin-left: calc(min(380px, calc(100vw - 2rem)) / -2); } }
+    @media (max-width: 1100px) { .promo { bottom: calc(max(1rem, env(safe-area-inset-bottom)) + 4.6rem); } }
     @media (max-width: 420px) { .promo-av { width: 50px; height: 50px; } .promo-tx span { display: none; } }
     @media (prefers-reduced-motion: reduce) { .promo.on, .promo.off { transition: none; } }
     @media print { .promo { display: none; } }
