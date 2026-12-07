@@ -15,21 +15,29 @@
   const css = document.createElement("style");
   css.textContent = `
     .promo { position: fixed; z-index: 55; right: max(1.2rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom));
-      display: flex; align-items: center; gap: .75rem; width: min(380px, calc(100vw - 2rem)); padding: .5rem .6rem .5rem .5rem; box-sizing: border-box;
-      border-radius: 22px; color: #0f1420; text-decoration: none;
+      display: flex; align-items: center; gap: .75rem; width: min(380px, calc(100vw - 2rem)); padding: .5rem .55rem .5rem .5rem; box-sizing: border-box;
+      border-radius: 999px; color: #0f1420; text-decoration: none;
       opacity: 0; transform: translateY(18px) scale(.97); pointer-events: none; isolation: isolate; }
-    .promo-glass { position: absolute; inset: 0; z-index: 0; border-radius: inherit; pointer-events: none;
-      background: linear-gradient(135deg, rgb(255 255 255 / 30%), rgb(150 170 210 / 9%) 55%, rgb(255 255 255 / 22%));
-      -webkit-backdrop-filter: blur(22px) saturate(190%) brightness(1.06); backdrop-filter: blur(22px) saturate(190%) brightness(1.06);
-      box-shadow: 0 18px 40px -14px rgb(15 20 32 / 40%), 0 2px 6px rgb(15 20 32 / 10%),
-        inset 0 0 0 1px rgb(255 255 255 / 55%), inset 0 2px 4px rgb(255 255 255 / 70%), inset 0 -3px 8px rgb(255 255 255 / 25%),
-        inset 7px 0 12px -6px rgb(60 150 255 / 55%), inset -7px 0 12px -6px rgb(255 80 175 / 45%),
-        inset 0 4px 8px -4px rgb(50 230 175 / 50%), inset 0 -4px 8px -4px rgb(255 175 40 / 50%);
+    /* Same glass as the floating top navbar */
+    .promo-glass { position: absolute; inset: 0; z-index: 0; border-radius: 999px; pointer-events: none;
+      border: 1px solid rgb(255 255 255 / 65%);
+      background: linear-gradient(135deg, rgb(255 255 255 / 65%), rgb(255 255 255 / 42%) 50%, rgb(255 255 255 / 55%));
+      -webkit-backdrop-filter: blur(14px) saturate(1.9); backdrop-filter: blur(14px) saturate(1.9);
+      box-shadow: 0 12px 32px rgb(15 20 32 / 16%), 0 0 0 1px rgb(15 20 32 / 6%), inset 0 1px 1px rgb(255 255 255 / 90%), inset 0 -8px 16px rgb(255 255 255 / 25%); }
+    .promo-glass::after { content: ""; position: absolute; inset: 0; border-radius: inherit;
+      background: linear-gradient(110deg, transparent 38%, rgb(255 255 255 / 85%) 50%, transparent 62%) no-repeat;
+      background-size: 250% 100%; background-position: 130% 0; opacity: 0; }
+    @media (hover: hover) {
+      .promo-glass { transition: transform .45s ease-in-out, box-shadow .45s ease-in-out; }
+      .promo-glass::after { transition: opacity .45s ease-in-out, background-position .9s ease-in-out; }
+      .promo:hover .promo-glass { transform: scale(1.012, 1.07);
+        box-shadow: 0 18px 40px rgb(15 20 32 / 22%), 0 0 0 1px rgb(15 20 32 / 8%), inset 0 2px 2px rgb(255 255 255 / 100%), inset 0 -10px 22px rgb(255 255 255 / 55%); }
+      .promo:hover .promo-glass::after { background-position: -30% 0; opacity: 1; }
     }
+    @media (prefers-reduced-motion: reduce) { .promo-glass, .promo-glass::after { transition: none !important; } }
     .promo-av, .promo-tx, .promo-go { position: relative; z-index: 1; }
     .promo.on { opacity: 1; transform: translateZ(0); pointer-events: auto; }
     .promo.in { transition: opacity .45s ease, transform .6s cubic-bezier(.2,1.25,.4,1); }
-    .promo-glass::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(115deg, rgb(255 255 255 / 40%) 0%, rgb(255 255 255 / 0%) 38%, rgb(255 255 255 / 0%) 70%, rgb(255 255 255 / 16%) 100%); }
     .promo.off { opacity: 0; transform: translateY(14px) scale(.97); pointer-events: none; transition: opacity .25s, transform .25s; }
     .promo-av { flex: none; width: 58px; height: 58px; border-radius: 50%; overflow: hidden; background: #fff; position: relative; box-shadow: 0 4px 10px -4px rgb(15 20 32 / 35%), inset 0 0 0 1px rgb(255 255 255 / 80%); }
     .promo-av video, .promo-av img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
