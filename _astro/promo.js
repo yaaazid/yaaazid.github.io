@@ -17,22 +17,26 @@
     .promo { position: fixed; z-index: 55; right: max(1.2rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom));
       display: flex; align-items: center; gap: .75rem; width: min(380px, calc(100vw - 2rem)); padding: .5rem .6rem .5rem .5rem; box-sizing: border-box;
       border-radius: 22px; color: #0f1420; text-decoration: none;
-      background: linear-gradient(180deg, rgb(255 255 255 / 88%), rgb(244 246 251 / 82%));
-      -webkit-backdrop-filter: blur(16px) saturate(170%); backdrop-filter: blur(16px) saturate(170%);
-      box-shadow: 0 18px 40px -14px rgb(15 20 32 / 45%), 0 0 0 1px rgb(15 20 32 / 8%), inset 0 1px 1px rgb(255 255 255 / 90%);
+      background: linear-gradient(135deg, rgb(255 255 255 / 46%), rgb(255 255 255 / 16%) 55%, rgb(255 255 255 / 30%));
+      -webkit-backdrop-filter: blur(22px) saturate(190%) brightness(1.06); backdrop-filter: blur(22px) saturate(190%) brightness(1.06);
+      box-shadow: 0 18px 40px -14px rgb(15 20 32 / 40%), 0 2px 6px rgb(15 20 32 / 10%),
+        inset 0 0 0 1px rgb(255 255 255 / 55%), inset 0 2px 4px rgb(255 255 255 / 70%), inset 0 -3px 8px rgb(255 255 255 / 25%),
+        inset 7px 0 12px -6px rgb(60 150 255 / 55%), inset -7px 0 12px -6px rgb(255 80 175 / 45%),
+        inset 0 4px 8px -4px rgb(50 230 175 / 50%), inset 0 -4px 8px -4px rgb(255 175 40 / 50%);
       opacity: 0; transform: translateY(18px) scale(.97); pointer-events: none; }
     .promo.on { opacity: 1; transform: none; pointer-events: auto; transition: opacity .45s ease, transform .6s cubic-bezier(.2,1.25,.4,1); }
+    .promo::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: linear-gradient(115deg, rgb(255 255 255 / 55%) 0%, rgb(255 255 255 / 0%) 38%, rgb(255 255 255 / 0%) 70%, rgb(255 255 255 / 22%) 100%); mix-blend-mode: soft-light; opacity: .9; }
     .promo.instant.on { transition: none; }
     .promo.off { opacity: 0; transform: translateY(14px) scale(.97); pointer-events: none; transition: opacity .25s, transform .25s; }
     .promo-av { flex: none; width: 58px; height: 58px; border-radius: 50%; overflow: hidden; background: #fff; position: relative; }
     .promo-av video, .promo-av img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
     .promo-tx { min-width: 0; flex: 1; line-height: 1.2; }
     .promo-tx b { display: block; font-size: .9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 600; }
-    .promo-tx span { display: flex; white-space: nowrap; align-items: center; gap: .4rem; margin-top: .2rem; font-size: .8rem; color: #4b5563; }
+    .promo-tx span { display: flex; white-space: nowrap; align-items: center; gap: .4rem; margin-top: .2rem; font-size: .8rem; color: #2f3747; }
     .promo-tx i { width: .45rem; height: .45rem; border-radius: 50%; background: #34d36b; flex: none; box-shadow: 0 0 0 3px rgb(52 211 107 / 22%); }
-    .promo-go { flex: none; display: inline-flex; align-items: center; gap: .3rem; padding: .55rem .85rem; border-radius: 99px; background: #0f1420; color: #fff; font-size: .82rem; font-weight: 500; white-space: nowrap; transition: background .2s; }
-    .promo:hover .promo-go { background: #2455e6; }
-    .promo-x { position: absolute; top: -9px; right: -7px; width: 24px; height: 24px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: #0f1420; color: #fff; font-size: 14px; line-height: 1; cursor: pointer; box-shadow: 0 4px 10px rgb(15 20 32 / 35%); }
+    .promo-go { flex: none; display: inline-flex; align-items: center; gap: .3rem; padding: .55rem .85rem; border-radius: 99px; background: linear-gradient(180deg, rgb(40 48 68 / 88%), rgb(8 11 20 / 92%)); color: #fff; font-size: .82rem; font-weight: 500; white-space: nowrap; box-shadow: inset 0 1px 1px rgb(255 255 255 / 40%), inset 0 0 0 1px rgb(255 255 255 / 10%), 0 6px 12px -6px rgb(15 20 32 / 60%); transition: background .2s; position: relative; }
+    .promo:hover .promo-go { background: linear-gradient(180deg, #4a74f0, #1f48c9); }
+    .promo-x { position: absolute; top: -9px; right: -7px; width: 24px; height: 24px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: rgb(15 20 32 / 70%); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); color: #fff; font-size: 14px; line-height: 1; cursor: pointer; box-shadow: inset 0 1px 1px rgb(255 255 255 / 45%), 0 4px 10px rgb(15 20 32 / 30%); }
     .promo-x:hover { background: #b3122a; }
     @media (max-width: 1100px) { .promo { bottom: calc(max(1rem, env(safe-area-inset-bottom)) + 4.6rem); } }
     @media (max-width: 420px) { .promo-av { width: 50px; height: 50px; } .promo-tx span { display: none; } }
