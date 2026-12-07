@@ -17,7 +17,7 @@
     .promo { position: fixed; z-index: 55; right: max(1.2rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom));
       display: flex; align-items: center; gap: .75rem; width: min(380px, calc(100vw - 2rem)); padding: .5rem .6rem .5rem .5rem; box-sizing: border-box;
       border-radius: 22px; color: #0f1420; text-decoration: none;
-      background: linear-gradient(135deg, rgb(255 255 255 / 46%), rgb(255 255 255 / 16%) 55%, rgb(255 255 255 / 30%));
+      background: linear-gradient(135deg, rgb(255 255 255 / 30%), rgb(150 170 210 / 9%) 55%, rgb(255 255 255 / 22%));
       -webkit-backdrop-filter: blur(22px) saturate(190%) brightness(1.06); backdrop-filter: blur(22px) saturate(190%) brightness(1.06);
       box-shadow: 0 18px 40px -14px rgb(15 20 32 / 40%), 0 2px 6px rgb(15 20 32 / 10%),
         inset 0 0 0 1px rgb(255 255 255 / 55%), inset 0 2px 4px rgb(255 255 255 / 70%), inset 0 -3px 8px rgb(255 255 255 / 25%),
@@ -28,7 +28,7 @@
     .promo::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: linear-gradient(115deg, rgb(255 255 255 / 55%) 0%, rgb(255 255 255 / 0%) 38%, rgb(255 255 255 / 0%) 70%, rgb(255 255 255 / 22%) 100%); mix-blend-mode: soft-light; opacity: .9; }
     .promo.instant.on { transition: none; }
     .promo.off { opacity: 0; transform: translateY(14px) scale(.97); pointer-events: none; transition: opacity .25s, transform .25s; }
-    .promo-av { flex: none; width: 58px; height: 58px; border-radius: 50%; overflow: hidden; background: #fff; position: relative; }
+    .promo-av { flex: none; width: 58px; height: 58px; border-radius: 50%; overflow: hidden; background: #fff; position: relative; box-shadow: 0 4px 10px -4px rgb(15 20 32 / 35%), inset 0 0 0 1px rgb(255 255 255 / 80%); }
     .promo-av video, .promo-av img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
     .promo-tx { min-width: 0; flex: 1; line-height: 1.2; }
     .promo-tx b { display: block; font-size: .9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 600; }
