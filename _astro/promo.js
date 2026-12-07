@@ -20,14 +20,14 @@
       opacity: 0; transform: translateY(18px) scale(.97); pointer-events: none; isolation: isolate; }
     .promo-glass { position: absolute; inset: 0; z-index: 0; border-radius: inherit; pointer-events: none;
       background: linear-gradient(135deg, rgb(255 255 255 / 30%), rgb(150 170 210 / 9%) 55%, rgb(255 255 255 / 22%));
-      -webkit-backdrop-filter: blur(22px) saturate(190%) brightness(1.06); backdrop-filter: blur(22px) saturate(190%) brightness(1.06);
+      -webkit-backdrop-filter: blur(18px) saturate(180%); backdrop-filter: blur(18px) saturate(180%);
       box-shadow: 0 18px 40px -14px rgb(15 20 32 / 40%), 0 2px 6px rgb(15 20 32 / 10%),
         inset 0 0 0 1px rgb(255 255 255 / 55%), inset 0 2px 4px rgb(255 255 255 / 70%), inset 0 -3px 8px rgb(255 255 255 / 25%),
         inset 7px 0 12px -6px rgb(60 150 255 / 55%), inset -7px 0 12px -6px rgb(255 80 175 / 45%),
         inset 0 4px 8px -4px rgb(50 230 175 / 50%), inset 0 -4px 8px -4px rgb(255 175 40 / 50%);
     }
     .promo-av, .promo-tx, .promo-go { position: relative; z-index: 1; }
-    .promo.on { opacity: 1; transform: none; pointer-events: auto; }
+    .promo.on { opacity: 1; transform: translateZ(0); pointer-events: auto; }
     .promo.in { transition: opacity .45s ease, transform .6s cubic-bezier(.2,1.25,.4,1); }
     .promo-glass::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(115deg, rgb(255 255 255 / 40%) 0%, rgb(255 255 255 / 0%) 38%, rgb(255 255 255 / 0%) 70%, rgb(255 255 255 / 16%) 100%); }
     .promo.off { opacity: 0; transform: translateY(14px) scale(.97); pointer-events: none; transition: opacity .25s, transform .25s; }
@@ -77,6 +77,14 @@
     v.play().catch(() => v.remove());
     // Save battery: pause while the tab is hidden or the card is gone.
     document.addEventListener("visibilitychange", () => { document.hidden ? v.pause() : v.play().catch(() => {}); });
+    // The frosted glass re-blurs whatever is behind it. A video playing on top while the page scrolls makes
+    // that redraw every frame and can flicker, so the avatar holds still while scrolling and resumes after.
+    let idle = 0;
+    addEventListener("scroll", () => {
+      if (!v.paused) v.pause();
+      clearTimeout(idle);
+      idle = setTimeout(() => { if (!document.hidden && a.isConnected) v.play().catch(() => {}); }, 260);
+    }, { passive: true });
     a.addEventListener("promo-close", () => v.pause());
   }
 
