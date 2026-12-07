@@ -23,7 +23,7 @@
     .promo.on { opacity: 1; transform: none; pointer-events: auto; transition: opacity .45s ease, transform .6s cubic-bezier(.2,1.25,.4,1); }
     .promo.instant.on { transition: none; }
     .promo.off { opacity: 0; transform: translateY(14px) scale(.97); pointer-events: none; transition: opacity .25s, transform .25s; }
-    .promo-av { flex: none; width: 58px; height: 58px; border-radius: 50%; overflow: hidden; background: #fff; box-shadow: 0 0 0 2px #fff, 0 0 0 3px rgb(36 85 230 / 35%); position: relative; }
+    .promo-av { flex: none; width: 58px; height: 58px; border-radius: 50%; overflow: hidden; background: #fff; position: relative; }
     .promo-av video, .promo-av img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
     .promo-tx { min-width: 0; flex: 1; line-height: 1.2; }
     .promo-tx b { display: block; font-size: .9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 600; }
