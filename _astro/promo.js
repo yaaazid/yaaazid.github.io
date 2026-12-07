@@ -1,11 +1,12 @@
 // Small floating promo card at the bottom: animated avatar + "Start a project". Sits beside the dock
-// (above it on narrow screens), can be dismissed, and stays dismissed for a day.
+// (above it on narrow screens). Dismissing hides it for this visit only; it comes back next time.
 (() => {
   if (window.top !== window) return;
   const path = location.pathname.replace(/\/+$/, "") || "/";
   if (["/contact", "/project-request", "/thank-you", "/404.html"].includes(path)) return;
-  const KEY = "promo-hide-until", SEEN = "promo-seen";
-  try { if (Number(localStorage.getItem(KEY)) > Date.now()) return; } catch {}
+  const KEY = "promo-hide-until", HIDE = "promo-hidden", SEEN = "promo-seen";
+  try { localStorage.removeItem(KEY); } catch {} // older versions remembered the dismissal for a day
+  try { if (sessionStorage.getItem(HIDE) === "1") return; } catch {}
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const saveData = navigator.connection && navigator.connection.saveData;
   let seen = false;
@@ -71,7 +72,7 @@
 
   a.querySelector(".promo-x").addEventListener("click", () => {
     a.classList.remove("on"); a.classList.add("off");
-    try { localStorage.setItem(KEY, String(Date.now() + 24 * 3600 * 1000)); } catch {}
+    try { sessionStorage.setItem(HIDE, "1"); } catch {}
     a.dispatchEvent(new Event("promo-close"));
     setTimeout(() => a.remove(), 300);
   });
