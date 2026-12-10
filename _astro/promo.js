@@ -100,7 +100,7 @@
       <span class="promo-av"><img src="/media/promo-avatar.webp" alt="" width="58" height="58"></span>
       <span class="promo-tx"><b>Got a project?</b><span><i></i>Open for projects</span></span>
       <span class="promo-go"><span>Start a project</span></span>
-      <span class="pb pb-typing" aria-hidden="true"><i></i><i></i><i></i></span><span class="pb pb-say">Got a project?</span><span class="pb pb-say pb-say2">Open this link<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 3l14 7-6 2-2 6z" fill="currentColor" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg></span>
+      <span class="pb pb-typing" aria-hidden="true"><i></i><i></i><i></i></span><span class="pb pb-say">Got a project?</span><span class="pb pb-say pb-say2">Open this link<svg viewBox="4 2 16 17" width="15" height="16" aria-hidden="true"><path d="M5 3l14 7-6 2-2 6z" fill="currentColor" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg></span>
     </a>
     <button class="promo-x" type="button" aria-label="Dismiss">×</button>`;
   document.body.append(a);
