@@ -9,12 +9,9 @@
     .btn.gb { --bg: transparent; overflow: hidden; color: #fff; border-color: rgb(255 255 255 / 55%);
       background: linear-gradient(135deg, rgb(64 114 246 / 92%), rgb(26 58 186 / 95%));
       -webkit-backdrop-filter: blur(10px) saturate(1.8); backdrop-filter: blur(10px) saturate(1.8);
-      box-shadow: 0 12px 30px -8px rgb(37 86 224 / 60%), inset 0 1.5px 1px rgb(255 255 255 / 70%), inset 6px 0 8px -5px rgb(40 200 255), inset -6px 0 8px -5px rgb(255 60 170),
-        inset 0 -2px 3px -2px rgb(255 170 30 / 80%); }
-    .btn.gb:hover { border-color: rgb(255 255 255 / 70%); color: #fff; box-shadow: 0 16px 34px -8px rgb(37 86 224 / 70%), inset 0 2px 2px #fff, inset 6px 0 8px -5px rgb(40 200 255), inset -6px 0 8px -5px rgb(255 60 170); }
-    .btn.gb::after { background: linear-gradient(110deg, transparent 38%, rgb(255 255 255 / 55%) 50%, transparent 62%) no-repeat; background-size: 250% 100%; background-position: 130% 0;
-      transform: none; opacity: 0; transition: opacity .4s ease, background-position .9s ease-in-out; }
-    .btn.gb:hover::after { background-position: -30% 0; opacity: 1; transform: none; }
+      box-shadow: 0 12px 30px -8px rgb(37 86 224 / 60%), inset 0 1.5px 1px rgb(255 255 255 / 70%); }
+    .btn.gb:hover { border-color: rgb(255 255 255 / 70%); color: #fff; }
+    .btn.gb::after { display: none; }
     .rp-ring { position: fixed; z-index: 60; width: 320px; height: 320px; margin: -160px 0 0 -160px; border-radius: 50%; pointer-events: none; transform: scale(.08); opacity: 0;
       border: 2px solid rgb(255 255 255 / 90%); background: radial-gradient(circle, rgb(255 255 255 / 0%) 58%, rgb(110 165 255 / 40%) 100%);
       box-shadow: 0 0 22px rgb(80 140 255 / 55%), inset 0 0 22px rgb(255 255 255 / 45%); animation: rp-go .95s cubic-bezier(.2, .7, .2, 1) forwards; }
