@@ -78,8 +78,14 @@
       .pb-typing, .pb-say { overflow: hidden; }
       .pb-typing::before, .pb-say::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: -1;
         background: linear-gradient(180deg, rgb(255 255 255 / 55%), rgb(255 255 255 / 0%) 55%); }
+      .pb-say2 { display: flex; align-items: center; gap: .5rem; overflow: visible; color: #1f48c9; text-decoration: underline; text-decoration-style: dotted; text-underline-offset: 4px; }
+      .pb-say2 svg { flex: none; animation: pb-tap 1.2s ease-in-out infinite; }
+      .pb-say2::after { content: ""; position: absolute; inset: -1px; border-radius: inherit; pointer-events: none; border: 2px solid rgb(31 72 201 / 55%); animation: pb-ring 1.4s ease-out infinite; }
     }
+    @keyframes pb-tap { 0%, 55%, 100% { transform: translate(0, 0) scale(1); } 70% { transform: translate(-3px, -3px) scale(.82); } }
+    @keyframes pb-ring { 0%, 55% { transform: scale(1); opacity: 0; } 62% { opacity: 1; } 100% { transform: scale(1.22, 1.5); opacity: 0; } }
     @keyframes pb-dot { 0%, 60%, 100% { opacity: .35; transform: none; } 30% { opacity: 1; transform: translateY(-3px); } }
+    @media (prefers-reduced-motion: reduce) { .pb-say2 svg, .pb-say2::after { animation: none; } }
     @media print { .promo { display: none; } }
   `;
   document.head.append(css);
@@ -94,7 +100,7 @@
       <span class="promo-av"><img src="/media/promo-avatar.webp" alt="" width="58" height="58"></span>
       <span class="promo-tx"><b>Got a project?</b><span><i></i>Open for projects</span></span>
       <span class="promo-go"><span>Start a project</span></span>
-      <span class="pb pb-typing" aria-hidden="true"><i></i><i></i><i></i></span><span class="pb pb-say">Got a project?</span><span class="pb pb-say pb-say2">Open this link</span>
+      <span class="pb pb-typing" aria-hidden="true"><i></i><i></i><i></i></span><span class="pb pb-say">Got a project?</span><span class="pb pb-say pb-say2">Open this link<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 3l14 7-6 2-2 6z" fill="currentColor" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg></span>
     </a>
     <button class="promo-x" type="button" aria-label="Dismiss">×</button>`;
   document.body.append(a);
