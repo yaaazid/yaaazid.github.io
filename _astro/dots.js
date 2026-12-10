@@ -108,7 +108,7 @@
 
   let bead = null, badge = null, snapEl = null, lastMouse = null;
   const box = { cx: -999, cy: -999, w: 60, h: 38, v: { cx: 0, cy: 0, w: 0, h: 0 }, t: { cx: 0, cy: 0, w: 60, h: 38 }, label: "" };
-  if (fine && !reduce) {
+  if (false) { // the selection box now lives in selbox.js (all pages)
     bead = document.createElement("div"); bead.className = "dots-bead"; bead.setAttribute("aria-hidden", "true");
     bead.innerHTML = "<i></i><i></i><i></i><i></i><b></b>"; badge = bead.querySelector("b");
     document.body.append(bead);
