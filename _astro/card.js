@@ -11,6 +11,17 @@
   let flip = 0, tx = 0, ty = 0, cx = 0, cy = 0, mx = 0.5, my = 0.3, live = false, visible = true, last = 0, raf = 0;
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
+  const you = card.querySelector(".hc-you"), fr = card.querySelector(".hc-fr"), size = card.querySelector(".hc-size");
+  let yx = 0.78, yy = 0.82, lastSize = "";
+  const place = () => { // the pink "You" cursor trails the pointer inside the frame; the badge shows the frame's real size
+    if (you) { you.style.left = (yx * 100).toFixed(2) + "%"; you.style.top = (yy * 100).toFixed(2) + "%"; }
+  };
+  const sizeBadge = () => {
+    if (!fr || !size) return;
+    const t = `W ${Math.round(fr.offsetWidth)} \u00d7 H ${Math.round(fr.offsetHeight)}`;
+    if (t !== lastSize) { lastSize = t; size.textContent = t; }
+  };
+
   const apply = () => {
     card.style.setProperty("--flip", flip);
     card.style.setProperty("--rx", cx.toFixed(2) + "deg");
@@ -33,6 +44,7 @@
       aim(0.5 + Math.sin(t * 0.9) * 0.28, 0.4 + Math.cos(t * 0.7) * 0.2);
     }
     cx += (tx - cx) * 0.14; cy += (ty - cy) * 0.14;
+    yx += (clamp(mx, 0.06, 0.94) - yx) * 0.07; yy += (clamp(my, 0.1, 0.9) - yy) * 0.07; place(); sizeBadge();
     apply();
     raf = requestAnimationFrame(loop);
   };
@@ -67,6 +79,7 @@
   card.addEventListener("click", (e) => { if (!e.target.closest("a")) toggle(); });
   card.addEventListener("keydown", (e) => { if (e.target === card && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); toggle(); } });
 
-  apply();
+  apply(); place(); sizeBadge();
+  addEventListener("resize", sizeBadge);
   start();
 })();
