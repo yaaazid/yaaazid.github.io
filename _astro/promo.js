@@ -78,8 +78,8 @@
       .pb-typing, .pb-say { overflow: hidden; }
       .pb-typing::before, .pb-say::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: -1;
         background: linear-gradient(180deg, rgb(255 255 255 / 55%), rgb(255 255 255 / 0%) 55%); }
-      .pb-say2 { display: flex; align-items: center; gap: .5rem; overflow: visible; color: #1f48c9; text-decoration: underline; text-decoration-style: dotted; text-underline-offset: 4px; }
-      .pb-say2 svg { flex: none; animation: pb-tap 1.2s ease-in-out infinite; }
+      .pb-say2 { overflow: visible; color: #1f48c9; text-decoration: underline; text-decoration-style: dotted; text-underline-offset: 4px; }
+      .pb-say2 svg { position: absolute; z-index: 2; right: -10px; bottom: -13px; width: 23px; height: 24px; filter: drop-shadow(0 2px 3px rgb(15 20 32 / 35%)); animation: pb-tap 1.2s ease-in-out infinite; }
       .pb-say2::after { content: ""; position: absolute; inset: -1px; border-radius: inherit; pointer-events: none; border: 2px solid rgb(31 72 201 / 55%); animation: pb-ring 1.4s ease-out infinite; }
     }
     @keyframes pb-tap { 0%, 55%, 100% { transform: translate(0, 0) scale(1); } 70% { transform: translate(-3px, -3px) scale(.82); } }
