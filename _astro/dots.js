@@ -113,7 +113,7 @@
     bead.innerHTML = "<i></i><i></i><i></i><i></i><b></b>"; badge = bead.querySelector("b");
     document.body.append(bead);
   }
-  const SNAP = "a, button, img, input, textarea, select, .card", SKIP = ".dock, .promo, .header, .dots-bead";
+  const SNAP = "a, button, img, input, textarea, select, .card", SKIP = ".dock, .promo, .header, .dots-bead, .portrait";
   // The box only appears on links, buttons, images and cards; elsewhere only the dots react.
   function pick(e) {
     const was = snapEl;
