@@ -94,7 +94,7 @@
       <span class="promo-av"><img src="/media/promo-avatar.webp" alt="" width="58" height="58"></span>
       <span class="promo-tx"><b>Got a project?</b><span><i></i>Open for projects</span></span>
       <span class="promo-go"><span>Start a project</span></span>
-      <span class="pb pb-typing" aria-hidden="true"><i></i><i></i><i></i></span><span class="pb pb-say">Got a project?</span>
+      <span class="pb pb-typing" aria-hidden="true"><i></i><i></i><i></i></span><span class="pb pb-say">Got a project?</span><span class="pb pb-say pb-say2">Open this link</span>
     </a>
     <button class="promo-x" type="button" aria-label="Dismiss">×</button>`;
   document.body.append(a);
@@ -132,20 +132,24 @@
 
   // Every screen: only the avatar shows. It "types" (three dots), then says "Got a project?", then rests, and repeats.
   const mq = matchMedia("all");
-  const T = a.querySelector(".pb-typing"), S = a.querySelector(".pb-say");
+  const T = a.querySelector(".pb-typing"), S = a.querySelector(".pb-say"), S2 = a.querySelector(".pb-say2");
+  const all = [T, S, S2], only = (el) => all.forEach((x) => x.classList.toggle("show", x === el));
   let loop = 0, step = 0;
+  // rest, dots, "Got a project?", dots, "Open this link", then around again
   const seq = [
-    [() => { T.classList.remove("show"); S.classList.remove("show"); }, 1500],
-    [() => T.classList.add("show"), 1900],
-    [() => { T.classList.remove("show"); S.classList.add("show"); }, 4200],
-    [() => S.classList.remove("show"), 1000],
+    [() => only(null), 1300],
+    [() => only(T), 1700],
+    [() => only(S), 3000],
+    [() => only(T), 1700],
+    [() => only(S2), 3600],
+    [() => only(null), 1000],
   ];
   const tick = () => { const [fn, wait] = seq[step]; fn(); step = (step + 1) % seq.length; loop = setTimeout(tick, wait); };
   const sync = () => {
     clearTimeout(loop); step = 0;
-    T.classList.remove("show"); S.classList.remove("show");
+    only(null);
     if (!mq.matches) return;
-    if (reduce) S.classList.add("show"); else tick();
+    if (reduce) only(S); else tick();
   };
   mq.addEventListener("change", sync);
   a.addEventListener("promo-close", () => clearTimeout(loop));
