@@ -64,7 +64,7 @@
       .pb.show { opacity: 1; transform: none; }
       .pb-typing { display: flex; gap: 5px; padding: 13px 15px; border-radius: 18px 18px 4px 18px;
         border: 1px solid rgb(255 255 255 / 65%);
-        background: linear-gradient(135deg, rgb(255 255 255 / 40%), rgb(255 255 255 / 20%) 50%, rgb(255 255 255 / 32%));
+        background: linear-gradient(135deg, rgb(255 255 255 / 80%), rgb(255 255 255 / 66%) 50%, rgb(255 255 255 / 74%));
         -webkit-backdrop-filter: blur(26px) saturate(2.2) brightness(1.05); backdrop-filter: blur(26px) saturate(2.2) brightness(1.05);
         box-shadow: 0 14px 34px rgb(15 20 32 / 18%), 0 0 0 1px rgb(15 20 32 / 7%), inset 0 1.5px 1px rgb(255 255 255 / 95%), inset 0 -1.5px 2px rgb(255 255 255 / 55%), inset 0 0 16px rgb(255 255 255 / 40%); }
       .pb-typing i { width: 7px; height: 7px; border-radius: 50%; background: #0f1420; opacity: .35; animation: pb-dot 1s infinite; }
@@ -72,7 +72,7 @@
     .pb-typing i:nth-child(2) { animation-delay: .15s; } .pb-typing i:nth-child(3) { animation-delay: .3s; }
       .pb-say { white-space: nowrap; padding: .62rem 1rem; border-radius: 18px 18px 4px 18px; font-weight: 600; font-size: .92rem; color: #0f1420;
         border: 1px solid rgb(255 255 255 / 65%);
-        background: linear-gradient(135deg, rgb(255 255 255 / 40%), rgb(255 255 255 / 20%) 50%, rgb(255 255 255 / 32%));
+        background: linear-gradient(135deg, rgb(255 255 255 / 80%), rgb(255 255 255 / 66%) 50%, rgb(255 255 255 / 74%));
         -webkit-backdrop-filter: blur(26px) saturate(2.2) brightness(1.05); backdrop-filter: blur(26px) saturate(2.2) brightness(1.05);
         box-shadow: 0 14px 34px rgb(15 20 32 / 18%), 0 0 0 1px rgb(15 20 32 / 7%), inset 0 1.5px 1px rgb(255 255 255 / 95%), inset 0 -1.5px 2px rgb(255 255 255 / 55%), inset 0 0 16px rgb(255 255 255 / 40%); }
       .pb-typing, .pb-say { overflow: hidden; }
