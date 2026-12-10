@@ -63,14 +63,18 @@
         opacity: 0; transform: scale(.4); pointer-events: none; transition: opacity .25s ease, transform .4s cubic-bezier(.2,1.4,.4,1); }
       .pb.show { opacity: 1; transform: none; }
       .pb-typing { display: flex; gap: 5px; padding: 13px 15px; border-radius: 18px 18px 4px 18px;
-        background: linear-gradient(135deg, rgb(52 62 90 / 94%), rgb(14 18 30 / 96%));
-        box-shadow: 0 8px 20px -6px rgb(15 20 32 / 45%), inset 6px 0 8px -5px rgb(40 140 255), inset -6px 0 8px -5px rgb(255 60 170); }
-      .pb-typing i { width: 7px; height: 7px; border-radius: 50%; background: #fff; opacity: .35; animation: pb-dot 1s infinite; }
+        border: 1px solid rgb(255 255 255 / 65%);
+        background: linear-gradient(135deg, rgb(255 255 255 / 58%), rgb(255 255 255 / 42%) 50%, rgb(255 255 255 / 50%));
+        -webkit-backdrop-filter: blur(14px) saturate(1.9); backdrop-filter: blur(14px) saturate(1.9);
+        box-shadow: 0 12px 32px rgb(15 20 32 / 16%), 0 0 0 1px rgb(15 20 32 / 6%), inset 0 1px 1px rgb(255 255 255 / 90%), inset 6px 0 8px -5px rgb(40 140 255), inset -6px 0 8px -5px rgb(255 60 170), inset 0 2px 3px -2px rgb(40 230 170 / 90%), inset 0 -2px 3px -2px rgb(255 170 30 / 90%); }
+      .pb-typing i { width: 7px; height: 7px; border-radius: 50%; background: #0f1420; opacity: .35; animation: pb-dot 1s infinite; }
       @media (hover: hover) { .promo-av { transition: transform .3s cubic-bezier(.2,1.4,.4,1); } .promo:hover .promo-av { transform: scale(1.07); } }
     .pb-typing i:nth-child(2) { animation-delay: .15s; } .pb-typing i:nth-child(3) { animation-delay: .3s; }
       .pb-say { white-space: nowrap; padding: .62rem 1rem; border-radius: 18px 18px 4px 18px; font-weight: 600; font-size: .92rem; color: #0f1420;
-        background: rgb(255 255 255 / 92%); border: 1px solid rgb(255 255 255 / 80%);
-        box-shadow: 0 10px 26px -8px rgb(15 20 32 / 35%), 0 0 0 1px rgb(15 20 32 / 6%), inset 6px 0 8px -5px rgb(40 140 255), inset -6px 0 8px -5px rgb(255 60 170); }
+        border: 1px solid rgb(255 255 255 / 65%);
+        background: linear-gradient(135deg, rgb(255 255 255 / 58%), rgb(255 255 255 / 42%) 50%, rgb(255 255 255 / 50%));
+        -webkit-backdrop-filter: blur(14px) saturate(1.9); backdrop-filter: blur(14px) saturate(1.9);
+        box-shadow: 0 12px 32px rgb(15 20 32 / 16%), 0 0 0 1px rgb(15 20 32 / 6%), inset 0 1px 1px rgb(255 255 255 / 90%), inset 6px 0 8px -5px rgb(40 140 255), inset -6px 0 8px -5px rgb(255 60 170), inset 0 2px 3px -2px rgb(40 230 170 / 90%), inset 0 -2px 3px -2px rgb(255 170 30 / 90%); }
     }
     @keyframes pb-dot { 0%, 60%, 100% { opacity: .35; transform: none; } 30% { opacity: 1; transform: translateY(-3px); } }
     @media print { .promo { display: none; } }
