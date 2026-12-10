@@ -54,6 +54,24 @@
     @media (max-width: 1100px) { .promo { bottom: calc(max(1rem, env(safe-area-inset-bottom)) + 4.6rem); } }
     @media (max-width: 420px) { .promo-av { width: 50px; height: 50px; } .promo-tx span { display: none; } }
     @media (prefers-reduced-motion: reduce) { .promo.in, .promo.off { transition: none; } }
+    .pb { display: none; }
+    @media (max-width: 700px) {
+      .promo { width: auto; padding: 0; gap: 0; border-radius: 50%; }
+      .promo-glass, .promo-tx, .promo-go { display: none; }
+      .promo-av { width: 58px; height: 58px; box-shadow: 0 8px 20px -6px rgb(15 20 32 / 45%), 0 0 0 2px #fff; }
+      .pb { display: block; position: absolute; z-index: 1; right: calc(100% + 10px); bottom: 9px; transform-origin: 100% 100%;
+        opacity: 0; transform: scale(.4); pointer-events: none; transition: opacity .25s ease, transform .4s cubic-bezier(.2,1.4,.4,1); }
+      .pb.show { opacity: 1; transform: none; }
+      .pb-typing { display: flex; gap: 5px; padding: 13px 15px; border-radius: 18px 18px 4px 18px;
+        background: linear-gradient(135deg, rgb(52 62 90 / 94%), rgb(14 18 30 / 96%));
+        box-shadow: 0 8px 20px -6px rgb(15 20 32 / 45%), inset 6px 0 8px -5px rgb(40 140 255), inset -6px 0 8px -5px rgb(255 60 170); }
+      .pb-typing i { width: 7px; height: 7px; border-radius: 50%; background: #fff; opacity: .35; animation: pb-dot 1s infinite; }
+      .pb-typing i:nth-child(2) { animation-delay: .15s; } .pb-typing i:nth-child(3) { animation-delay: .3s; }
+      .pb-say { white-space: nowrap; padding: .62rem 1rem; border-radius: 18px 18px 4px 18px; font-weight: 600; font-size: .92rem; color: #0f1420;
+        background: rgb(255 255 255 / 92%); border: 1px solid rgb(255 255 255 / 80%);
+        box-shadow: 0 10px 26px -8px rgb(15 20 32 / 35%), 0 0 0 1px rgb(15 20 32 / 6%), inset 6px 0 8px -5px rgb(40 140 255), inset -6px 0 8px -5px rgb(255 60 170); }
+    }
+    @keyframes pb-dot { 0%, 60%, 100% { opacity: .35; transform: none; } 30% { opacity: 1; transform: translateY(-3px); } }
     @media print { .promo { display: none; } }
   `;
   document.head.append(css);
@@ -68,6 +86,7 @@
       <span class="promo-av"><img src="/media/promo-avatar.webp" alt="" width="58" height="58"></span>
       <span class="promo-tx"><b>Got a project?</b><span><i></i>Open for projects</span></span>
       <span class="promo-go"><span>Start a project</span></span>
+      <span class="pb pb-typing" aria-hidden="true"><i></i><i></i><i></i></span><span class="pb pb-say">Got a project?</span>
     </a>
     <button class="promo-x" type="button" aria-label="Dismiss">×</button>`;
   document.body.append(a);
@@ -103,12 +122,33 @@
     setTimeout(() => a.remove(), 300);
   });
 
+  // Phone: only the avatar shows. It "types" (three dots), then says "Got a project?", then rests, and repeats.
+  const mq = matchMedia("(max-width: 700px)");
+  const T = a.querySelector(".pb-typing"), S = a.querySelector(".pb-say");
+  let loop = 0, step = 0;
+  const seq = [
+    [() => { T.classList.remove("show"); S.classList.remove("show"); }, 1500],
+    [() => T.classList.add("show"), 1900],
+    [() => { T.classList.remove("show"); S.classList.add("show"); }, 4200],
+    [() => S.classList.remove("show"), 1000],
+  ];
+  const tick = () => { const [fn, wait] = seq[step]; fn(); step = (step + 1) % seq.length; loop = setTimeout(tick, wait); };
+  const sync = () => {
+    clearTimeout(loop); step = 0;
+    T.classList.remove("show"); S.classList.remove("show");
+    if (!mq.matches) return;
+    if (reduce) S.classList.add("show"); else tick();
+  };
+  mq.addEventListener("change", sync);
+  a.addEventListener("promo-close", () => clearTimeout(loop));
+
   const show = () => {
     if (!seen) a.classList.add("in");
     requestAnimationFrame(() => requestAnimationFrame(() => a.classList.add("on")));
     setTimeout(() => a.classList.remove("in"), 900); // no transitions left running while the page scrolls
     try { sessionStorage.setItem(SEEN, "1"); } catch {}
     addVideo();
+    sync();
   };
   const start = () => setTimeout(show, seen ? 0 : 2200);
   if (document.readyState === "complete") start(); else addEventListener("load", start, { once: true });
