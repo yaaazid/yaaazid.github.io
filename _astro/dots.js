@@ -15,7 +15,7 @@
       -webkit-backdrop-filter: blur(2px) saturate(2); backdrop-filter: blur(2px) saturate(2);
       box-shadow: 0 10px 22px -4px rgb(15 20 32 / 30%), 0 0 0 1px rgb(255 255 255 / 70%), inset 0 2px 2px rgb(255 255 255 / 95%), inset 0 -2px 4px rgb(255 255 255 / 60%),
         inset 0 0 10px rgb(255 255 255 / 45%), inset 7px 0 9px -4px rgb(40 140 255), inset -7px 0 9px -4px rgb(255 60 170), inset 0 5px 7px -3px rgb(40 230 170 / 90%), inset 0 -5px 7px -3px rgb(255 170 30 / 90%);
-      transition: opacity .25s; }
+      transition: opacity .3s ease .08s; will-change: transform; }
     .dots-bead::before { content: ""; position: absolute; left: 16%; top: 8%; width: 58%; height: 34%; border-radius: 50%; background: linear-gradient(180deg, rgb(255 255 255 / 90%), rgb(255 255 255 / 0%)); }
     .dots-bead::after { content: ""; position: absolute; right: 14%; bottom: 8%; width: 40%; height: 16%; border-radius: 50%; background: linear-gradient(0deg, rgb(255 255 255 / 70%), rgb(255 255 255 / 0%)); }
     .dots-bead.on { opacity: 1; }`;
@@ -35,15 +35,29 @@
     need();
   }
 
-  const pointer = { x: -999, y: -999, tx: -999, ty: -999, k: 0, goal: 0 };
+  const pointer = { x: -999, y: -999, tx: -999, ty: -999, vx: 0, vy: 0, k: 0, goal: 0, stretch: 0, angle: 0, lift: 0, down: 0 };
+  let lastT = 0;
   let raf = 0, idle = 0;
   const need = () => { if (!raf) raf = requestAnimationFrame(draw); };
 
   function draw() {
     raf = 0;
-    pointer.x += (pointer.tx - pointer.x) * 0.28;
-    pointer.y += (pointer.ty - pointer.y) * 0.28;
+    // The bead trails the pointer on a spring (a little lag and overshoot), like the dock's glass bubble.
+    const now = performance.now();
+    const dt = Math.min((now - (lastT || now - 16)) / 1000, 0.05);
+    lastT = now;
+    for (let left = dt; left > 0; left -= 0.004) {
+      const h = Math.min(left, 0.004);
+      pointer.vx += ((pointer.tx - pointer.x) * 210 - pointer.vx * 19) * h;
+      pointer.vy += ((pointer.ty - pointer.y) * 210 - pointer.vy * 19) * h;
+      pointer.x += pointer.vx * h;
+      pointer.y += pointer.vy * h;
+    }
     pointer.k += (pointer.goal - pointer.k) * 0.14;
+    const speed = Math.hypot(pointer.vx, pointer.vy);
+    pointer.stretch += (Math.min(speed / 2400, 0.5) - pointer.stretch) * 0.25;   // jelly stretch grows with speed
+    if (speed > 60) pointer.angle = Math.atan2(pointer.vy, pointer.vx);
+    pointer.lift += ((pointer.down ? 1 : 0) - pointer.lift) * 0.2;                  // swells while pressed
     const r = page.getBoundingClientRect();
     const shift = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--dot-shift")) || 0;
     const ox = ((r.left % STEP) + STEP) % STEP + 1, oy = ((r.top + shift) % STEP + STEP) % STEP + 1;
@@ -66,8 +80,11 @@
         ctx.beginPath(); ctx.arc(x, y, rad, 0, 6.2832); ctx.fill();
       }
     }
-    if (bead) { bead.style.transform = `translate(${pointer.x}px, ${pointer.y}px)`; }
-    if (live || Math.abs(pointer.tx - pointer.x) > 0.5 || Math.abs(pointer.ty - pointer.y) > 0.5) need();
+    if (bead) {
+      const grow = 1 + 0.45 * pointer.lift + 0.12 * pointer.stretch, st = pointer.stretch;
+      bead.style.transform = `translate(${pointer.x}px, ${pointer.y}px) rotate(${pointer.angle}rad) scale(${(1 + st * 1.2) * grow}, ${(1 - st * 0.45) * grow}) rotate(${-pointer.angle}rad)`;
+    }
+    if (live || Math.abs(pointer.tx - pointer.x) > 0.3 || Math.abs(pointer.ty - pointer.y) > 0.3 || Math.hypot(pointer.vx, pointer.vy) > 8 || pointer.stretch > 0.004 || pointer.lift > 0.004 || (pointer.down === 0 && pointer.lift > 0)) need();
   }
 
   let bead = null;
@@ -93,7 +110,7 @@
   }
   function aim(e) {
     if (reduce) return;
-    if (pointer.k < 0.02) { pointer.x = e.clientX; pointer.y = e.clientY; }
+    if (pointer.k < 0.02) { pointer.x = e.clientX; pointer.y = e.clientY; pointer.vx = pointer.vy = 0; }
     pointer.tx = e.clientX; pointer.ty = e.clientY; pointer.goal = 1;
     if (bead && e.pointerType === "mouse") bead.classList.add("on");
     clearTimeout(idle);
@@ -101,9 +118,9 @@
     need();
   }
   addEventListener("pointermove", aim, { passive: true });
-  addEventListener("pointerdown", aim, { passive: true });
+  addEventListener("pointerdown", (e) => { aim(e); if (e.pointerType === "mouse") { pointer.down = 1; need(); } }, { passive: true });
   document.documentElement.addEventListener("pointerleave", () => { pointer.goal = 0; if (bead) bead.classList.remove("on"); need(); });
-  addEventListener("pointerup", (e) => { if (e.pointerType !== "mouse") { clearTimeout(idle); idle = setTimeout(() => { pointer.goal = 0; need(); }, 350); } });
+  addEventListener("pointerup", (e) => { if (pointer.down) { pointer.down = 0; need(); } if (e.pointerType !== "mouse") { clearTimeout(idle); idle = setTimeout(() => { pointer.goal = 0; need(); }, 350); } });
   addEventListener("scroll", need, { passive: true });
   addEventListener("resize", size);
   new ResizeObserver(need).observe(page);
