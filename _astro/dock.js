@@ -6,7 +6,7 @@
   const links = [...list.querySelectorAll("a")];
   const current = links.find((a) => a.getAttribute("aria-current") === "page");
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const coarse = matchMedia("(pointer: coarse)").matches; // phones: skip the expensive blur-lens and bar swell
+  const coarse = matchMedia("(pointer: coarse)").matches; // phones: lighter lens (one displacement pass) and no bar swell
 
   const icons = {
     H: '<path d="M3 11 12 3.5 21 11M5.5 9.5V20h5v-5.5h3V20h5V9.5"/>',
@@ -28,7 +28,7 @@
 
   // Edge refraction with a slight colour split. Only Chromium bends a backdrop through an SVG
   // filter; other browsers keep the clear glass capsule and the enlarged icon.
-  const bends = !coarse && /Chrome\//.test(navigator.userAgent) && CSS.supports("backdrop-filter", "url(#dock-lens)");
+  const bends = /Chrome\//.test(navigator.userAgent) && CSS.supports("backdrop-filter", "url(#dock-lens)");
   let map = null;
   if (bends) {
     const channel = (name, scale, row) =>
@@ -101,8 +101,8 @@
     const stretch = Math.max(-0.12, spot.s);
     const w = (spot.w + 18 * spot.t) * (1 + stretch);
     const h = (b.h + 30 * spot.t) * (1 - stretch * 0.4);
-    if (coarse) {
-      // Phones: the capsule keeps its resting size and only moves/scales (compositor work, no layout or repaint per frame).
+    if (coarse && !bends) {
+      // Phones without the lens: the capsule keeps its resting size and only moves/scales (compositor work, no layout or repaint per frame).
       if (pill._w !== b.w || pill._h !== b.h) { pill.style.width = `${b.w}px`; pill.style.height = `${b.h}px`; pill._w = b.w; pill._h = b.h; }
       pill.style.transform = `translate(${spot.x - b.w / 2}px, ${b.y}px) scale(${w / b.w}, ${h / b.h})`;
     } else {
