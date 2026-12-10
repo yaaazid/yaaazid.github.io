@@ -5,7 +5,7 @@
   if (!page) return;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
-  const STEP = 24, REACH = 150, PUSH = 26;
+  const STEP = 24, REACH = 84, PUSH = 11;
 
   const hide = document.createElement("style");
   hide.textContent = `.canvas::before, .hero::before, .page-head::before { background-image: none !important; }
@@ -74,7 +74,7 @@
           if (d < REACH && d > 0.01) {
             const t = (1 - d / REACH) ** 2 * pointer.k;
             x += (dx / d) * t * PUSH; y += (dy / d) * t * PUSH;
-            rad = 1.15 + t * 3;
+            rad = 1.15 + t * 1.6;
             ctx.fillStyle = "#2556e0"; ctx.globalAlpha = 0.17 + t * 0.6;
           }
         }
