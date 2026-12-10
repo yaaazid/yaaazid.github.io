@@ -1,6 +1,6 @@
 (() => {
   // The dotted page background, drawn on a canvas so the dots can react to the cursor / finger:
-  // near it they push outwards, grow and turn blue. A selection box follows the mouse and snaps onto links, buttons and cards.
+  // near it they push outwards, grow and turn blue. A selection box appears on links, buttons, images and cards.
   const page = document.querySelector(".canvas");
   if (!page) return;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -83,7 +83,7 @@
     }
     if (bead) {
       // Selection box: springs towards the element under the mouse (or a small free box around the pointer).
-      let t = { cx: pointer.tx, cy: pointer.ty, w: 60, h: 38 };
+      let t = box.t;
       if (snapEl && snapEl.isConnected) {
         const q = snapEl.getBoundingClientRect();
         t = { cx: q.left + q.width / 2, cy: q.top + q.height / 2, w: q.width + 8, h: q.height + 8 };
@@ -106,7 +106,7 @@
     if (boxBusy || live || Math.abs(pointer.tx - pointer.x) > 0.3 || Math.abs(pointer.ty - pointer.y) > 0.3 || Math.hypot(pointer.vx, pointer.vy) > 8 || pointer.stretch > 0.004 || pointer.lift > 0.004 || (pointer.down === 0 && pointer.lift > 0)) need();
   }
 
-  let bead = null, badge = null, snapEl = null;
+  let bead = null, badge = null, snapEl = null, lastMouse = null;
   const box = { cx: -999, cy: -999, w: 60, h: 38, v: { cx: 0, cy: 0, w: 0, h: 0 }, t: { cx: 0, cy: 0, w: 60, h: 38 }, label: "" };
   if (fine && !reduce) {
     bead = document.createElement("div"); bead.className = "dots-bead"; bead.setAttribute("aria-hidden", "true");
@@ -114,30 +114,41 @@
     document.body.append(bead);
   }
   const SNAP = "a, button, img, input, textarea, select, .card", SKIP = ".dock, .promo, .header, .dots-bead";
+  // The box only appears on links, buttons, images and cards; elsewhere only the dots react.
   function pick(e) {
+    const was = snapEl;
     snapEl = null;
     const el = e.target instanceof Element ? e.target : null;
-    if (!el || el.closest(SKIP)) return;
-    const t = el.closest(SNAP);
-    if (!t) return;
-    const q = t.getBoundingClientRect();
-    if (q.width > 8 && q.width <= 700 && q.height <= 420) snapEl = t;
+    const t = el && !el.closest(SKIP) ? el.closest(SNAP) : null;
+    if (t) {
+      const q = t.getBoundingClientRect();
+      if (q.width > 8 && q.width <= 700 && q.height <= 420) snapEl = t;
+    }
+    if (!bead) return;
+    if (snapEl) {
+      if (!was && !bead.classList.contains("on")) {   // first contact: appear right on the element
+        const q = snapEl.getBoundingClientRect();
+        Object.assign(box, { cx: q.left + q.width / 2, cy: q.top + q.height / 2, w: q.width + 8, h: q.height + 8 });
+        Object.assign(box.v, { cx: 0, cy: 0, w: 0, h: 0 });
+      }
+      bead.classList.add("on");
+    } else bead.classList.remove("on");
+    need();
   }
   function aim(e) {
     if (reduce) return;
     if (pointer.k < 0.02) { pointer.x = e.clientX; pointer.y = e.clientY; pointer.vx = pointer.vy = 0; }
-    if (bead && e.pointerType === "mouse") { if (pointer.k < 0.02) { box.cx = e.clientX; box.cy = e.clientY; box.v.cx = box.v.cy = 0; } pick(e); }
+    if (bead && e.pointerType === "mouse") { lastMouse = e; pick(e); }
     pointer.tx = e.clientX; pointer.ty = e.clientY; pointer.goal = 1;
-    if (bead && e.pointerType === "mouse") bead.classList.add("on");
     clearTimeout(idle);
     if (e.pointerType !== "mouse") idle = setTimeout(() => { pointer.goal = 0; need(); }, 700);
     need();
   }
   addEventListener("pointermove", aim, { passive: true });
   addEventListener("pointerdown", (e) => { aim(e); if (e.pointerType === "mouse") { pointer.down = 1; if (bead) bead.classList.add("down"); need(); } }, { passive: true });
-  document.documentElement.addEventListener("pointerleave", () => { pointer.goal = 0; if (bead) bead.classList.remove("on"); need(); });
+  document.documentElement.addEventListener("pointerleave", () => { pointer.goal = 0; snapEl = null; if (bead) bead.classList.remove("on"); need(); });
   addEventListener("pointerup", (e) => { if (pointer.down) { pointer.down = 0; if (bead) bead.classList.remove("down"); need(); } if (e.pointerType !== "mouse") { clearTimeout(idle); idle = setTimeout(() => { pointer.goal = 0; need(); }, 350); } });
-  addEventListener("scroll", need, { passive: true });
+  addEventListener("scroll", () => { if (bead && lastMouse) pick({ target: document.elementFromPoint(lastMouse.clientX, lastMouse.clientY) }); need(); }, { passive: true });
   addEventListener("resize", size);
   new ResizeObserver(need).observe(page);
   size();
