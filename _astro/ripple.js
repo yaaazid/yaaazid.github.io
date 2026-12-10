@@ -1,16 +1,14 @@
 (() => {
-  // "View my work" button: blue liquid glass, and a ripple that spreads from the point you touch.
+  // "View my work" button: solid blue, and a ripple that spreads from the point you touch.
   const btn = [...document.querySelectorAll("main a.btn")].find((a) => /view my work/i.test(a.textContent));
   if (!btn) return;
   btn.classList.add("gb");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const css = document.createElement("style");
   css.textContent = `
-    .btn.gb { --bg: transparent; overflow: hidden; color: #fff; border-color: rgb(255 255 255 / 55%);
-      background: linear-gradient(135deg, rgb(64 114 246 / 92%), rgb(26 58 186 / 95%));
-      -webkit-backdrop-filter: blur(10px) saturate(1.8); backdrop-filter: blur(10px) saturate(1.8);
-      box-shadow: 0 12px 30px -8px rgb(37 86 224 / 60%), inset 0 1.5px 1px rgb(255 255 255 / 70%); }
-    .btn.gb:hover { border-color: rgb(255 255 255 / 70%); color: #fff; }
+    .btn.gb { --bg: var(--accent, #2556e0); overflow: hidden; color: #fff; border-color: transparent; background: var(--accent, #2556e0);
+      -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: 0 12px 30px -8px rgb(37 86 224 / 55%); }
+    .btn.gb:hover { border-color: transparent; color: #fff; }
     .btn.gb::after { display: none; }
     .rp-ring { position: fixed; z-index: 60; width: 320px; height: 320px; margin: -160px 0 0 -160px; border-radius: 50%; pointer-events: none; transform: scale(.08); opacity: 0;
       border: 2px solid rgb(255 255 255 / 90%); background: radial-gradient(circle, rgb(255 255 255 / 0%) 58%, rgb(110 165 255 / 40%) 100%);
