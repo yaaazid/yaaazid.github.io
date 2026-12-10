@@ -35,7 +35,7 @@
       `<feDisplacementMap in="SourceGraphic" in2="map" scale="${scale}" xChannelSelector="R" yChannelSelector="G"/>
        <feColorMatrix type="matrix" values="${row}" result="${name}"/>`;
     // Phones get a single displacement (one pass instead of three), so the bubble can follow a finger at full speed.
-    const light = matchMedia("(pointer: coarse)").matches;
+    const light = false;
     document.body.insertAdjacentHTML("beforeend", `<svg width="0" height="0" style="position:absolute" aria-hidden="true">
       <filter id="dock-lens" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
         <feImage result="map" x="0" y="0" preserveAspectRatio="none"/>
@@ -171,7 +171,7 @@
     lift(glass);
     run();
   }
-  function engage(on) { dock.classList.toggle("engaged", on && !reduced && !coarse); }
+  function engage(on) { dock.classList.toggle("engaged", on && !reduced); }
   function rest() {
     clearTimeout(timer);
     engage(false);
