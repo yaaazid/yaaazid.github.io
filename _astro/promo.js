@@ -55,7 +55,7 @@
     @media (max-width: 420px) { .promo-av { width: 50px; height: 50px; } .promo-tx span { display: none; } }
     @media (prefers-reduced-motion: reduce) { .promo.in, .promo.off { transition: none; } }
     .pb { display: none; }
-    @media (max-width: 700px) {
+    @media all {
       .promo { width: auto; padding: 0; gap: 0; border-radius: 50%; }
       .promo-glass, .promo-tx, .promo-go { display: none; }
       .promo-av { width: 58px; height: 58px; box-shadow: 0 8px 20px -6px rgb(15 20 32 / 45%), 0 0 0 2px #fff; }
@@ -66,7 +66,8 @@
         background: linear-gradient(135deg, rgb(52 62 90 / 94%), rgb(14 18 30 / 96%));
         box-shadow: 0 8px 20px -6px rgb(15 20 32 / 45%), inset 6px 0 8px -5px rgb(40 140 255), inset -6px 0 8px -5px rgb(255 60 170); }
       .pb-typing i { width: 7px; height: 7px; border-radius: 50%; background: #fff; opacity: .35; animation: pb-dot 1s infinite; }
-      .pb-typing i:nth-child(2) { animation-delay: .15s; } .pb-typing i:nth-child(3) { animation-delay: .3s; }
+      @media (hover: hover) { .promo-av { transition: transform .3s cubic-bezier(.2,1.4,.4,1); } .promo:hover .promo-av { transform: scale(1.07); } }
+    .pb-typing i:nth-child(2) { animation-delay: .15s; } .pb-typing i:nth-child(3) { animation-delay: .3s; }
       .pb-say { white-space: nowrap; padding: .62rem 1rem; border-radius: 18px 18px 4px 18px; font-weight: 600; font-size: .92rem; color: #0f1420;
         background: rgb(255 255 255 / 92%); border: 1px solid rgb(255 255 255 / 80%);
         box-shadow: 0 10px 26px -8px rgb(15 20 32 / 35%), 0 0 0 1px rgb(15 20 32 / 6%), inset 6px 0 8px -5px rgb(40 140 255), inset -6px 0 8px -5px rgb(255 60 170); }
@@ -122,8 +123,8 @@
     setTimeout(() => a.remove(), 300);
   });
 
-  // Phone: only the avatar shows. It "types" (three dots), then says "Got a project?", then rests, and repeats.
-  const mq = matchMedia("(max-width: 700px)");
+  // Every screen: only the avatar shows. It "types" (three dots), then says "Got a project?", then rests, and repeats.
+  const mq = matchMedia("all");
   const T = a.querySelector(".pb-typing"), S = a.querySelector(".pb-say");
   let loop = 0, step = 0;
   const seq = [
