@@ -1,6 +1,6 @@
 (() => {
   // The dotted page background, drawn on a canvas so the dots can react to the cursor / finger:
-  // near it they push outwards, grow and turn blue. A small glass bead follows the mouse.
+  // near it they push outwards, grow and turn blue. A selection box follows the mouse and snaps onto links, buttons and cards.
   const page = document.querySelector(".canvas");
   if (!page) return;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -10,14 +10,15 @@
   const hide = document.createElement("style");
   hide.textContent = `.canvas::before, .hero::before, .page-head::before { background-image: none !important; }
     .canvas main > section:not(.hero), .canvas > footer { background-image: none !important; }
-    .dots-bead { position: fixed; z-index: 40; left: 0; top: 0; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; pointer-events: none; opacity: 0;
-      background: radial-gradient(circle at 50% 38%, rgb(255 255 255 / 10%), rgb(255 255 255 / 26%) 70%, rgb(255 255 255 / 44%));
-      -webkit-backdrop-filter: blur(2px) saturate(2); backdrop-filter: blur(2px) saturate(2);
-      box-shadow: 0 10px 22px -4px rgb(15 20 32 / 30%), 0 0 0 1px rgb(255 255 255 / 70%), inset 0 2px 2px rgb(255 255 255 / 95%), inset 0 -2px 4px rgb(255 255 255 / 60%),
-        inset 0 0 10px rgb(255 255 255 / 45%), inset 7px 0 9px -4px rgb(40 140 255), inset -7px 0 9px -4px rgb(255 60 170), inset 0 5px 7px -3px rgb(40 230 170 / 90%), inset 0 -5px 7px -3px rgb(255 170 30 / 90%);
-      transition: opacity .3s ease .08s; will-change: transform; }
-    .dots-bead::before { content: ""; position: absolute; left: 16%; top: 8%; width: 58%; height: 34%; border-radius: 50%; background: linear-gradient(180deg, rgb(255 255 255 / 90%), rgb(255 255 255 / 0%)); }
-    .dots-bead::after { content: ""; position: absolute; right: 14%; bottom: 8%; width: 40%; height: 16%; border-radius: 50%; background: linear-gradient(0deg, rgb(255 255 255 / 70%), rgb(255 255 255 / 0%)); }
+    .dots-bead { position: fixed; z-index: 40; left: 0; top: 0; width: 0; height: 0; box-sizing: border-box; pointer-events: none; opacity: 0;
+      border: 1.5px solid #2556e0; background: rgb(37 86 224 / 7%);
+      transition: opacity .25s ease, background .2s ease; will-change: transform; }
+    .dots-bead.down { background: rgb(37 86 224 / 18%); }
+    .dots-bead i { position: absolute; width: 9px; height: 9px; box-sizing: border-box; background: #fff; border: 1.5px solid #2556e0; }
+    .dots-bead i:nth-of-type(1) { left: -6px; top: -6px; } .dots-bead i:nth-of-type(2) { right: -6px; top: -6px; }
+    .dots-bead i:nth-of-type(3) { left: -6px; bottom: -6px; } .dots-bead i:nth-of-type(4) { right: -6px; bottom: -6px; }
+    .dots-bead b { position: absolute; left: 50%; top: calc(100% + 10px); transform: translateX(-50%); background: #dcff5c; color: #111; font: 700 11px/1 system-ui, sans-serif;
+      padding: 5px 8px; border-radius: 6px; white-space: nowrap; }
     .dots-bead.on { opacity: 1; }`;
   document.head.append(hide);
 
@@ -81,36 +82,51 @@
       }
     }
     if (bead) {
-      const grow = 1 + 0.45 * pointer.lift + 0.12 * pointer.stretch, st = pointer.stretch;
-      bead.style.transform = `translate(${pointer.x}px, ${pointer.y}px) rotate(${pointer.angle}rad) scale(${(1 + st * 1.2) * grow}, ${(1 - st * 0.45) * grow}) rotate(${-pointer.angle}rad)`;
+      // Selection box: springs towards the element under the mouse (or a small free box around the pointer).
+      let t = { cx: pointer.tx, cy: pointer.ty, w: 60, h: 38 };
+      if (snapEl && snapEl.isConnected) {
+        const q = snapEl.getBoundingClientRect();
+        t = { cx: q.left + q.width / 2, cy: q.top + q.height / 2, w: q.width + 8, h: q.height + 8 };
+      }
+      for (let left = dt; left > 0; left -= 0.004) {
+        const h = Math.min(left, 0.004);
+        for (const [k, to] of [["cx", t.cx], ["cy", t.cy], ["w", t.w], ["h", t.h]]) {
+          box.v[k] += ((to - box[k]) * 300 - box.v[k] * 25) * h;
+          box[k] += box.v[k] * h;
+        }
+      }
+      box.t = t;
+      const w = Math.max(8, box.w), hh = Math.max(8, box.h);
+      bead.style.width = `${w}px`; bead.style.height = `${hh}px`;
+      bead.style.transform = `translate(${box.cx - w / 2}px, ${box.cy - hh / 2}px)`;
+      const label = `${Math.round(w)} × ${Math.round(hh)}`;
+      if (label !== box.label) { box.label = label; badge.textContent = label; }
     }
-    if (live || Math.abs(pointer.tx - pointer.x) > 0.3 || Math.abs(pointer.ty - pointer.y) > 0.3 || Math.hypot(pointer.vx, pointer.vy) > 8 || pointer.stretch > 0.004 || pointer.lift > 0.004 || (pointer.down === 0 && pointer.lift > 0)) need();
+    const boxBusy = bead && bead.classList.contains("on") && (Math.abs(box.t.cx - box.cx) + Math.abs(box.t.cy - box.cy) + Math.abs(box.t.w - box.w) + Math.abs(box.t.h - box.h) > 0.4 || Math.abs(box.v.cx) + Math.abs(box.v.cy) + Math.abs(box.v.w) + Math.abs(box.v.h) > 4 || snapEl);
+    if (boxBusy || live || Math.abs(pointer.tx - pointer.x) > 0.3 || Math.abs(pointer.ty - pointer.y) > 0.3 || Math.hypot(pointer.vx, pointer.vy) > 8 || pointer.stretch > 0.004 || pointer.lift > 0.004 || (pointer.down === 0 && pointer.lift > 0)) need();
   }
 
-  let bead = null;
+  let bead = null, badge = null, snapEl = null;
+  const box = { cx: -999, cy: -999, w: 60, h: 38, v: { cx: 0, cy: 0, w: 0, h: 0 }, t: { cx: 0, cy: 0, w: 60, h: 38 }, label: "" };
   if (fine && !reduce) {
-    bead = document.createElement("div"); bead.className = "dots-bead"; bead.setAttribute("aria-hidden", "true"); document.body.append(bead);
-    // Chromium can bend what is behind the glass through an SVG filter (thick-lens look); other browsers keep the blur.
-    if (/Chrome\//.test(navigator.userAgent) && CSS.supports("backdrop-filter", "url(#bead-lens)")) {
-      const N = 34, c = document.createElement("canvas"); c.width = c.height = N;
-      const g = c.getContext("2d"), im = g.createImageData(N, N), rad = N / 2, rim = 14;
-      for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
-        const dx = x + 0.5 - rad, dy = y + 0.5 - rad, len = Math.hypot(dx, dy) || 1;
-        const bend = Math.max(0, 1 - Math.max(0, rad - len) / rim) ** 2, i = (y * N + x) * 4;
-        im.data[i] = 128 - (dx / len) * bend * 127; im.data[i + 1] = 128 - (dy / len) * bend * 127; im.data[i + 2] = 128; im.data[i + 3] = 255;
-      }
-      g.putImageData(im, 0, 0);
-      const ch = (name, scale, row) => `<feDisplacementMap in="SourceGraphic" in2="map" scale="${scale}" xChannelSelector="R" yChannelSelector="G"/><feColorMatrix type="matrix" values="${row}" result="${name}"/>`;
-      document.body.insertAdjacentHTML("beforeend", `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="bead-lens" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
-        <feImage result="map" x="0" y="0" width="${N}" height="${N}" preserveAspectRatio="none" href="${c.toDataURL()}"/>
-        ${ch("r", 22, "1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0")}${ch("g", 19, "0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0")}${ch("b", 16, "0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0")}
-        <feComposite in="r" in2="g" operator="arithmetic" k2="1" k3="1" result="rg"/><feComposite in="rg" in2="b" operator="arithmetic" k2="1" k3="1"/></filter></svg>`);
-      bead.style.backdropFilter = "blur(1.5px) url(#bead-lens) saturate(2)";
-    }
+    bead = document.createElement("div"); bead.className = "dots-bead"; bead.setAttribute("aria-hidden", "true");
+    bead.innerHTML = "<i></i><i></i><i></i><i></i><b></b>"; badge = bead.querySelector("b");
+    document.body.append(bead);
+  }
+  const SNAP = "a, button, img, input, textarea, select, .card", SKIP = ".dock, .promo, .header, .dots-bead";
+  function pick(e) {
+    snapEl = null;
+    const el = e.target instanceof Element ? e.target : null;
+    if (!el || el.closest(SKIP)) return;
+    const t = el.closest(SNAP);
+    if (!t) return;
+    const q = t.getBoundingClientRect();
+    if (q.width > 8 && q.width <= 700 && q.height <= 420) snapEl = t;
   }
   function aim(e) {
     if (reduce) return;
     if (pointer.k < 0.02) { pointer.x = e.clientX; pointer.y = e.clientY; pointer.vx = pointer.vy = 0; }
+    if (bead && e.pointerType === "mouse") { if (pointer.k < 0.02) { box.cx = e.clientX; box.cy = e.clientY; box.v.cx = box.v.cy = 0; } pick(e); }
     pointer.tx = e.clientX; pointer.ty = e.clientY; pointer.goal = 1;
     if (bead && e.pointerType === "mouse") bead.classList.add("on");
     clearTimeout(idle);
@@ -118,9 +134,9 @@
     need();
   }
   addEventListener("pointermove", aim, { passive: true });
-  addEventListener("pointerdown", (e) => { aim(e); if (e.pointerType === "mouse") { pointer.down = 1; need(); } }, { passive: true });
+  addEventListener("pointerdown", (e) => { aim(e); if (e.pointerType === "mouse") { pointer.down = 1; if (bead) bead.classList.add("down"); need(); } }, { passive: true });
   document.documentElement.addEventListener("pointerleave", () => { pointer.goal = 0; if (bead) bead.classList.remove("on"); need(); });
-  addEventListener("pointerup", (e) => { if (pointer.down) { pointer.down = 0; need(); } if (e.pointerType !== "mouse") { clearTimeout(idle); idle = setTimeout(() => { pointer.goal = 0; need(); }, 350); } });
+  addEventListener("pointerup", (e) => { if (pointer.down) { pointer.down = 0; if (bead) bead.classList.remove("down"); need(); } if (e.pointerType !== "mouse") { clearTimeout(idle); idle = setTimeout(() => { pointer.goal = 0; need(); }, 350); } });
   addEventListener("scroll", need, { passive: true });
   addEventListener("resize", size);
   new ResizeObserver(need).observe(page);
