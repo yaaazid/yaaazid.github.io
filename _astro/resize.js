@@ -27,6 +27,7 @@
     .portrait .photo-hint svg { width: 1.1rem; height: 1.1rem; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
     .portrait .photo-hint.done { opacity: 0; }
     .portrait figcaption { margin-top: 1.4rem; }
+    @media (width <= 860px) { .about-portrait { margin-inline: auto; width: 100%; } }
     @media (prefers-reduced-motion: reduce) { .photo-box.back { transition: none; } }
   `;
   document.head.append(style);
