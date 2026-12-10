@@ -12,7 +12,7 @@
     .canvas main > section:not(.hero), .canvas > footer { background-image: none !important; }
     .dots-bead { position: fixed; z-index: 40; left: 0; top: 0; width: 0; height: 0; box-sizing: border-box; pointer-events: none; opacity: 0;
       border: 1.5px solid #2556e0; background: rgb(37 86 224 / 7%);
-      transition: opacity .25s ease, background .2s ease; will-change: transform; }
+      transition: opacity .25s ease .06s, background .2s ease; will-change: transform; }
     .dots-bead.down { background: rgb(37 86 224 / 18%); }
     .dots-bead i { position: absolute; width: 9px; height: 9px; box-sizing: border-box; background: #fff; border: 1.5px solid #2556e0; }
     .dots-bead i:nth-of-type(1) { left: -6px; top: -6px; } .dots-bead i:nth-of-type(2) { right: -6px; top: -6px; }
@@ -91,7 +91,7 @@
       for (let left = dt; left > 0; left -= 0.004) {
         const h = Math.min(left, 0.004);
         for (const [k, to] of [["cx", t.cx], ["cy", t.cy], ["w", t.w], ["h", t.h]]) {
-          box.v[k] += ((to - box[k]) * 300 - box.v[k] * 25) * h;
+          box.v[k] += ((to - box[k]) * 150 - box.v[k] * 13) * h;
           box[k] += box.v[k] * h;
         }
       }
@@ -126,9 +126,9 @@
     }
     if (!bead) return;
     if (snapEl) {
-      if (!was && !bead.classList.contains("on")) {   // first contact: appear right on the element
-        const q = snapEl.getBoundingClientRect();
-        Object.assign(box, { cx: q.left + q.width / 2, cy: q.top + q.height / 2, w: q.width + 8, h: q.height + 8 });
+      if (!was && !bead.classList.contains("on")) {
+        // first contact: the box starts small at the pointer and springs open onto the element
+        Object.assign(box, { cx: e.clientX, cy: e.clientY, w: 14, h: 10 });
         Object.assign(box.v, { cx: 0, cy: 0, w: 0, h: 0 });
       }
       bead.classList.add("on");
