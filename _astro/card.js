@@ -79,6 +79,41 @@
   card.addEventListener("click", (e) => { if (!e.target.closest("a")) toggle(); });
   card.addEventListener("keydown", (e) => { if (e.target === card && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); toggle(); } });
 
+  // selection box that springs onto the button or chip under the pointer (same idea as the box on the rest of the site)
+  if (fr && !reduced && matchMedia("(hover: hover)").matches) {
+    const sel = document.createElement("div");
+    sel.className = "hc-sel";
+    sel.setAttribute("aria-hidden", "true");
+    sel.innerHTML = "<i></i><i></i><i></i><i></i><b></b>";
+    fr.appendChild(sel);
+    const badge = sel.querySelector("b");
+    const posIn = (el) => { let x = 0, y = 0; for (let n = el; n && n !== fr; n = n.offsetParent) { x += n.offsetLeft; y += n.offsetTop; } return [x, y]; };
+    let cur = null;
+    const show = (el, e) => {
+      const [x, y] = posIn(el), w = el.offsetWidth, h = el.offsetHeight, pad = 4;
+      if (!cur) { // first contact: start tiny at the pointer, then spring open
+        const r = fr.getBoundingClientRect(), k = fr.offsetWidth / (r.width || 1);
+        sel.style.transition = "none";
+        sel.style.cssText += `;left:${(e.clientX - r.left) * k - 7}px;top:${(e.clientY - r.top) * k - 5}px;width:14px;height:10px`;
+        void sel.offsetWidth;
+        sel.style.transition = "";
+      }
+      cur = el;
+      sel.style.left = x - pad + "px"; sel.style.top = y - pad + "px";
+      sel.style.width = w + pad * 2 + "px"; sel.style.height = h + pad * 2 + "px";
+      badge.textContent = `W ${w} \u00d7 H ${h}`;
+      sel.classList.add("on");
+    };
+    const hide = () => { cur = null; sel.classList.remove("on"); };
+    card.addEventListener("pointermove", (e) => {
+      const el = e.target.closest && e.target.closest(".hc-btn, .hc-chip");
+      if (el && fr.contains(el)) { if (el !== cur) show(el, e); } else if (cur) hide();
+    });
+    card.addEventListener("pointerleave", hide);
+    card.addEventListener("pointerdown", () => sel.classList.add("down"));
+    addEventListener("pointerup", () => sel.classList.remove("down"));
+  }
+
   apply(); place(); sizeBadge();
   addEventListener("resize", sizeBadge);
   start();

@@ -109,6 +109,12 @@
 .hc-you svg{width:5cqw;height:6cqw;fill:#ff3cb4;stroke:#fff;stroke-width:1.4}
 .hc-you span{background:#ff3cb4;color:#fff;font-size:max(10px,2.6cqw);font-weight:600;padding:.8cqw 2cqw;border-radius:99px;margin-top:3.6cqw}
 .hc-btn{background:#0f1420}
+.hc-sel{position:absolute;left:0;top:0;width:0;height:0;border:1.5px solid #2556e0;background:rgb(37 86 224 / 7%);pointer-events:none;opacity:0;box-sizing:border-box;z-index:2;transition:left .5s cubic-bezier(.34,1.5,.5,1),top .5s cubic-bezier(.34,1.5,.5,1),width .5s cubic-bezier(.34,1.5,.5,1),height .5s cubic-bezier(.34,1.5,.5,1),opacity .15s .06s,background .12s}
+.hc-sel.on{opacity:1}
+.hc-sel.down{background:rgb(37 86 224 / 18%)}
+.hc-sel i{position:absolute;width:6px;height:6px;background:#fff;border:1.5px solid #2556e0;box-sizing:border-box}
+.hc-sel i:nth-child(1){left:-4px;top:-4px}.hc-sel i:nth-child(2){right:-4px;top:-4px}.hc-sel i:nth-child(3){left:-4px;bottom:-4px}.hc-sel i:nth-child(4){right:-4px;bottom:-4px}
+.hc-sel b{position:absolute;left:50%;top:calc(100% + 6px);transform:translateX(-50%);background:#dcff5c;color:#111;font:700 10px/1 system-ui,sans-serif;padding:4px 6px;border-radius:5px;white-space:nowrap}
 .hc-chip:hover{border-color:#0f1420}
 .hc-back{transform:rotateY(180deg);background:linear-gradient(145deg,#fff,#eef1f8);color:#0f1420;display:flex;align-items:center;gap:6%;padding:6%}
 .hc-qr{flex:none;width:44%;aspect-ratio:1;background:#fff;border-radius:12px;padding:6%;border:1px solid #e3e6ee}
@@ -682,7 +688,7 @@
   <script src="/_astro/dock.js?v=16" defer></script>
   <script src="/_astro/navlens.js?v=2" defer></script>
   <script src="/_astro/palette.js?v=6" defer></script><script src="/_astro/promo.js?v=26" defer></script>
-  <script src="/_astro/card.js?v=3" defer></script>
+  <script src="/_astro/card.js?v=4" defer></script>
 <script src="/_astro/letter.js?v=4" defer></script>
 </body>
 </html>
