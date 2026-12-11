@@ -118,14 +118,6 @@
     v.play().catch(() => v.remove());
     // Save battery: pause while the tab is hidden or the card is gone.
     document.addEventListener("visibilitychange", () => { document.hidden ? v.pause() : v.play().catch(() => {}); });
-    // The frosted glass re-blurs whatever is behind it. A video playing on top while the page scrolls makes
-    // that redraw every frame and can flicker, so the avatar holds still while scrolling and resumes after.
-    let idle = 0;
-    addEventListener("scroll", () => {
-      if (!v.paused) v.pause();
-      clearTimeout(idle);
-      idle = setTimeout(() => { if (!document.hidden && a.isConnected) v.play().catch(() => {}); }, 260);
-    }, { passive: true });
     a.addEventListener("promo-close", () => v.pause());
   }
 
