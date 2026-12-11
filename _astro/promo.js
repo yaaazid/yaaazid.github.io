@@ -61,7 +61,7 @@
       .promo-av { width: 58px; height: 58px; box-shadow: 0 8px 20px -6px rgb(15 20 32 / 45%), 0 0 0 2px #fff; }
       .pb { display: block; position: absolute; z-index: 1; right: calc(100% - 4px); bottom: calc(100% + 6px); transform-origin: 100% 100%;
         opacity: 0; transform: scale(.4); pointer-events: none; transition: opacity .25s ease, transform .4s cubic-bezier(.2,1.4,.4,1); }
-      .pb.show { opacity: 1; transform: none; }
+      .pb.show { opacity: 1; transform: none; } .pb-say2.show { pointer-events: auto; cursor: pointer; }
       .pb-typing { display: flex; gap: 5px; padding: 13px 15px; border-radius: 18px 18px 4px 18px;
         border: 1px solid rgb(255 255 255 / 65%);
         background: linear-gradient(135deg, rgb(255 255 255 / 80%), rgb(255 255 255 / 66%) 50%, rgb(255 255 255 / 74%));

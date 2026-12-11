@@ -31,6 +31,7 @@
     raf = 0;
     const dt = Math.min(0.05, (now - (prev || now)) / 1000); prev = now;
     let t = null;
+    if (snap && snap.classList.contains("pb") && !snap.classList.contains("show")) { snap = null; el.classList.remove("on"); } // promo bubble faded out under a still pointer
     if (snap && snap.isConnected) {
       const q = snap.getBoundingClientRect();
       t = { cx: q.left + q.width / 2, cy: q.top + q.height / 2, w: q.width + 8, h: q.height + 8 };
@@ -55,7 +56,8 @@
     const was = snap;
     snap = null;
     const n = target instanceof Element ? target : null;
-    const t = n && !n.closest(SKIP) ? n.closest(SNAP) : null;
+    let t = n && !n.closest(SKIP) ? n.closest(SNAP) : null;
+    if (t && getComputedStyle(t).display === "contents") t = n.closest(".pb, .promo-av, .promo-go, .promo-tx"); // the promo link has no box of its own
     if (t) {
       const q = t.getBoundingClientRect();
       if (q.width > 8 && q.width <= 700 && q.height <= 420) snap = t;
