@@ -19,7 +19,7 @@
   document.head.append(style);
 
   // Only Chromium can bend a backdrop through an SVG filter; other browsers keep the rim.
-  if (!/Chrome\//.test(navigator.userAgent) || !CSS.supports("backdrop-filter", "url(#nav-lens)")) return;
+  if (document.documentElement.classList.contains("lite") || !/Chrome\//.test(navigator.userAgent) || !CSS.supports("backdrop-filter", "url(#nav-lens)")) return;
   const channel = (name, scale, row) =>
     `<feDisplacementMap in="SourceGraphic" in2="map" scale="${scale}" xChannelSelector="R" yChannelSelector="G"/>
      <feColorMatrix type="matrix" values="${row}" result="${name}"/>`;

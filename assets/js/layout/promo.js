@@ -86,6 +86,7 @@
     @keyframes pb-ring { 0%, 55% { transform: scale(1); opacity: 0; } 62% { opacity: 1; } 100% { transform: scale(1.22, 1.5); opacity: 0; } }
     @keyframes pb-dot { 0%, 60%, 100% { opacity: .35; transform: none; } 30% { opacity: 1; transform: translateY(-3px); } }
     @media (prefers-reduced-motion: reduce) { .pb-say2 svg, .pb-say2::after { animation: none; } }
+    .lite .pb-typing, .lite .pb-say { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgb(255 255 255 / 93%); }
     @media print { .promo { display: none; } }
   `;
   document.head.append(css);

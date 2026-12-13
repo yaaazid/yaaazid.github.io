@@ -28,7 +28,8 @@
 
   // Edge refraction with a slight colour split. Only Chromium bends a backdrop through an SVG
   // filter; other browsers keep the clear glass capsule and the enlarged icon.
-  const bends = /Chrome\//.test(navigator.userAgent) && CSS.supports("backdrop-filter", "url(#dock-lens)");
+  const lite = () => document.documentElement.classList.contains("lite"); // weak device: no SVG lens (see perf.js)
+  const bends = !lite() && /Chrome\//.test(navigator.userAgent) && CSS.supports("backdrop-filter", "url(#dock-lens)");
   let map = null;
   if (bends) {
     const channel = (name, scale, row) =>
@@ -159,7 +160,7 @@
       const b = box(active);
       map.setAttribute("href", lensMap(b.w + 18, b.h + 30));
     }
-    pill.style.backdropFilter = on ? "url(#dock-lens)" : "none";
+    pill.style.backdropFilter = on && !lite() ? "url(#dock-lens)" : "none";
   }
   // Head for a point (default: the middle of the link), as a lens or as the resting capsule.
   function go(link, x, glass) {

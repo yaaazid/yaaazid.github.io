@@ -72,3 +72,8 @@ html.nav-in .reveal { transition: opacity 0.22s var(--ease), transform 0.22s var
 }
 /* touch: no 300ms tap delay or double-tap zoom on controls */
 a, button, summary, [role=button], input, select, textarea { touch-action: manipulation; }
+/* "lite" devices (set by perf.js): swap the backdrop blurs for plain translucent fills */
+.lite .header[data-astro-cid-nen7h5rs].scrolled .header-inner[data-astro-cid-nen7h5rs]::before,
+.lite .header[data-astro-cid-nen7h5rs].scrolled::before { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgb(255 255 255 / 97%); }
+.lite .dock[data-astro-cid-4pg35wjo] { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgb(14 18 30 / 92%); }
+.lite .dock .dock-pill { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
