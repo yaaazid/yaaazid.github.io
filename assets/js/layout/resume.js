@@ -22,7 +22,7 @@
   dialog.setAttribute("aria-label", "Resume preview");
   dialog.innerHTML = `
     <div class="resume-pages" tabindex="0">
-      ${[1, 2, 3].map((n) => `<img src="/media/resume-${n}.jpg" alt="Resume page ${n}" width="1406" height="1988" loading="lazy">`).join("")}
+      ${[1, 2, 3].map((n) => `<img src="/media/resume/page-${n}.jpg" alt="Resume page ${n}" width="1406" height="1988" loading="lazy">`).join("")}
     </div>
     <div class="resume-bar">
       <a href="/media/resume.pdf" download="Yazid Denny Troya CV.pdf">Download PDF</a>

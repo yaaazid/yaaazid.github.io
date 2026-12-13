@@ -4,7 +4,7 @@
       title: "IT Trainer, SMAN 8 Jakarta",
       meta: "May 2025 · 5 days · 120+ students",
       text: "Led a five-day intensive web development course for 120+ high school students, covering web development fundamentals through hands-on sessions focused on building responsive user interfaces.",
-      photos: ["/media/sman8-3.jpg", "/media/sman8-1.jpg", "/media/sman8-2.jpg"],
+      photos: ["/media/training/sman8-3.jpg", "/media/training/sman8-1.jpg", "/media/training/sman8-2.jpg"],
     },
     qurrota: {
       title: "IT Trainer, Qurrota A’yun Boarding School",
@@ -99,7 +99,7 @@
   }
 
   Object.entries(schools).forEach(([id, school]) => {
-    const row = document.querySelector(`img[src="/media/logo-${id}.png"]`)?.closest(".row");
+    const row = document.querySelector(`img[src="/media/logos/${id}.png"]`)?.closest(".row");
     if (!row) return;
     row.classList.add("has-docs");
     row.tabIndex = 0;

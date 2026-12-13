@@ -7,7 +7,7 @@
 
   const style = document.createElement("style");
   style.textContent = `
-    @font-face { font-family: "Inter Chat"; font-weight: 600; font-style: normal; font-display: swap; src: url(/media/fonts/inter-latin-600-normal.woff2) format("woff2"); }
+    @font-face { font-family: "Inter Chat"; font-weight: 600; font-style: normal; font-display: swap; src: url(/assets/fonts/inter/inter-latin-600-normal.woff2) format("woff2"); }
     .chat-cursor { position: absolute; z-index: 3; left: 60%; top: 70%; width: 0; height: 0; pointer-events: none; opacity: 0;
       transition: opacity 0.25s ease, transform 0.6s cubic-bezier(0.34, 1.5, 0.5, 1); transform: translate(0, 14px); }
     .chat-cursor.on { opacity: 1; transform: translate(0, 0); }

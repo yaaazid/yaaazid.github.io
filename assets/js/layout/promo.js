@@ -97,7 +97,7 @@
   a.innerHTML = `
     <span class="promo-glass"></span>
     <a class="promo-link" href="/project-request/" style="display:contents;color:inherit;text-decoration:none">
-      <span class="promo-av"><img src="/media/promo-avatar.webp" alt="" width="58" height="58"></span>
+      <span class="promo-av"><img src="/media/profile/promo-avatar.webp" alt="" width="58" height="58"></span>
       <span class="promo-tx"><b>Got a project?</b><span><i></i>Open for projects</span></span>
       <span class="promo-go"><span>Start a project</span></span>
       <span class="pb pb-typing" aria-hidden="true"><i></i><i></i><i></i></span><span class="pb pb-say">Got a project?</span><span class="pb pb-say pb-say2">Open this link<svg viewBox="4 2 16 17" width="15" height="16" aria-hidden="true"><path d="M5 3l14 7-6 2-2 6z" fill="currentColor" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg></span>
@@ -109,7 +109,7 @@
   function addVideo() {
     if (reduce || saveData) return;
     const v = document.createElement("video");
-    v.src = v.canPlayType('video/mp4; codecs="avc1.42E01E"') ? "/media/promo-avatar.mp4" : "/media/promo-avatar.webm";
+    v.src = v.canPlayType('video/mp4; codecs="avc1.42E01E"') ? "/media/profile/promo-avatar.mp4" : "/media/profile/promo-avatar.webm";
     v.muted = true; v.loop = true; v.playsInline = true; v.autoplay = true; v.preload = "auto";
     v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.setAttribute("aria-hidden", "true");
     v.addEventListener("playing", () => { v.style.opacity = 1; }, { once: true });

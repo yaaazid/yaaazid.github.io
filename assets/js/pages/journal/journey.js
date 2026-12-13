@@ -1,7 +1,7 @@
 (() => {
-  // Fill in: name, date, story, photo (e.g. "/media/trip-malaysia.jpg")
+  // Fill in: name, date, story, photo (e.g. "/media/trip/malaysia.webp")
   // by: how you got there: "plane" (default), "bus", "train", "ship" or "car"
-  // Icons are Noto Emoji (Apache 2.0, see /media/emoji-LICENSE.txt) so every device shows the same ones.
+  // Icons are Noto Emoji (Apache 2.0, see /media/emoji/LICENSE.txt) so every device shows the same ones.
   // Add time: "6 h" to a country to show how long it took to get there. The distance is worked out from the places.
   const places = { Malaysia: [101.7, 3.1], China: [104, 35], Egypt: [30.5, 28.5], Morocco: [-6.5, 32], Netherlands: [5, 52.2], Belgium: [4.6, 50.6], Germany: [10.4, 51], "Czech Republic": [15.5, 49.8], Austria: [14.5, 47.5], Slovakia: [19.5, 48.7], Hungary: [19.3, 47.2], Serbia: [20.8, 44], Bulgaria: [25, 42.7], Turkey: [34, 39], "Saudi Arabia": [44, 24], Nepal: [84, 28.3], Thailand: [101, 15.5], Laos: [103.8, 18.5], Vietnam: [106.2, 16.5], "Hong Kong": [114.2, 22.3], Macau: [113.5, 22.1] };
   const km = (a, b) => {
@@ -163,7 +163,7 @@
       const pill = document.createElement("div");
       pill.className = "journey-pill";
       pill.style.left = x + "px"; pill.style.top = y + "px";
-      pill.innerHTML = `<img src="/media/emoji-${by}.svg" alt=""><b>${d ? d.toLocaleString("en-US") + " km" : by}</b>${b.time ? `<span class="mono muted">· ${b.time}</span>` : ""}`;
+      pill.innerHTML = `<img src="/media/emoji/${by}.svg" alt=""><b>${d ? d.toLocaleString("en-US") + " km" : by}</b>${b.time ? `<span class="mono muted">· ${b.time}</span>` : ""}`;
       map.append(pill);
     });
     todo.setAttribute("d", parts.join(" "));
@@ -208,7 +208,7 @@
     // The leg under the marker decides the vehicle, named on the country it leads to.
     const leg = legs.findIndex((l) => current <= l.start + l.length);
     const by = countries[(leg < 0 ? legs.length - 1 : leg) + 1]?.by || "plane";
-    const icon = `/media/emoji-${vehicles.includes(by) ? by : "plane"}.svg`;
+    const icon = `/media/emoji/${vehicles.includes(by) ? by : "plane"}.svg`;
     if (arrow.getAttribute("href") !== icon) arrow.setAttribute("href", icon);
     const angle = (Math.atan2(q.y - o.y, q.x - o.x) * 180) / Math.PI;
     arrow.setAttribute("transform", `translate(${p.x} ${p.y}) rotate(${by === "plane" ? angle + 45 : 0})`);

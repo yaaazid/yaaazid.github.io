@@ -1,0 +1,95 @@
+ul[data-astro-cid-4pg35wjo] {
+  gap: 0.15rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+}
+a[data-astro-cid-4pg35wjo] {
+  height: 2.4rem;
+  color: color-mix(in srgb, var(--paper) 72%, transparent);
+  transition:
+    background-color 0.25s var(--ease),
+    color 0.25s var(--ease);
+  border-radius: 999px;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0 0.65rem 0 0.95rem;
+  font-size: 0.88rem;
+  display: flex;
+}
+a[data-astro-cid-4pg35wjo]:hover {
+  color: var(--paper);
+  background: #ffffff14;
+}
+a[data-astro-cid-4pg35wjo][aria-current="page"] {
+  background: var(--paper);
+  color: var(--ink);
+}
+a[data-astro-cid-4pg35wjo].pressed {
+  transform: scale(0.94);
+}
+kbd[data-astro-cid-4pg35wjo] {
+  min-width: 1.3rem;
+  height: 1.3rem;
+  font-family: var(--mono);
+  opacity: 0.55;
+  border: 1px solid;
+  border-radius: 4px;
+  place-items: center;
+  padding: 0 0.25rem;
+  font-size: 0.66rem;
+  display: grid;
+}
+.dock-meter[data-astro-cid-4pg35wjo] {
+  min-width: 4.5rem;
+  color: var(--accent-soft);
+  font-variant-numeric: tabular-nums;
+  border-left: 1px solid #ffffff24;
+  justify-content: center;
+  gap: 0.25rem;
+  padding: 0 0.75rem;
+  font-size: 0.7rem;
+  display: inline-flex;
+}
+.dock-meter-k[data-astro-cid-4pg35wjo] {
+  opacity: 0.6;
+}
+@media (width<=640px) {
+  kbd[data-astro-cid-4pg35wjo],
+  .dock-meter[data-astro-cid-4pg35wjo] {
+    display: none;
+  }
+  a[data-astro-cid-4pg35wjo] {
+    padding: 0 0.7rem;
+    font-size: 0.82rem;
+  }
+}
+@media (hover: none) {
+  kbd[data-astro-cid-4pg35wjo] {
+    display: none;
+  }
+}
+.footer[data-astro-cid-jo6i4kqk] {
+  background: var(--ink);
+  color: var(--paper);
+  margin-top: 2rem;
+  padding-top: clamp(4rem, 8vw, 6rem);
+  padding-bottom: 6.5rem;
+  position: relative;
+  overflow: hidden;
+}
+.footer-top[data-astro-cid-jo6i4kqk] {
+  gap: 3rem var(--gutter);
+  grid-template-columns: 1.2fr 1fr;
+  display: grid;
+}
+.footer-intro[data-astro-cid-jo6i4kqk] {
+  align-content: start;
+  gap: 1.5rem;
+  display: grid;
+}
+.footer-intro[data-astro-cid-jo6i4kqk] .h3[data-astro-cid-jo6i4kqk] {
+  max-width: 15ch;
+  font-size: clamp(2rem, 3.6vw, 3rem);
+}
