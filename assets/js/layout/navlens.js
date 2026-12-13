@@ -23,12 +23,14 @@
   const channel = (name, scale, row) =>
     `<feDisplacementMap in="SourceGraphic" in2="map" scale="${scale}" xChannelSelector="R" yChannelSelector="G"/>
      <feColorMatrix type="matrix" values="${row}" result="${name}"/>`;
+  // How far the red, green and blue copies are pulled apart at the rim (the rainbow edge). Phones get a thinner one.
+  const fringe = matchMedia("(pointer: coarse)").matches ? [47, 42, 37] : [56, 42, 28];
   document.body.insertAdjacentHTML("beforeend", `<svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <filter id="nav-lens" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
       <feImage result="map" x="0" y="0" preserveAspectRatio="none"/>
-      ${channel("r", 56, "1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0")}
-      ${channel("g", 42, "0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0")}
-      ${channel("b", 28, "0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0")}
+      ${channel("r", fringe[0], "1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0")}
+      ${channel("g", fringe[1], "0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0")}
+      ${channel("b", fringe[2], "0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0")}
       <feComposite in="r" in2="g" operator="arithmetic" k2="1" k3="1" result="rg"/>
       <feComposite in="rg" in2="b" operator="arithmetic" k2="1" k3="1"/>
     </filter></svg>`);
