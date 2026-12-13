@@ -48,7 +48,8 @@
       const label = `${Math.round(w)} × ${Math.round(h)}`;
       if (label !== box.label) { box.label = label; badge.textContent = label; }
     }
-    if (snap) { raf = requestAnimationFrame(frame); } else prev = 0; // keeps following the element while it is under the pointer (scroll, layout shifts)
+    const settled = t && Math.abs(t.cx - box.cx) + Math.abs(t.cy - box.cy) + Math.abs(t.w - box.w) + Math.abs(t.h - box.h) < 0.4 && Math.abs(box.v.cx) + Math.abs(box.v.cy) + Math.abs(box.v.w) + Math.abs(box.v.h) < 4;
+    if (snap && (!settled || snap.classList.contains("pb"))) raf = requestAnimationFrame(frame); else prev = 0; // stops when the box has landed; scroll, resize and pointer moves wake it again
   };
   const go = () => { if (!raf) raf = requestAnimationFrame(frame); };
 
@@ -74,6 +75,8 @@
   addEventListener("pointermove", (e) => { if (e.pointerType !== "mouse") return; last = e; pick(e.target); }, { passive: true });
   addEventListener("pointerdown", (e) => { if (e.pointerType === "mouse") el.classList.add("down"); }, { passive: true });
   addEventListener("pointerup", () => el.classList.remove("down"), { passive: true });
+  addEventListener("resize", go, { passive: true });
+  addEventListener("transitionend", () => { if (snap) go(); }, true); // an element that animates under the box (hover growth) wakes it
   addEventListener("scroll", () => { if (last) pick(document.elementFromPoint(last.clientX, last.clientY)); }, { passive: true });
   document.documentElement.addEventListener("pointerleave", () => { snap = null; el.classList.remove("on"); });
 })();

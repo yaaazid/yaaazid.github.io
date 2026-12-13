@@ -4,7 +4,7 @@
       title: "IT Trainer, SMAN 8 Jakarta",
       meta: "May 2025 · 5 days · 120+ students",
       text: "Led a five-day intensive web development course for 120+ high school students, covering web development fundamentals through hands-on sessions focused on building responsive user interfaces.",
-      photos: ["/media/training/sman8-3.jpg", "/media/training/sman8-1.jpg", "/media/training/sman8-2.jpg"],
+      photos: ["/media/training/sman8-3.webp", "/media/training/sman8-1.webp", "/media/training/sman8-2.webp"],
     },
     qurrota: {
       title: "IT Trainer, Qurrota A’yun Boarding School",
@@ -47,7 +47,7 @@
     .docs p { margin: 0; }
     .docs-photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; }
     .docs-photos img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; }
-    .docs-photos img[src$="sman8-3.jpg"] { object-position: 50% 62%; }
+    .docs-photos img[src$="sman8-3.webp"] { object-position: 50% 62%; }
     .docs button { justify-self: center; font: inherit; padding: 0.6rem 1.4rem; border: 0; border-radius: 999px; background: var(--ink); color: var(--paper); cursor: pointer; }
     @media (max-width: 520px) { .docs-photos { grid-template-columns: 1fr; } }
     @keyframes docs-in { from { opacity: 0; transform: scale(0.92); } }
