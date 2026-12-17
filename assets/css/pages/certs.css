@@ -38,9 +38,16 @@
 .certs-stage.flow.drag .cert { transition: none; }
 .certs-stage.flow:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; border-radius: 16px; }
 
-.certs-nav { display: flex; justify-content: center; gap: .55rem; margin-top: 1.4rem; flex-wrap: wrap; padding: 0 var(--gutter); }
-.certs-nav button { width: 9px; height: 9px; padding: 0; border: 0; border-radius: 99px; background: var(--line); cursor: pointer; transition: width .35s var(--ease), background .25s; }
-.certs-nav button:hover { background: var(--accent-soft); }
-.certs-nav button[aria-current="true"] { width: 28px; background: var(--accent); }
-@media (hover: none) { .certs-nav button { width: 10px; height: 10px; } .certs-nav button[aria-current="true"] { width: 28px; } }
+.certs-nav { display: flex; justify-content: center; align-items: center; gap: 1rem; margin-top: 1.4rem; padding: 0 var(--gutter); }
+.certs-dots { display: flex; justify-content: center; gap: .55rem; flex-wrap: wrap; }
+.certs-arrow { flex: none; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--line); background: rgb(255 255 255 / 80%); color: var(--ink); cursor: pointer; box-shadow: 0 6px 14px -8px rgb(15 20 32 / 35%); transition: transform .25s var(--ease), background .2s, opacity .2s, border-color .2s; }
+.certs-arrow:hover:not(:disabled) { background: #fff; border-color: var(--accent); transform: scale(1.06); }
+.certs-arrow:active:not(:disabled) { transform: scale(.94); }
+.certs-arrow:disabled { opacity: .35; cursor: default; }
+.certs-arrow:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.certs-nav .certs-dots button { width: 9px; height: 9px; padding: 0; border: 0; border-radius: 99px; background: var(--line); cursor: pointer; transition: width .35s var(--ease), background .25s; }
+.certs-nav .certs-dots button:hover { background: var(--accent-soft); }
+.certs-nav .certs-dots button[aria-current="true"] { width: 28px; background: var(--accent); }
+@media (hover: none) { .certs-nav .certs-dots button { width: 10px; height: 10px; } .certs-nav .certs-dots button[aria-current="true"] { width: 28px; } }
 @media (prefers-reduced-motion: reduce) { .certs-stage.flow .cert, .certs-nav button { transition: none; } }
+@media (max-width: 520px) { .certs-nav { gap: .6rem; padding: 0 1rem; } .certs-arrow { width: 40px; height: 40px; } .certs-dots { gap: .32rem; flex-wrap: nowrap; } .certs-nav .certs-dots button { width: 8px; height: 8px; } .certs-nav .certs-dots button[aria-current="true"] { width: 22px; } }

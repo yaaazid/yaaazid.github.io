@@ -11,12 +11,22 @@
   let active = Math.min(3, cards.length - 1), step = 220, drag = null, size = { w: 300, h: 420 };
 
   cards.forEach((c, i) => c.addEventListener("click", () => { if (!moved) go(i); }));
+  const arrow = (dir) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "certs-arrow"; b.setAttribute("aria-label", dir < 0 ? "Previous certificate" : "Next certificate");
+    b.innerHTML = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${dir < 0 ? "M15 5l-7 7 7 7" : "M9 5l7 7-7 7"}"/></svg>`;
+    b.addEventListener("click", () => go(active + dir));
+    return b;
+  };
+  const prev = arrow(-1), next = arrow(1), track = document.createElement("div");
+  track.className = "certs-dots";
   const dots = cards.map((c, i) => {
     const b = document.createElement("button");
     b.type = "button"; b.setAttribute("aria-label", `Certificate ${i + 1} of ${cards.length}`);
     b.addEventListener("click", () => go(i));
-    nav.append(b); return b;
+    track.append(b); return b;
   });
+  nav.append(prev, track, next);
 
   function measure() {
     stage.classList.remove("flow");
@@ -46,6 +56,7 @@
       c.setAttribute("aria-hidden", a < 0.5 ? "false" : "true");
     });
     dots.forEach((b, i) => b.toggleAttribute("aria-current", false) || (i === active && b.setAttribute("aria-current", "true")));
+    prev.disabled = active <= 0; next.disabled = active >= cards.length - 1;
   }
 
   function go(i) { active = Math.max(0, Math.min(cards.length - 1, i)); layout(); }
