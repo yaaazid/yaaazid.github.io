@@ -142,3 +142,7 @@ nav.dock .dock-glare{position:absolute;left:0;top:0;z-index:1;width:160px;border
 nav.dock .dock-icon{transform-origin:50% 75%;will-change:transform}
 html[data-theme="dark"] nav.dock .dock-glare{mix-blend-mode:overlay}
 .lite nav.dock .dock-glare{display:none}
+
+/* dock text: engraved into the chrome (dark steel with a light lower edge and a dark upper edge) */
+nav.dock ul li a[href],nav.dock ul li a[href]:hover{color:#2a3246;font-weight:800;letter-spacing:.02em;text-shadow:0 1px 0 rgb(255 255 255/95%),0 -1px 0 rgb(0 0 0/26%)}
+nav.dock ul li a[href] svg{stroke:#2a3246;stroke-width:2;filter:drop-shadow(0 1px 0 rgb(255 255 255/95%)) drop-shadow(0 -1px 0 rgb(0 0 0/30%))}
