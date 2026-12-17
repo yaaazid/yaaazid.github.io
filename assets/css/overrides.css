@@ -136,3 +136,10 @@ nav.dock ul li a[aria-current="page"] .dock-label,nav.dock ul li a:focus-visible
 nav.dock[data-astro-cid-4pg35wjo]::before{filter:none !important;will-change:transform;transform:translateZ(0);backface-visibility:hidden}
 nav.dock[data-astro-cid-4pg35wjo]::after{content:"";position:absolute;z-index:-2;left:4%;right:4%;top:55%;bottom:-14px;border-radius:50%;pointer-events:none;background:radial-gradient(ellipse closest-side at 50% 45%,rgb(40 52 90/30%),rgb(40 52 90/14%) 55%,rgb(40 52 90/0%))}
 nav.dock .dock-pill,nav.dock.lifted .dock-pill{filter:none !important;will-change:transform}
+
+/* dock hover extras: pointer sheen, liquid beads, fisheye icons */
+nav.dock .dock-glare{position:absolute;left:0;top:0;z-index:1;width:160px;border-radius:50%;pointer-events:none;opacity:0;background:radial-gradient(closest-side,rgb(255 255 255/90%),rgb(255 255 255/35%) 55%,rgb(255 255 255/0%));mix-blend-mode:soft-light;will-change:transform,opacity}
+nav.dock .dock-bead{position:absolute;left:0;top:0;z-index:2;border-radius:50%;pointer-events:none;opacity:0;background:radial-gradient(circle at 34% 28%,#fff 0 14%,#eef1f8 32%,#a3abbf 72%,#6f788f 100%);box-shadow:0 2px 4px rgb(20 30 60/35%),inset 0 -1px 2px rgb(40 50 80/35%);will-change:transform,opacity}
+nav.dock .dock-icon{transform-origin:50% 75%;will-change:transform}
+html[data-theme="dark"] nav.dock .dock-glare{mix-blend-mode:overlay}
+.lite nav.dock .dock-bead,.lite nav.dock .dock-glare{display:none}
