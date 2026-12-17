@@ -7,7 +7,10 @@ Static site (built from the Astro "Snapline" template, served by GitHub Pages). 
 ├── index.html              Home
 ├── about/ work/ journal/   Section pages (work/<project>/, journal/<article>/ are detail pages)
 ├── contact/ thank-you/     Contact card and form confirmation
+├── project-request/        Project brief form (built output of apps/project-request, do not edit by hand)
 ├── privacy/ terms/ 404.html
+├── apps/
+│   └── project-request/    Next.js source of the brief form
 ├── assets/
 │   ├── css/
 │   │   ├── fonts.css           @font-face
@@ -30,3 +33,17 @@ Static site (built from the Astro "Snapline" template, served by GitHub Pages). 
 
 Load order matters for CSS: the files in `assets/css/` are linked in the order above.
 After changing a CSS or JS file, bump its `?v=N` in the HTML files that load it so browsers fetch the new copy.
+
+## Project brief form (`/project-request/`)
+
+Source lives in `apps/project-request/` (Next.js, static export). The built files are committed in `project-request/`.
+To change the form:
+
+```bash
+cd apps/project-request
+npm ci
+cp .env.example .env.local        # set NEXT_PUBLIC_WEB3FORMS_KEY (public key from web3forms.com)
+NEXT_PUBLIC_BASE_PATH=/project-request npm run build
+rm -rf ../../project-request && mkdir ../../project-request
+cp -r out/_next out/index.html ../../project-request/
+```
