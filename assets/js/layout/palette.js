@@ -81,7 +81,7 @@
     { g: "On this site", ic: "¶", t: "Send a letter", k: "send message letter form paper plane enquiry", href: F("/contact/", "About the project") },
     { g: "On this site", ic: "¶", t: "Studio time (Bekasi)", k: "time clock timezone availability location bekasi", href: F("/contact/", "Studio time") },
     { g: "Actions", ic: "⧉", t: "Copy email", k: "copy email mail gmail", hint: EMAIL, run: copyEmail },
-    { g: "Actions", ic: "⎙", t: "Open resume", k: "open resume cv pdf", hint: "R", run: openResume },
+    { g: "Actions", ic: "⎙", t: "Open CV", k: "open cv resume pdf", hint: "R", run: openResume },
     { g: "Actions", ic: "✎", t: "Start a project", k: "start a project hire request brief", href: "/project-request/" },
     ...[["LinkedIn", "linkedin.com"], ["GitHub", "github.com/yaaazid"], ["Instagram", "instagram.com"], ["WhatsApp", "wa.me"]].map(([t, m]) => ({
       g: "Links", ic: "↗", t, k: t.toLowerCase() + " social", ext: m,

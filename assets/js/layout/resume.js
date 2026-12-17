@@ -19,10 +19,10 @@
 
   const dialog = document.createElement("dialog");
   dialog.className = "resume";
-  dialog.setAttribute("aria-label", "Resume preview");
+  dialog.setAttribute("aria-label", "CV preview");
   dialog.innerHTML = `
     <div class="resume-pages" tabindex="0">
-      ${[1, 2, 3].map((n) => `<img src="/media/resume/page-${n}.webp" alt="Resume page ${n}" width="1406" height="1988" loading="lazy">`).join("")}
+      ${[1, 2, 3].map((n) => `<img src="/media/resume/page-${n}.webp" alt="CV page ${n}" width="1406" height="1988" loading="lazy">`).join("")}
     </div>
     <div class="resume-bar">
       <a href="/media/resume.pdf" download="Yazid Denny Troya CV.pdf">Download PDF</a>
