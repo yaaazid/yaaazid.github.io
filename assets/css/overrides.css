@@ -118,3 +118,7 @@ nav.dock ul li a[aria-current="page"],nav.dock:not(.ready) ul li a[aria-current=
 nav.dock[data-astro-cid-4pg35wjo],nav.dock.engaged[data-astro-cid-4pg35wjo],.lite nav.dock[data-astro-cid-4pg35wjo]{padding:.6rem .7rem !important}
 nav.dock ul li a[href],nav.dock ul li a[href]:hover{height:3.9rem;padding-top:.15rem}
 @media (max-width:1100px){.promo{bottom:calc(max(1rem,env(safe-area-inset-bottom)) + 5.9rem) !important}}
+
+/* dock text: near-black with a thick white halo so labels stay readable over the chrome reflections */
+nav.dock ul li a[href],nav.dock ul li a[href]:hover{color:#05070d;font-weight:700;text-shadow:0 0 10px #fff,0 0 4px #fff,0 0 2px #fff}
+nav.dock ul li a[href] svg{filter:drop-shadow(0 0 3px rgb(255 255 255/95%)) drop-shadow(0 0 1px #fff)}
