@@ -7,7 +7,7 @@
   const style = document.createElement("style");
   style.textContent = `
     ${glass}::before {
-      background: linear-gradient(135deg, rgb(255 255 255 / 58%), rgb(255 255 255 / 42%) 50%, rgb(255 255 255 / 50%));
+      background: linear-gradient(135deg, rgb(255 255 255 / 44%), rgb(255 255 255 / 28%) 50%, rgb(255 255 255 / 38%));
       box-shadow: 0 12px 32px rgb(15 20 32 / 16%), 0 0 0 1px rgb(15 20 32 / 6%), inset 0 1px 1px rgb(255 255 255 / 90%), ${rim};
     }
     @media (hover: hover) {
@@ -36,7 +36,7 @@
     </filter></svg>`);
   const map = document.querySelector("#nav-lens feImage");
   style.textContent += `
-    ${glass}::before { -webkit-backdrop-filter: blur(3px) url(#nav-lens) saturate(1.9); backdrop-filter: blur(3px) url(#nav-lens) saturate(1.9); }
+    ${glass}::before { -webkit-backdrop-filter: blur(1.5px) url(#nav-lens) saturate(2.1); backdrop-filter: blur(1.5px) url(#nav-lens) saturate(2.1); }
   `;
 
   // Red and green of the map say how far to pull each edge pixel towards the middle.
@@ -55,8 +55,12 @@
         const length = Math.hypot(dx, dy) || 1;
         const bend = Math.max(0, 1 - Math.max(0, radius - length) / depth) ** 2;
         const i = (y * w + x) * 4;
-        image.data[i] = 128 - (dx / length) * bend * 127;
-        image.data[i + 1] = 128 - (dy / length) * bend * 127;
+        // flowing liquid ripples across the whole glass (the "melted metal" look); they fade towards the rim so the edge bend stays clean
+        const wx = Math.sin(x / 34 + Math.sin(y / 19) * 1.8) * 0.55 + Math.sin(y / 15 + x / 83 + Math.cos(x / 51) * 1.4) * 0.45;
+        const wy = Math.cos(y / 21 + Math.sin(x / 47) * 1.6) * 0.55 + Math.sin(x / 29 - y / 37 + Math.cos(y / 23) * 1.2) * 0.45;
+        const body = (1 - bend) * 0.5;
+        image.data[i] = Math.max(0, Math.min(255, 128 - (dx / length) * bend * 127 + wx * body * 127));
+        image.data[i + 1] = Math.max(0, Math.min(255, 128 - (dy / length) * bend * 127 + wy * body * 127));
         image.data[i + 2] = 128;
         image.data[i + 3] = 255;
       }
