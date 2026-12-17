@@ -3,7 +3,7 @@
   const inner = document.querySelector(".header .header-inner");
   if (!inner) return;
   const glass = "html body .header.scrolled .header-inner[data-astro-cid-nen7h5rs]";
-  const rim = "inset 0 0 0 1px rgb(255 255 255 / 55%)";
+  const rim = "inset 0 0 0 0 transparent"; // no coloured edge line
   const style = document.createElement("style");
   style.textContent = `
     ${glass}::before {
@@ -24,7 +24,7 @@
     `<feDisplacementMap in="SourceGraphic" in2="map" scale="${scale}" xChannelSelector="R" yChannelSelector="G"/>
      <feColorMatrix type="matrix" values="${row}" result="${name}"/>`;
   // How far the red, green and blue copies are pulled apart at the rim (the rainbow edge). Phones get a thinner one.
-  const fringe = [42, 42, 42]; // equal on all channels: the edge bends but no longer splits into a rainbow
+  const fringe = matchMedia("(pointer: coarse)").matches ? [47, 42, 37] : [56, 42, 28]; // rainbow split of what is behind the bar
   document.body.insertAdjacentHTML("beforeend", `<svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <filter id="nav-lens" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
       <feImage result="map" x="0" y="0" preserveAspectRatio="none"/>
