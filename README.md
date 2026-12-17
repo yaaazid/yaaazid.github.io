@@ -27,7 +27,7 @@ Static site (built from the Astro "Snapline" template, served by GitHub Pages). 
 │   │   └── _archive/  not loaded anywhere (chat.js)
 │   └── fonts/         web fonts (inter/ only for the archived chat.js)
 └── media/
-    ├── profile/ projects/ training/ logos/ resume/ emoji/ flags/ trip/ social/
+    ├── profile/ projects/ training/ logos/ resume/ emoji/ flags/ trip/ social/ ui/
     └── resume.pdf     kept at this URL because it is linked from outside
 ```
 
