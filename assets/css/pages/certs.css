@@ -56,52 +56,25 @@
 .cert-art--img img { width: 100%; height: 100%; object-fit: contain; display: block; pointer-events: none; -webkit-user-drag: none; }
 .cert-art--img .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-/* ---- dark "Instagram post" skin (matches the reference carousel) ---- */
-.certs { --lime: #c6f24e; background: #05070c; color: #f2f4f8; padding: clamp(3.5rem, 9vw, 7rem) 0 clamp(3rem, 7vw, 5rem); position: relative; isolation: isolate; }
-.certs .label { color: #9aa3b5; --accent: var(--lime); }
-.certs .h3 { color: #fff; }
-.certs .h3 .accent { color: var(--lime); }
-.certs-lede { color: #8b94a8; }
-.certs .cert { background: #0b0e16; border: 1px solid rgb(255 255 255 / 9%); color: #f2f4f8; border-radius: 26px; box-shadow: 0 30px 60px -28px rgb(0 0 0 / 85%); }
-.cert-top { padding: .85rem 1rem; }
-.cert-av { width: 38px; height: 38px; font-size: .95rem; background: #121722; color: #fff; box-shadow: none; position: relative; }
+/* ---- Instagram-post structure, light theme ---- */
+.cert-av { box-shadow: none; position: relative; }
 .cert-av::before { content: ""; position: absolute; inset: -3px; border-radius: 50%; z-index: -1; background: conic-gradient(from 20deg, #7ee8c3, #7aa2ff, #e58bff, #ffd37a, #7ee8c3); }
-.cert-av::after { content: ""; position: absolute; inset: -1px; border-radius: 50%; z-index: -1; background: #0b0e16; }
-.cert-who b { font-size: .95rem; font-weight: 600; color: #fff; }
-.cert-who small { color: #8b94a8; font-size: .78rem; }
-.cert-more { color: #cfd5e2; }
-.cert-art { aspect-ratio: 4 / 4.55; background: radial-gradient(120% 80% at 80% 0%, var(--g1), transparent 60%), radial-gradient(90% 70% at 0% 100%, var(--g2), transparent 60%), #070a12; }
-.cert-art::before { background-image: radial-gradient(rgb(255 255 255 / 16%) 1.1px, transparent 1.3px); mask-image: linear-gradient(180deg, #000, transparent 70%); -webkit-mask-image: linear-gradient(180deg, #000, transparent 70%); }
-.cert-art::after { width: 85%; left: auto; right: -22%; top: -18%; background: radial-gradient(closest-side, var(--g3), transparent); opacity: .85; filter: blur(6px); }
-.cert-kind { color: #b7c0d4; opacity: .9; }
-.cert-art h3 { color: #fff; font-size: 1.75rem; }
-.cert-seal { background: rgb(255 255 255 / 12%); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 30%); backdrop-filter: blur(6px); }
-.cert--bpk  { --g1: #3b4fb0; --g2: #b8893a; --g3: rgb(120 150 255 / 55%); }
-.cert--dico { --g1: #2b5bff; --g2: #7a3dff; --g3: rgb(110 170 255 / 55%); }
-.cert--skil { --g1: #0e9f6e; --g2: #1f6fd6; --g3: rgb(120 240 190 / 50%); }
-.cert--goog { --g1: #1a8f4a; --g2: #2a6fd0; --g3: rgb(130 240 170 / 45%); }
-.cert-actions { display: flex; align-items: center; gap: .9rem; padding: .75rem 1rem .1rem; color: #f2f4f8; }
+.cert-av::after { content: ""; position: absolute; inset: -1px; border-radius: 50%; z-index: -1; background: #fff; }
+.cert-art { aspect-ratio: 4 / 4.55; }
+.cert-actions { display: flex; align-items: center; gap: .9rem; padding: .75rem 1rem .1rem; color: var(--ink); }
 .cert-actions svg { display: block; }
 .cert-actions .cert-mark { margin-left: auto; }
 .cert-like { all: unset; display: grid; cursor: pointer; border-radius: 6px; }
+.cert-like:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .cert-like svg path { transition: fill .2s, stroke .2s, transform .25s var(--ease); transform-origin: center; }
 .cert-like[aria-pressed="true"] { color: #ff4d6a; }
 .cert-like[aria-pressed="true"] svg path { fill: currentColor; transform: scale(1.12); }
 .cert-foot { padding: .4rem 1rem 1.05rem; gap: .25rem; }
-.cert-id { font-family: var(--sans); font-weight: 600; font-size: .92rem; color: #fff; letter-spacing: 0; }
-.cert-cap { margin: 0; font-size: .9rem; line-height: 1.35; color: #d7dce8; }
-.cert-cap b { color: #fff; font-weight: 600; margin-right: .2rem; }
-.cert-date { color: #8b94a8; font-size: .78rem; }
-.cert-date span { color: #cfd5e2; }
-.cert-art--img { background: #fff; }
-.certs-arrow { background: #121722; border-color: rgb(255 255 255 / 12%); color: #fff; box-shadow: none; }
-.certs-arrow:hover:not(:disabled) { background: #1a2030; border-color: var(--lime); }
-.certs-nav .certs-dots button { background: #353c4d; }
-.certs-nav .certs-dots button:hover { background: #5a6378; }
-.certs-nav .certs-dots button[aria-current="true"] { background: var(--lime); }
-.certs-stage.flow:focus-visible, .certs-arrow:focus-visible { outline-color: var(--lime); }
-.certs-cta { display: flex; width: max-content; margin: clamp(1.6rem, 4vw, 2.6rem) auto 0; align-items: center; gap: 1rem; padding: .55rem .55rem .55rem 1.5rem; border-radius: 99px; background: #0e121b; border: 1px solid rgb(255 255 255 / 12%); color: #fff; font-weight: 600; text-decoration: none; transition: border-color .2s, transform .25s var(--ease); }
-.certs-cta i { font-style: normal; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: var(--lime); color: #05070c; font-size: 1.1rem; transition: transform .3s var(--ease); }
-.certs-cta:hover { border-color: var(--lime); }
+.cert-id { font-family: var(--sans); font-weight: 600; font-size: .92rem; color: var(--ink); letter-spacing: 0; }
+.cert-cap { margin: 0; font-size: .9rem; line-height: 1.35; color: var(--ink-2); }
+.cert-cap b { color: var(--ink); font-weight: 600; margin-right: .2rem; }
+.certs-cta { display: flex; width: max-content; margin: clamp(1.6rem, 4vw, 2.6rem) auto 0; align-items: center; gap: 1rem; padding: .55rem .55rem .55rem 1.5rem; border-radius: 99px; background: #fff; border: 1px solid var(--line); color: var(--ink); font-weight: 600; text-decoration: none; box-shadow: 0 10px 24px -14px rgb(15 20 32 / 35%); transition: border-color .2s, transform .25s var(--ease); }
+.certs-cta i { font-style: normal; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: var(--accent); color: #fff; font-size: 1.1rem; transition: transform .3s var(--ease); }
+.certs-cta:hover { border-color: var(--accent); }
 .certs-cta:hover i { transform: rotate(45deg); }
-.certs-cta:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
+.certs-cta:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
