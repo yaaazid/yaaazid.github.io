@@ -36,6 +36,13 @@
     .pal-trigger svg { width: 15px; height: 15px; opacity: .65; }
     .pal-trigger kbd { font: .72rem "IBM Plex Mono", ui-monospace, monospace; padding: .12rem .4rem; border: 1px solid #c3c9d4; border-radius: 5px; opacity: .75; }
     .pal-trigger + .btn { margin-left: 0; }
+    .theme-toggle { display: inline-grid; place-items: center; flex: none; width: 2.5rem; height: 2.5rem; margin-right: .5rem; padding: 0; border-radius: 50%; border: 1px solid #d3d8e1; background: rgb(255 255 255 / 70%); color: #0f1420; cursor: pointer; transition: border-color .2s, transform .25s; }
+    .theme-toggle:hover { border-color: #2455e6; }
+    .theme-toggle:active { transform: scale(.92); }
+    .theme-toggle svg { width: 18px; height: 18px; grid-area: 1 / 1; transition: transform .45s cubic-bezier(.2,.7,.1,1), opacity .25s; }
+    .theme-toggle .i-moon { opacity: 0; transform: rotate(-70deg) scale(.5); }
+    html[data-theme="dark"] .theme-toggle .i-sun { opacity: 0; transform: rotate(70deg) scale(.5); }
+    html[data-theme="dark"] .theme-toggle .i-moon { opacity: 1; transform: none; }
     @media (hover: none), (pointer: coarse), (max-width: 640px) { .pal-trigger kbd, .pal-trigger .lb { display: none; } .pal-trigger { padding: .55rem; width: 2.5rem; height: 2.5rem; justify-content: center; } .pal-trigger svg { width: 18px; height: 18px; } }
     @media (hover: none), (pointer: coarse) { .pal-foot { display: none; } }
     @media (prefers-reduced-motion: reduce) { .pal-back, .pal-box, .pal-toast { transition: none; } }
@@ -47,6 +54,7 @@
   const countries = ["Malaysia", "China", "Egypt", "Morocco", "Netherlands", "Belgium", "Germany", "Czech Republic", "Austria", "Slovakia", "Hungary", "Serbia", "Bulgaria", "Turkey", "Saudi Arabia", "Nepal", "Thailand", "Laos", "Vietnam", "Hong Kong", "Macau"];
   const skills = [["Laravel", "php backend"], ["React", "frontend"], ["Next.js", "nextjs react"], ["PHP", "backend"], ["JavaScript", "js"], ["Tailwind CSS", "tailwind css"], ["Bootstrap", "css"], ["Flutter", "mobile dart"], ["Dart", "flutter"], ["Firebase", "database mobile"], ["Node.js", "nodejs backend"], ["MySQL", "database sql"]];
   const items = [
+    { g: "Actions", ic: "◐", t: "Toggle dark / light mode", k: "theme dark light mode night", run: () => window.toggleTheme && window.toggleTheme() },
     { g: "Pages", ic: "⌂", t: "Home", k: "home", href: "/", key: "H" },
     { g: "Pages", ic: "◧", t: "Work", k: "work projects portfolio", href: "/work/", key: "W" },
     { g: "Pages", ic: "☺", t: "About", k: "about me bio bekasi indonesia developer", href: "/about/", key: "A" },
@@ -262,7 +270,12 @@
     const end = document.createElement("div");
     end.className = "pal-end";
     hdr.insertBefore(end, resumeBtn);
-    end.append(b, resumeBtn);
+    const t = document.createElement("button");
+    t.type = "button"; t.className = "theme-toggle"; t.setAttribute("data-theme-toggle", "");
+    t.innerHTML = `<svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>`;
+    const dark = document.documentElement.dataset.theme === "dark";
+    t.setAttribute("aria-pressed", String(dark)); t.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+    end.append(t, b, resumeBtn);
   }
   addEventListener("keydown", (e) => {
     if ((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === "k") {

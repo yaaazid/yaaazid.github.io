@@ -1,0 +1,52 @@
+/* Dark theme. Switched by html[data-theme="dark"] (see assets/js/layout/theme.js). */
+html.theme-anim, html.theme-anim body, html.theme-anim .header-inner, html.theme-anim .cert, html.theme-anim .card { transition: background-color .35s ease, color .35s ease, border-color .35s ease; }
+html[data-theme="dark"] {
+  --paper: #0c0f16;
+  --paper-2: #121722;
+  --paper-3: #1b2130;
+  --ink: #eef1f7;
+  --ink-2: #c7cedc;
+  --muted: #929bb0;
+  --line: #2a3244;
+  --line-soft: #1e2533;
+  --accent: #6288ff;
+  --accent-soft: #34467f;
+  --on-accent: #0a0d14;
+  color-scheme: dark;
+}
+html[data-theme="dark"] body:before { mix-blend-mode: screen; opacity: .05; }
+html[data-theme="dark"] ::selection { background: var(--accent); color: #0a0d14; }
+
+/* top bar + its buttons */
+html[data-theme="dark"] body .header.scrolled .header-inner[data-astro-cid-nen7h5rs]::before {
+  background: linear-gradient(135deg, rgb(24 29 42 / 62%), rgb(18 22 33 / 48%) 50%, rgb(24 29 42 / 58%));
+  box-shadow: 0 12px 32px rgb(0 0 0 / 45%), 0 0 0 1px rgb(255 255 255 / 10%), inset 0 1px 1px rgb(255 255 255 / 14%);
+}
+html[data-theme="dark"] .pal-trigger, html[data-theme="dark"] .theme-toggle { background: rgb(22 27 40 / 80%); border-color: #2f384d; color: #eef1f7; }
+html[data-theme="dark"] .pal-trigger:hover, html[data-theme="dark"] .theme-toggle:hover { border-color: var(--accent); }
+html[data-theme="dark"] .pal-trigger kbd { border-color: #3a445b; }
+
+/* the footer is a dark block in both themes */
+html[data-theme="dark"] .footer { --ink: #05070c; --paper: #eef1f7; --accent-soft: #7a90d6; border-top: 1px solid var(--line-soft); }
+
+/* certificates carousel */
+html[data-theme="dark"] .cert { background: #0f1420; border-color: rgb(255 255 255 / 9%); box-shadow: 0 24px 48px -22px rgb(0 0 0 / 80%); }
+html[data-theme="dark"] .cert-av::after { background: #0f1420; }
+html[data-theme="dark"] .cert--bpk  { --bg: linear-gradient(150deg, #1d2a5e, #2a3a7c 55%, #5b4a2a); }
+html[data-theme="dark"] .cert--dico { --bg: linear-gradient(150deg, #16265e, #22388a 60%, #3a2a78); }
+html[data-theme="dark"] .cert--skil { --bg: linear-gradient(150deg, #0d3a2c, #11553f 60%, #35501a); }
+html[data-theme="dark"] .cert--goog { --bg: linear-gradient(150deg, #0e3a22, #14543a 55%, #163a63); }
+html[data-theme="dark"] .cert-art::before { background-image: radial-gradient(rgb(255 255 255 / 14%) 1.2px, transparent 1.4px); }
+html[data-theme="dark"] .cert-art::after { background: radial-gradient(closest-side, rgb(255 255 255 / 12%), transparent); }
+html[data-theme="dark"] .cert-seal { background: rgb(255 255 255 / 14%); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 30%); }
+html[data-theme="dark"] .cert-art--img { background: #fff; }
+html[data-theme="dark"] .cert-art--doc img { box-shadow: 0 14px 28px -12px rgb(0 0 0 / 70%); }
+html[data-theme="dark"] .certs-arrow, html[data-theme="dark"] .certs-cta { background: #121722; border-color: rgb(255 255 255 / 14%); color: #eef1f7; }
+html[data-theme="dark"] .certs-arrow:hover:not(:disabled), html[data-theme="dark"] .certs-cta:hover { background: #1a2030; border-color: var(--accent); }
+html[data-theme="dark"] .certs-cta i { color: #0a0d14; }
+html[data-theme="dark"] .certs-nav .certs-dots button { background: #353c4d; }
+
+/* journey (experiences) */
+html[data-theme="dark"] .journey-stop { background: #10151f; border-color: var(--line); }
+html[data-theme="dark"] .journey-pill { background: #141a27; color: var(--ink-2); border-color: var(--line); }
+html[data-theme="dark"] .wmap { filter: brightness(.78) saturate(.9); }
