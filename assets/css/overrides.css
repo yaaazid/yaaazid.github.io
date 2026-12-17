@@ -122,3 +122,11 @@ nav.dock ul li a[href],nav.dock ul li a[href]:hover{height:3.9rem;padding-top:.1
 /* dock text: near-black with a thick white halo so labels stay readable over the chrome reflections */
 nav.dock ul li a[href],nav.dock ul li a[href]:hover{color:#05070d;font-weight:700;text-shadow:0 0 10px #fff,0 0 4px #fff,0 0 2px #fff}
 nav.dock ul li a[href] svg{filter:drop-shadow(0 0 3px rgb(255 255 255/95%)) drop-shadow(0 0 1px #fff)}
+
+/* dock: icons only; the label shows on the current page and on hover/focus (kept in the DOM for screen readers) */
+nav.dock ul li a[href]{justify-content:flex-start;padding-top:.9rem}
+nav.dock ul li a[href] svg.dock-icon{width:1.75rem;height:1.75rem}
+nav.dock ul li a[href] .dock-label{position:absolute;left:50%;bottom:.6rem;transform:translateX(-50%);width:max-content;opacity:0;pointer-events:none;transition:opacity .25s ease}
+nav.dock ul li a[aria-current="page"] .dock-label,nav.dock ul li a:focus-visible .dock-label{opacity:1}
+@media (hover:hover){nav.dock ul li a[href]:hover .dock-label{opacity:1}}
+@media (pointer:coarse){nav.dock.lifted ul li a[href] .dock-label{opacity:0}}
