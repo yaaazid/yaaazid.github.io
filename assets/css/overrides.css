@@ -134,5 +134,5 @@ nav.dock ul li a[aria-current="page"] .dock-label,nav.dock ul li a:focus-visible
 /* flicker fix: no filter on the animated images (a drop-shadow filter re-rasterised every frame and the shadow was clipped at tile edges while scrolling).
    The soft shadow is a separate, static layer instead. */
 nav.dock[data-astro-cid-4pg35wjo]::before{filter:none !important;will-change:transform;transform:translateZ(0);backface-visibility:hidden}
-nav.dock[data-astro-cid-4pg35wjo]::after{content:"";position:absolute;z-index:-2;left:8%;right:8%;top:35%;bottom:2px;border-radius:999px;pointer-events:none;box-shadow:0 12px 22px -8px rgb(40 52 90/32%)}
+nav.dock[data-astro-cid-4pg35wjo]::after{content:"";position:absolute;z-index:-2;left:4%;right:4%;top:55%;bottom:-14px;border-radius:50%;pointer-events:none;background:radial-gradient(ellipse closest-side at 50% 45%,rgb(40 52 90/30%),rgb(40 52 90/14%) 55%,rgb(40 52 90/0%))}
 nav.dock .dock-pill,nav.dock.lifted .dock-pill{filter:none !important;will-change:transform}
