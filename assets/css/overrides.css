@@ -80,7 +80,7 @@ a, button, summary, [role=button], input, select, textarea { touch-action: manip
 
 /* 3D chrome pill (three.js render, media/ui/btn-chrome.webp): "View my work" on the home hero */
 a.btn.btn--chrome,a.btn.btn--chrome:hover,a.btn.btn--chrome:focus-visible{position:relative;isolation:isolate;color:#1b2233;font-weight:600;letter-spacing:.01em;border:0;border-radius:999px;
-  background:url(/media/ui/btn-chrome.webp) center/100% 100% no-repeat transparent;
+  background:url(/media/ui/btn-liquid.webp) center/100% 100% no-repeat transparent;
   filter:drop-shadow(0 10px 10px rgb(40 52 90/32%)) drop-shadow(0 2px 2px rgb(40 52 90/25%));
   text-shadow:0 1px 0 rgb(255 255 255/85%);transition:transform .35s cubic-bezier(.2,.8,.2,1),filter .35s}
 a.btn.btn--chrome::after{content:"";position:absolute;z-index:-1;inset:0;border-radius:inherit;background:linear-gradient(115deg,transparent 35%,rgb(255 255 255/80%) 50%,transparent 65%);background-size:260% 100%;background-position:130% 0;transition:background-position .8s ease;pointer-events:none}
@@ -88,3 +88,7 @@ a.btn.btn--chrome::after{content:"";position:absolute;z-index:-1;inset:0;border-
 a.btn.btn--chrome:hover::after{background-position:-30% 0}}
 a.btn.btn--chrome:active{transform:translateY(1px) scale(.98)}
 a.btn.btn--chrome,a.btn.btn--chrome:hover,a.btn.btn--chrome:focus-visible{box-shadow:none;padding-bottom:calc(var(--btn-pb, 0px) + 7px);text-shadow:0 0 6px rgb(255 255 255/90%),0 1px 0 #fff}
+/* liquid-metal button: animated WebP (looping three.js render); still frame for lite devices / reduced motion */
+a.btn.btn--chrome,a.btn.btn--chrome:hover,a.btn.btn--chrome:focus-visible{padding-bottom:2px;padding-left:34px;padding-right:34px;font-weight:700;text-shadow:0 0 8px rgb(255 255 255/95%),0 0 3px rgb(255 255 255/90%),0 1px 0 #fff}
+.lite a.btn.btn--chrome{background-image:url(/media/ui/btn-liquid-still.webp)}
+@media (prefers-reduced-motion:reduce){a.btn.btn--chrome{background-image:url(/media/ui/btn-liquid-still.webp)}}
