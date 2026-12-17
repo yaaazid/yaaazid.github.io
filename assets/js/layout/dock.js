@@ -25,12 +25,10 @@
   pill.className = "dock-pill";
   pill.setAttribute("aria-hidden", "true");
   list.append(pill);
-  // Hover extras: a sheen that follows the pointer along the chrome, and two beads of liquid that
-  // lag behind the droplet and pull away from it when it moves fast.
+  // Hover extra: a sheen that follows the pointer along the chrome.
   const glare = Object.assign(document.createElement("li"), { className: "dock-glare" });
-  const beads = [11, 7].map((size) => Object.assign(document.createElement("li"), { className: "dock-bead" }));
-  beads.forEach((b, i) => { b.style.width = b.style.height = `${[11, 7][i]}px`; b._x = 0; b._v = 0; });
-  [glare, ...beads].forEach((el) => { el.setAttribute("aria-hidden", "true"); list.append(el); });
+  glare.setAttribute("aria-hidden", "true");
+  list.append(glare);
 
   // Edge refraction with a slight colour split. Only Chromium bends a backdrop through an SVG
   // filter; other browsers keep the clear glass capsule and the enlarged icon.
@@ -129,13 +127,6 @@
     glare.style.opacity = String(0.9 * Math.max(0, Math.min(1, spot.t)));
     glare.style.height = `${b.h + 14}px`;
     glare.style.transform = `translate(${spot.x - 80}px, ${b.y - 7}px)`;
-    // trailing beads of liquid
-    beads.forEach((bd, i) => {
-      const gap = bd._x - spot.x, size = [11, 7][i];
-      const show = Math.min(1, Math.abs(gap) / 16) * Math.max(0, Math.min(1, spot.t));
-      bd.style.opacity = String(show);
-      bd.style.transform = `translate(${bd._x - size / 2}px, ${b.y + b.h * (0.5 + 0.2 * i) - size / 2}px) scale(${0.5 + 0.5 * show}, ${0.5 + 0.5 * show})`;
-    });
   }
   function tick(now) {
     const passed = Math.min((now - last) / 1000, 0.05);
@@ -147,11 +138,10 @@
       spring("w", width, 380, 36, dt);
       spring("t", up, 420, 27, dt);
       spring("s", lifted ? Math.min(Math.abs(speed.x) / 1700, 0.42) : 0, 520, 19, dt);
-      beads.forEach((bd, i) => { bd._v += ((spot.x - bd._x) * [70, 42][i] - bd._v * [11, 9][i]) * dt; bd._x += bd._v * dt; });
     }
     const still = Math.abs(goal - spot.x) < 0.2 && Math.abs(speed.x) < 4 && Math.abs(width - spot.w) < 0.2
-      && beads.every((bd) => Math.abs(bd._x - spot.x) < 0.4 && Math.abs(bd._v) < 4) && Math.abs(up - spot.t) < 0.003 && Math.abs(speed.t) < 0.03 && Math.abs(spot.s) < 0.003 && Math.abs(speed.s) < 0.03;
-    if (still) { Object.assign(spot, { x: goal, w: width, t: up, s: 0 }); beads.forEach((bd) => { bd._x = goal; bd._v = 0; }); }
+      && Math.abs(up - spot.t) < 0.003 && Math.abs(speed.t) < 0.03 && Math.abs(spot.s) < 0.003 && Math.abs(speed.s) < 0.03;
+    if (still) Object.assign(spot, { x: goal, w: width, t: up, s: 0 });
     paint();
     frame = still ? 0 : requestAnimationFrame(tick);
   }
@@ -167,7 +157,7 @@
     }
   }
   function jump() { // place without animating
-    if (active) { Object.assign(spot, { x: goal || middle(active), w: box(active).w }); beads.forEach((bd) => { bd._x = spot.x; bd._v = 0; }); }
+    if (active) Object.assign(spot, { x: goal || middle(active), w: box(active).w });
     paint();
   }
   function lift(on) {
@@ -188,7 +178,7 @@
     const hidden = !active;
     active = link;
     goal = x === undefined ? middle(link) : x;
-    if (hidden) { Object.assign(spot, { x: goal, w: box(link).w }); beads.forEach((bd) => { bd._x = goal; bd._v = 0; }); }
+    if (hidden) Object.assign(spot, { x: goal, w: box(link).w });
     lift(glass);
     run();
   }
