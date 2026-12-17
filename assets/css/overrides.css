@@ -113,3 +113,8 @@ nav.dock ul li a[aria-current="page"],nav.dock:not(.ready) ul li a[aria-current=
 .lite nav.dock[data-astro-cid-4pg35wjo]::before{background-image:url(/media/ui/dock-liquid-still.webp)}
 .lite nav.dock .dock-pill,.lite nav.dock.lifted .dock-pill{background-image:url(/media/ui/dock-drop-still.webp) !important}
 @media (prefers-reduced-motion:reduce){nav.dock[data-astro-cid-4pg35wjo]::before{background-image:url(/media/ui/dock-liquid-still.webp)}nav.dock .dock-pill,nav.dock.lifted .dock-pill{background-image:url(/media/ui/dock-drop-still.webp) !important}}
+
+/* dock: a bit taller/roomier, same font size */
+nav.dock[data-astro-cid-4pg35wjo],nav.dock.engaged[data-astro-cid-4pg35wjo],.lite nav.dock[data-astro-cid-4pg35wjo]{padding:.6rem .7rem !important}
+nav.dock ul li a[href],nav.dock ul li a[href]:hover{height:3.9rem;padding-top:.15rem}
+@media (max-width:1100px){.promo{bottom:calc(max(1rem,env(safe-area-inset-bottom)) + 5.9rem) !important}}
