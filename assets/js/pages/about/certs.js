@@ -11,6 +11,7 @@
   let active = Math.min(3, cards.length - 1), step = 220, drag = null, size = { w: 300, h: 420 };
 
   cards.forEach((c, i) => c.addEventListener("click", () => { if (!moved) go(i); }));
+  stage.querySelectorAll(".cert-like").forEach((b) => b.addEventListener("click", (e) => { e.stopPropagation(); const on = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", String(on)); }));
   const arrow = (dir) => {
     const b = document.createElement("button");
     b.type = "button"; b.className = "certs-arrow"; b.setAttribute("aria-label", dir < 0 ? "Previous certificate" : "Next certificate");
