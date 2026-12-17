@@ -22,8 +22,8 @@ html[data-theme="dark"] body .header.scrolled .header-inner[data-astro-cid-nen7h
   background: linear-gradient(135deg, rgb(24 29 42 / 62%), rgb(18 22 33 / 48%) 50%, rgb(24 29 42 / 58%));
   box-shadow: 0 12px 32px rgb(0 0 0 / 45%), 0 0 0 1px rgb(255 255 255 / 10%), inset 0 1px 1px rgb(255 255 255 / 14%);
 }
-html[data-theme="dark"] .pal-trigger, html[data-theme="dark"] .theme-toggle { background: rgb(22 27 40 / 80%); border-color: #2f384d; color: #eef1f7; }
-html[data-theme="dark"] .pal-trigger:hover, html[data-theme="dark"] .theme-toggle:hover { border-color: var(--accent); }
+html[data-theme="dark"] .pal-trigger { background: rgb(22 27 40 / 80%); border-color: #2f384d; color: #eef1f7; }
+html[data-theme="dark"] .pal-trigger:hover { border-color: var(--accent); }
 html[data-theme="dark"] .pal-trigger kbd { border-color: #3a445b; }
 
 /* the footer is a dark block in both themes */
@@ -50,3 +50,8 @@ html[data-theme="dark"] .certs-nav .certs-dots button { background: #353c4d; }
 html[data-theme="dark"] .journey-stop { background: #10151f; border-color: var(--line); }
 html[data-theme="dark"] .journey-pill { background: #141a27; color: var(--ink-2); border-color: var(--line); }
 html[data-theme="dark"] .wmap { filter: brightness(.78) saturate(.9); }
+
+/* circular reveal when the theme changes (View Transitions) */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-old(root) { z-index: 1; }
+::view-transition-new(root) { z-index: 2; }

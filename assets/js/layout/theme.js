@@ -15,12 +15,29 @@
   apply(saved() === "dark" ? "dark" : "light");
   window.toggleTheme = () => {
     const next = root.dataset.theme === "dark" ? "light" : "dark";
+    const done = () => {
+      try { localStorage.setItem(KEY, next); } catch {}
+      dispatchEvent(new CustomEvent("themechange", { detail: next }));
+    };
+    const btn = document.querySelector("[data-theme-toggle]");
+    const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (document.startViewTransition && btn && !calm) {
+      const r = btn.getBoundingClientRect();
+      const x = r.left + r.width / 2, y = r.top + r.height / 2;
+      const rad = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+      const vt = document.startViewTransition(() => apply(next));
+      vt.ready.then(() => root.animate(
+        { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${rad}px at ${x}px ${y}px)`] },
+        { duration: 750, easing: "cubic-bezier(.5,0,.2,1)", pseudoElement: "::view-transition-new(root)" }
+      )).catch(() => {});
+      vt.finished.finally(done);
+      return;
+    }
     root.classList.add("theme-anim");
     apply(next);
-    try { localStorage.setItem(KEY, next); } catch {}
+    done();
     clearTimeout(window.__themeT);
     window.__themeT = setTimeout(() => root.classList.remove("theme-anim"), 450);
-    dispatchEvent(new CustomEvent("themechange", { detail: next }));
   };
   addEventListener("DOMContentLoaded", () => apply(root.dataset.theme));
   document.addEventListener("click", (e) => { if (e.target.closest("[data-theme-toggle]")) window.toggleTheme(); });

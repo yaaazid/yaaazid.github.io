@@ -36,13 +36,26 @@
     .pal-trigger svg { width: 15px; height: 15px; opacity: .65; }
     .pal-trigger kbd { font: .72rem "IBM Plex Mono", ui-monospace, monospace; padding: .12rem .4rem; border: 1px solid #c3c9d4; border-radius: 5px; opacity: .75; }
     .pal-trigger + .btn { margin-left: 0; }
-    .theme-toggle { display: inline-grid; place-items: center; flex: none; width: 2.5rem; height: 2.5rem; margin-right: .5rem; padding: 0; border-radius: 50%; border: 1px solid #d3d8e1; background: rgb(255 255 255 / 70%); color: #0f1420; cursor: pointer; transition: border-color .2s, transform .25s; }
-    .theme-toggle:hover { border-color: #2455e6; }
-    .theme-toggle:active { transform: scale(.92); }
-    .theme-toggle svg { width: 18px; height: 18px; grid-area: 1 / 1; transition: transform .45s cubic-bezier(.2,.7,.1,1), opacity .25s; }
-    .theme-toggle .i-moon { opacity: 0; transform: rotate(-70deg) scale(.5); }
-    html[data-theme="dark"] .theme-toggle .i-sun { opacity: 0; transform: rotate(70deg) scale(.5); }
-    html[data-theme="dark"] .theme-toggle .i-moon { opacity: 1; transform: none; }
+    .theme-toggle { position: relative; flex: none; width: 66px; height: 34px; margin-right: .6rem; padding: 0; border: 0; border-radius: 99px; overflow: hidden; cursor: pointer; isolation: isolate; background: linear-gradient(180deg, #5db4ff 0%, #b6e0ff 100%); box-shadow: inset 0 2px 5px rgb(10 40 90 / 35%), inset 0 -1px 0 rgb(255 255 255 / 45%), 0 0 0 1px rgb(15 20 32 / 14%); transition: box-shadow .4s; -webkit-tap-highlight-color: transparent; }
+    .theme-toggle::before { content: ""; position: absolute; inset: 0; z-index: 0; background: linear-gradient(180deg, #0a1030 0%, #1f2f6b 100%); opacity: 0; transition: opacity .55s; }
+    .theme-toggle:focus-visible { outline: 2px solid #2455e6; outline-offset: 3px; }
+    .theme-toggle .tt-stars { position: absolute; z-index: 1; left: 10px; top: 8px; width: 2px; height: 2px; border-radius: 50%; background: #fff; opacity: 0; transform: translateX(14px) scale(.4); transition: opacity .5s .1s, transform .6s .05s cubic-bezier(.2,.8,.2,1); box-shadow: 9px 6px 0 #fff, 19px -1px 0 1px #fff, 24px 11px 0 #fff, 4px 14px 0 -.4px #cfd8ff, 31px 4px 0 -.3px #cfd8ff, 14px 17px 0 #fff; animation: tt-twinkle 2.6s ease-in-out infinite; }
+    .theme-toggle .tt-cloud { position: absolute; z-index: 1; right: 7px; bottom: 5px; width: 24px; height: 9px; border-radius: 9px; background: #fff; box-shadow: -5px -4px 0 -1px #fff, 5px -5px 0 0 #fff, -14px 2px 0 -2px rgb(255 255 255 / 85%); opacity: .95; transition: transform .6s cubic-bezier(.5,0,.3,1), opacity .4s; }
+    .theme-toggle .tt-knob { position: absolute; z-index: 2; top: 3px; left: 3px; width: 28px; height: 28px; border-radius: 50%; background: radial-gradient(circle at 34% 30%, #fffbd6 0 14%, #ffd23f 48%, #ff9f1c 100%); box-shadow: 0 0 0 5px rgb(255 214 90 / 32%), 0 0 0 10px rgb(255 214 90 / 14%), 0 3px 7px rgb(80 40 0 / 35%); transition: transform .7s cubic-bezier(.34,1.56,.55,1), width .25s, background .5s, box-shadow .5s; }
+    .theme-toggle .tt-knob::before, .theme-toggle .tt-knob::after { content: ""; position: absolute; border-radius: 50%; background: rgb(120 130 160 / 45%); box-shadow: inset 1px 1px 2px rgb(60 70 100 / 45%); opacity: 0; transition: opacity .4s .2s; }
+    .theme-toggle .tt-knob::before { width: 7px; height: 7px; left: 14px; top: 6px; }
+    .theme-toggle .tt-knob::after { width: 5px; height: 5px; left: 7px; top: 16px; }
+    .theme-toggle:active .tt-knob { width: 34px; }
+    html[data-theme="dark"] .theme-toggle { box-shadow: inset 0 2px 6px rgb(0 0 0 / 55%), 0 0 0 1px rgb(255 255 255 / 14%); }
+    html[data-theme="dark"] .theme-toggle::before { opacity: 1; }
+    html[data-theme="dark"] .theme-toggle .tt-stars { opacity: 1; transform: none; }
+    html[data-theme="dark"] .theme-toggle .tt-cloud { opacity: 0; transform: translateY(18px); }
+    html[data-theme="dark"] .theme-toggle .tt-knob { transform: translateX(32px); background: radial-gradient(circle at 34% 30%, #fff 0 12%, #e4e8f4 45%, #aeb7cf 100%); box-shadow: 0 0 0 5px rgb(190 205 255 / 20%), 0 0 0 10px rgb(190 205 255 / 8%), 0 3px 7px rgb(0 0 0 / 50%); }
+    html[data-theme="dark"] .theme-toggle:active .tt-knob { transform: translateX(26px); }
+    html[data-theme="dark"] .theme-toggle .tt-knob::before, html[data-theme="dark"] .theme-toggle .tt-knob::after { opacity: 1; }
+    @keyframes tt-twinkle { 50% { filter: brightness(.55); } }
+    @media (pointer: coarse) { .theme-toggle { height: 36px; width: 68px; } .theme-toggle .tt-knob { width: 30px; height: 30px; } html[data-theme="dark"] .theme-toggle .tt-knob { transform: translateX(32px); } }
+    @media (prefers-reduced-motion: reduce) { .theme-toggle *, .theme-toggle::before { transition-duration: .01s !important; animation: none !important; } }
     @media (hover: none), (pointer: coarse), (max-width: 640px) { .pal-trigger kbd, .pal-trigger .lb { display: none; } .pal-trigger { padding: .55rem; width: 2.5rem; height: 2.5rem; justify-content: center; } .pal-trigger svg { width: 18px; height: 18px; } }
     @media (hover: none), (pointer: coarse) { .pal-foot { display: none; } }
     @media (prefers-reduced-motion: reduce) { .pal-back, .pal-box, .pal-toast { transition: none; } }
@@ -272,7 +285,7 @@
     hdr.insertBefore(end, resumeBtn);
     const t = document.createElement("button");
     t.type = "button"; t.className = "theme-toggle"; t.setAttribute("data-theme-toggle", "");
-    t.innerHTML = `<svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>`;
+    t.innerHTML = '<span class="tt-stars"></span><span class="tt-cloud"></span><span class="tt-knob"></span>';
     const dark = document.documentElement.dataset.theme === "dark";
     t.setAttribute("aria-pressed", String(dark)); t.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
     end.append(t, b, resumeBtn);
