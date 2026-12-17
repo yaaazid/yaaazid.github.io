@@ -78,3 +78,6 @@
 .certs-cta:hover { border-color: var(--accent); }
 .certs-cta:hover i { transform: rotate(45deg); }
 .certs-cta:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.cert-art--doc { justify-content: flex-start; padding: 1rem 1rem 1.1rem; gap: .9rem; }
+.cert-art--doc img { position: relative; z-index: 1; width: 100%; height: auto; margin: auto 0; border-radius: 8px; box-shadow: 0 14px 28px -14px rgb(15 20 32 / 45%), 0 0 0 1px rgb(15 20 32 / 8%); pointer-events: none; -webkit-user-drag: none; }
+.cert-art--doc .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
