@@ -135,7 +135,7 @@
       ic.style.transform = near > 0.01 ? `translateY(${-9 * near}px) rotate(${d * -14 * near}deg) scale(${1 + 0.5 * near})` : "";
       const r = ripples[i];
       if (!r) return;
-      const amp = near * (2 + 11 * pace);
+      const amp = near * (7 + 15 * pace);
       if (amp > 0.35) {
         r.turb.setAttribute("baseFrequency", `${(0.03 + 0.009 * Math.sin(t * 2.3 + i)).toFixed(4)} ${(0.045 + 0.01 * Math.cos(t * 1.8 + i)).toFixed(4)}`);
         r.disp.setAttribute("scale", amp.toFixed(2));
