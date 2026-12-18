@@ -12,8 +12,13 @@
       b.setAttribute("aria-label", t === "dark" ? "Switch to light mode" : "Switch to dark mode");
     });
   };
-  apply(saved() === "dark" ? "dark" : "light");
+  // Phones: always light, no toggle (the saved choice is kept for desktop).
+  const phone = matchMedia("(max-width: 767px), (pointer: coarse) and (max-width: 1024px)");
+  const want = () => (!phone.matches && saved() === "dark" ? "dark" : "light");
+  apply(want());
+  phone.addEventListener?.("change", () => apply(want()));
   window.toggleTheme = () => {
+    if (phone.matches) return;
     const next = root.dataset.theme === "dark" ? "light" : "dark";
     const done = () => {
       try { localStorage.setItem(KEY, next); } catch {}
@@ -39,6 +44,6 @@
     clearTimeout(window.__themeT);
     window.__themeT = setTimeout(() => root.classList.remove("theme-anim"), 450);
   };
-  addEventListener("DOMContentLoaded", () => apply(root.dataset.theme));
+  addEventListener("DOMContentLoaded", () => apply(want()));
   document.addEventListener("click", (e) => { if (e.target.closest("[data-theme-toggle]")) window.toggleTheme(); });
 })();

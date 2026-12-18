@@ -54,6 +54,7 @@
     html[data-theme="dark"] .theme-toggle:active .tt-knob { transform: translateX(26px); }
     html[data-theme="dark"] .theme-toggle .tt-knob::before, html[data-theme="dark"] .theme-toggle .tt-knob::after { opacity: 1; }
     @keyframes tt-twinkle { 50% { filter: brightness(.55); } }
+    @media (max-width: 767px), (pointer: coarse) and (max-width: 1024px) { .theme-toggle { display: none !important; } }
     @media (pointer: coarse) { .theme-toggle { height: 36px; width: 68px; } .theme-toggle .tt-knob { width: 30px; height: 30px; } html[data-theme="dark"] .theme-toggle .tt-knob { transform: translateX(32px); } }
     @media (prefers-reduced-motion: reduce) { .theme-toggle *, .theme-toggle::before { transition-duration: .01s !important; animation: none !important; } }
     @media (hover: none), (pointer: coarse), (max-width: 640px) { .pal-trigger kbd, .pal-trigger .lb { display: none; } .pal-trigger { padding: .55rem; width: 2.5rem; height: 2.5rem; justify-content: center; } .pal-trigger svg { width: 18px; height: 18px; } }
@@ -67,7 +68,7 @@
   const countries = ["Malaysia", "China", "Egypt", "Morocco", "Netherlands", "Belgium", "Germany", "Czech Republic", "Austria", "Slovakia", "Hungary", "Serbia", "Bulgaria", "Turkey", "Saudi Arabia", "Nepal", "Thailand", "Laos", "Vietnam", "Hong Kong", "Macau"];
   const skills = [["Laravel", "php backend"], ["React", "frontend"], ["Next.js", "nextjs react"], ["PHP", "backend"], ["JavaScript", "js"], ["Tailwind CSS", "tailwind css"], ["Bootstrap", "css"], ["Flutter", "mobile dart"], ["Dart", "flutter"], ["Firebase", "database mobile"], ["Node.js", "nodejs backend"], ["MySQL", "database sql"]];
   const items = [
-    { g: "Actions", ic: "◐", t: "Toggle dark / light mode", k: "theme dark light mode night", run: () => window.toggleTheme && window.toggleTheme() },
+    { g: "Actions", ic: "◐", t: "Toggle dark / light mode", k: "theme dark light mode night", run: () => window.toggleTheme && window.toggleTheme(), phoneHide: true },
     { g: "Pages", ic: "⌂", t: "Home", k: "home", href: "/", key: "H" },
     { g: "Pages", ic: "◧", t: "Work", k: "work projects portfolio", href: "/work/", key: "W" },
     { g: "Pages", ic: "☺", t: "About", k: "about me bio bekasi indonesia developer", href: "/about/", key: "A" },
@@ -108,6 +109,7 @@
       g: "Links", ic: "↗", t, k: t.toLowerCase() + " social", ext: m,
     })),
   ].filter((i) => {
+    if (i.phoneHide && matchMedia("(max-width: 767px), (pointer: coarse) and (max-width: 1024px)").matches) return false;
     if (!i.ext) return true;
     const a = [...document.querySelectorAll("footer a[href]")].find((x) => x.href.includes(i.ext));
     if (!a) return false;
