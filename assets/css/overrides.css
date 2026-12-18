@@ -143,6 +143,8 @@ nav.dock .dock-icon{transform-origin:50% 75%;will-change:transform}
 html[data-theme="dark"] nav.dock .dock-glare{mix-blend-mode:overlay}
 .lite nav.dock .dock-glare{display:none}
 
-/* dock text: engraved into the chrome (dark steel with a light lower edge and a dark upper edge) */
-nav.dock ul li a[href],nav.dock ul li a[href]:hover{color:#2a3246;font-weight:800;letter-spacing:.02em;text-shadow:0 1px 0 rgb(255 255 255/95%),0 -1px 0 rgb(0 0 0/26%)}
-nav.dock ul li a[href] svg{stroke:#2a3246;stroke-width:2;filter:drop-shadow(0 1px 0 rgb(255 255 255/95%)) drop-shadow(0 -1px 0 rgb(0 0 0/30%))}
+/* dock text: clean ink icons, and the page name floats above the bar in a frosted-glass chip */
+nav.dock ul li a[href],nav.dock ul li a[href]:hover{color:#0e1424;text-shadow:none}
+nav.dock ul li a[href] svg{stroke:#0e1424;stroke-width:1.8;filter:none}
+nav.dock ul li a[href] .dock-label{bottom:auto;top:-2.3rem;z-index:9;padding:.3rem .7rem;border-radius:99px;font-size:.72rem;font-weight:700;letter-spacing:.01em;color:#0e1424;text-shadow:none;background:rgb(255 255 255/88%);box-shadow:0 0 0 1px rgb(15 20 40/12%),0 10px 20px -8px rgb(10 15 35/40%);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+html[data-theme="dark"] nav.dock ul li a[href] .dock-label{background:rgb(14 18 30/86%);color:#eef1f7;box-shadow:0 0 0 1px rgb(255 255 255/14%),0 10px 20px -8px rgb(0 0 0/60%)}
