@@ -33,6 +33,16 @@
   // Edge refraction with a slight colour split. Only Chromium bends a backdrop through an SVG
   // filter; other browsers keep the clear glass capsule and the enlarged icon.
   const lite = () => document.documentElement.classList.contains("lite"); // weak device: no SVG lens (see perf.js)
+
+  // Liquid icons: every icon gets its own ripple filter. Its strength follows how close the droplet is
+  // and how fast it moves, so the icons wobble like they are under the surface of the same liquid.
+  const ripples = [];
+  if (!reduced && !lite()) {
+    document.body.insertAdjacentHTML("beforeend", `<svg width="0" height="0" style="position:absolute" aria-hidden="true">${links.map((a, i) =>
+      `<filter id="dock-ripple-${i}" x="-35%" y="-35%" width="170%" height="170%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.035 0.05" numOctaves="2" seed="${i + 3}" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="0" xChannelSelector="R" yChannelSelector="G"/></filter>`).join("")}</svg>`);
+    links.forEach((a, i) => ripples.push({ turb: document.querySelector(`#dock-ripple-${i} feTurbulence`), disp: document.querySelector(`#dock-ripple-${i} feDisplacementMap`), on: false }));
+  }
+
   const bends = !lite() && /Chrome\//.test(navigator.userAgent) && CSS.supports("backdrop-filter", "url(#dock-lens)");
   let map = null;
   if (bends) {
@@ -99,7 +109,7 @@
     speed[key] += ((to - spot[key]) * stiffness - speed[key] * damping) * dt;
     spot[key] += speed[key] * dt;
   }
-  function paint() {
+  function paint(now = performance.now()) {
     pill.style.opacity = active ? "1" : "0";
     if (!active) return;
     const b = box(active);
@@ -116,12 +126,21 @@
       pill.style.transform = `translate(${spot.x - w / 2}px, ${b.y - (h - b.h) / 2}px)`;
     }
     // fisheye: icons swell, lift and lean towards the droplet as it passes
-    links.forEach((a) => {
+    const t = now / 1000, pace = Math.min(1, Math.abs(speed.x) / 900);
+    links.forEach((a, i) => {
       const ic = a._ic || (a._ic = a.querySelector(".dock-icon"));
       if (!ic) return;
       const bx = box(a), d = (spot.x - middle(a)) / bx.w;
       const near = Math.exp(-((d / 0.62) ** 2)) * Math.max(0, spot.t);
       ic.style.transform = near > 0.01 ? `translateY(${-9 * near}px) rotate(${d * -14 * near}deg) scale(${1 + 0.5 * near})` : "";
+      const r = ripples[i];
+      if (!r) return;
+      const amp = near * (2 + 11 * pace);
+      if (amp > 0.35) {
+        r.turb.setAttribute("baseFrequency", `${(0.03 + 0.009 * Math.sin(t * 2.3 + i)).toFixed(4)} ${(0.045 + 0.01 * Math.cos(t * 1.8 + i)).toFixed(4)}`);
+        r.disp.setAttribute("scale", amp.toFixed(2));
+        if (!r.on) { ic.style.filter = `url(#dock-ripple-${i})`; r.on = true; }
+      } else if (r.on) { ic.style.filter = ""; r.on = false; }
     });
     // sheen under the pointer
     glare.style.opacity = String(0.9 * Math.max(0, Math.min(1, spot.t)));
@@ -142,8 +161,8 @@
     const still = Math.abs(goal - spot.x) < 0.2 && Math.abs(speed.x) < 4 && Math.abs(width - spot.w) < 0.2
       && Math.abs(up - spot.t) < 0.003 && Math.abs(speed.t) < 0.03 && Math.abs(spot.s) < 0.003 && Math.abs(speed.s) < 0.03;
     if (still) Object.assign(spot, { x: goal, w: width, t: up, s: 0 });
-    paint();
-    frame = still ? 0 : requestAnimationFrame(tick);
+    paint(now);
+    frame = still && !(lifted && ripples.length) ? 0 : requestAnimationFrame(tick);
   }
   function run() {
     if (!active) return paint();
