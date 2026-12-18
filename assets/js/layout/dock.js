@@ -133,13 +133,13 @@
       const bx = box(a), d = (spot.x - middle(a)) / bx.w;
       const near = Math.exp(-((d / 0.62) ** 2)) * Math.max(0, spot.t);
       // at rest the droplet still sits under its icon: that icon sways and breathes with it
-      const base = Math.exp(-((d / 0.62) ** 2)), calm = base * (1 - Math.min(1, Math.max(0, spot.t))), sway = Math.sin(t * 1.7 + i);
+      const base = Math.exp(-((d / 0.62) ** 2)), calm = (0.6 + 0.4 * base) * (1 - Math.min(1, Math.max(0, spot.t))), sway = Math.sin(t * 1.7 + i * 1.9);
       ic.style.transform = near > 0.01 || calm > 0.01
-        ? `translate(${(-d * 5 * calm + sway * 2.4 * calm + Math.sin(t * 3.1 + i) * 0.9 * calm - d * 4 * near).toFixed(2)}px, ${(-9 * near - 3 * calm * (1 + Math.sin(t * 2.1 + i)) / 2).toFixed(2)}px) rotate(${(d * -14 * near + sway * 6 * calm).toFixed(2)}deg) scale(${(1 + 0.5 * near + 0.16 * calm * (1 + Math.sin(t * 1.3)) / 2).toFixed(3)})`
+        ? `translate(${(-d * 5 * calm * base + sway * 2.4 * calm + Math.sin(t * 3.1 + i) * 0.9 * calm - d * 4 * near).toFixed(2)}px, ${(-9 * near - 3 * calm * (1 + Math.sin(t * 2.1 + i)) / 2).toFixed(2)}px) rotate(${(d * -14 * near + sway * 6 * calm).toFixed(2)}deg) scale(${(1 + 0.5 * near + 0.16 * calm * (1 + Math.sin(t * 1.3)) / 2).toFixed(3)})`
         : "";
       const r = ripples[i];
       if (!r) return;
-      const amp = near * (7 + 15 * pace) + calm * (7 + 3 * Math.sin(t * 1.9 + i) + 16 * pace);
+      const amp = near * (7 + 15 * pace) + calm * (7 + 3 * Math.sin(t * 1.9 + i * 1.9) + 16 * pace);
       if (amp > 0.35) {
         r.turb.setAttribute("baseFrequency", `${(0.03 + 0.009 * Math.sin(t * 2.3 + i)).toFixed(4)} ${(0.045 + 0.01 * Math.cos(t * 1.8 + i)).toFixed(4)}`);
         r.disp.setAttribute("scale", amp.toFixed(2));
